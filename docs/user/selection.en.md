@@ -43,6 +43,7 @@ A bulk edit runs like this:
 2. **Run**: only after a preview of exactly these settings. Anyone who changes something afterwards needs a new preview.
 3. The run happens in the background. First Anton takes a **backup of the database**; if it fails, nothing is changed. Then the units are changed one by one.
 4. **Last runs** shows the status: waiting, running, done or failed, the number of changed units, errors and the name of the backup.
+5. **Finish bulk edit** empties the selection, ends the action and leads back to the list of results you came from. A run already started goes on in the background.
 
 Every change stands in the unit's edit history and in the [holdings log](../admin/protokolle.md) like an edit in the form, with the name of the person who started the run. A run can be undone through the backup; the administration is responsible for that.
 

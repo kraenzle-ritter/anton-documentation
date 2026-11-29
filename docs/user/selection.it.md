@@ -37,6 +37,8 @@ Sono proposti solo i campi dei formulari di modifica dell'archivio. La ricerca �
 
 Lo svolgimento: prima l'**anteprima** (quante unità cambiano, le prime 20 modifiche prima e dopo; non scrive nulla), poi **Eseguire**, solo dopo un'anteprima di esattamente queste impostazioni. L'esecuzione avviene in background: Anton fa prima un **backup della banca dati**; se non riesce, nulla viene modificato. **Ultime esecuzioni** indica lo stato, il numero di unità modificate, gli errori e il nome del backup. Ogni modifica figura nella cronologia dell'unità, a nome della persona che ha avviato l'esecuzione; la si annulla tramite il backup, compito dell'amministrazione.
 
+**Termina la modifica di gruppo** svuota la selezione, conclude l'azione e riporta all'elenco dei risultati da cui si è partiti. Un'esecuzione già avviata prosegue in background.
+
 ## Da non confondere con il carrello di ordinazione
 
 La selezione e il [carrello di ordinazione](cart.md) si assomigliano e sono tuttavia due elenchi distinti che non si influenzano mai. La selezione serve all'elaborazione, il carrello all'ordinazione. Una selezione non può essere trasferita nel carrello di ordinazione.

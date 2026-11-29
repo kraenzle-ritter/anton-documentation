@@ -37,6 +37,8 @@ Seuls les champs des formulaires d'édition de l'archive sont proposés. La rech
 
 Le déroulement : d'abord l'**aperçu** (nombre d'unités qui changent, les 20 premières modifications avant et après ; il n'écrit rien), puis **Exécuter**, seulement après un aperçu de exactement ces réglages. L'exécution se fait en arrière-plan : Anton fait d'abord une **sauvegarde de la base de données** ; si elle échoue, rien n'est modifié. **Dernières exécutions** indique l'état, le nombre d'unités modifiées, les erreurs et le nom de la sauvegarde. Chaque modification figure dans l'historique de l'unité, au nom de la personne qui a lancé l'exécution ; on l'annule par la sauvegarde, ce qui relève de l'administration.
 
+**Terminer la modification groupée** vide la sélection, met fin à l'action et ramène à la liste de résultats d'où l'on vient. Un traitement déjà lancé se poursuit en arrière-plan.
+
 ## À ne pas confondre avec le panier de commande
 
 La sélection et le [panier de commande](cart.md) se ressemblent et constituent pourtant deux listes distinctes qui ne s'influencent jamais. La sélection sert au traitement, le panier de commande à la commande. Une sélection ne peut pas être reprise dans le panier de commande.

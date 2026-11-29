@@ -43,6 +43,7 @@ So läuft eine Sammelbearbeitung ab:
 2. **Ausführen**: erst nach einer Vorschau zu genau diesen Einstellungen. Wer danach etwas ändert, braucht eine neue Vorschau.
 3. Der Lauf geschieht im Hintergrund. Zuerst zieht Anton eine **Sicherung der Datenbank**; gelingt sie nicht, wird nichts geändert. Dann wird Einheit für Einheit geändert.
 4. Unter **Letzte Läufe** steht der Stand: wartet, läuft, fertig oder fehlgeschlagen, die Zahl der geänderten Einheiten, Fehler und der Name der Sicherung.
+5. **Sammelbearbeitung beenden** leert die Auswahl, beendet die Aktion und führt zurück zur Trefferliste, von der man gekommen ist. Ein gestarteter Lauf geht im Hintergrund weiter.
 
 Jede Änderung steht wie eine Bearbeitung in der Maske im Änderungsverlauf der Einheit und im [Bestandsprotokoll](../admin/protokolle.md), mit dem Namen der Person, die den Lauf gestartet hat. Rückgängig machen lässt sich ein Lauf über die Sicherung; dafür ist die Administration zuständig.
 
