@@ -119,7 +119,7 @@ Lotte bringt keinen eigenen Zeitplan mit; die wiederkehrenden Aufgaben richtet d
 
 Eine vollständige Prüfung liest jede Datei; bei mehreren Terabyte will der Rhythmus geplant sein, wie bei [Antons Integritätsprüfung](../admin/preservation.md#integritat-prufen).
 
-Mit `--report` schreibt `lotte:verify` einen Bericht als JSON: geprüfte Kopie und Ablage, Auswahl (alle, genannte Objekte, Paket, Anteil, Stichprobe), ob `ocfl-py` mitgeprüft hat, Beginn und Ende, Zahlen und das Ergebnis je Objekt. Er ist der Nachweis auch eines Laufs ohne Befund, der in den Objekten keine Spur hinterlässt; der Betrieb legt ihn unter Git ab. `--report` geht nur ohne `--queue`.
+Mit `--report` schreibt `lotte:verify` einen Bericht als JSON: geprüfte Kopie und Ablage, Auswahl (alle, genannte Objekte, Paket, Anteil, Stichprobe), ob `ocfl-py` mitgeprüft hat, Beginn und Ende, Zahlen und das Ergebnis je Objekt. Er ist der Nachweis auch eines Laufs ohne Befund, der in den Objekten keine Spur hinterlässt; der Betrieb legt ihn unter Git ab. `--report` geht nur ohne `--queue`: Der Cron ruft `lotte:verify` darum direkt auf, nicht über die Warteschlange, und muss so lange laufen dürfen, wie das Zwölftel braucht. Belegt ist die Prüfung erst, wenn die Berichte dieser Läufe im Betrieb unter Git liegen.
 
 ## Sicherung {#sicherung}
 

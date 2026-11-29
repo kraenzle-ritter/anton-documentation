@@ -119,7 +119,7 @@ Lotte brings no schedule of its own; operations set up the recurring tasks as cr
 
 A full check reads every file; with several terabytes, the interval wants planning, as with [Anton's integrity check](../admin/preservation.md#integritat-prufen).
 
-With `--report`, `lotte:verify` writes a report as JSON: the copy and storage root checked, the selection (all, named objects, a package, a share, a sample), whether `ocfl-py` checked too, start and end, counts and the outcome per object. It is the proof also of a run without a finding, which leaves no trace in the objects; the operation keeps it under Git. `--report` works only without `--queue`.
+With `--report`, `lotte:verify` writes a report as JSON: the copy and storage root checked, the selection (all, named objects, a package, a share, a sample), whether `ocfl-py` checked too, start and end, counts and the outcome per object. It is the proof also of a run without a finding, which leaves no trace in the objects; the operation keeps it under Git. `--report` works only without `--queue`: the cron therefore calls `lotte:verify` directly, not through the queue, and must be allowed to run as long as the twelfth takes. The check is proven only once the reports of these runs are kept under Git in operation.
 
 ## Backup {#sicherung}
 
