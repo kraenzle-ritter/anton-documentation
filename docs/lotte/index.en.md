@@ -57,6 +57,25 @@ Each media file becomes one OCFL object, with SHA-512 as its digest. Lotte assig
 
 Each change is a new version: a migration, a new metadata copy, a fixity finding, the withdrawal. What was there before stays in the earlier version, bit for bit; a delivered file kept by a format rule is the first version, the result the second. Writes to one object happen one after another, into a new version directory that is moved into place only when complete. Because everything is in the object, it can be read, checked and restored without Lotte's database. Besides the OCFL library that writes, a second implementation (`ocfl-py`) checks every object: in the tests and, on request, across the holdings ([`lotte:verify --ocfl`](commands.md#lotte-verify)).
 
+### Event types {#ereignistypen}
+
+Every event names its type and, where there is one, the term in the [PREMIS vocabulary of the Library of Congress](https://id.loc.gov/vocabulary/preservation/eventType.html) as `type_uri`:
+
+| Type in Lotte | PREMIS (LoC) | when |
+|---|---|---|
+| `fixity check` | [fixity check](http://id.loc.gov/vocabulary/preservation/eventType/fix) | checksum at ingest, finding of a check |
+| `virus check` | [virus check](http://id.loc.gov/vocabulary/preservation/eventType/vir) | at ingest |
+| `format identification` | [format identification](http://id.loc.gov/vocabulary/preservation/eventType/for) | Siegfried, at ingest and after a migration |
+| `validation` | [validation](http://id.loc.gov/vocabulary/preservation/eventType/val) | format validation at ingest |
+| `normalization` | [normalization](http://id.loc.gov/vocabulary/preservation/eventType/nor) | by a format rule at ingest; until 29.11.2026 `format normalization` |
+| `ingestion` | [ingestion](http://id.loc.gov/vocabulary/preservation/eventType/ing) | commit of a package |
+| `migration` | [migration](http://id.loc.gov/vocabulary/preservation/eventType/mig) | format migration, new version |
+| `metadata modification` | [metadata modification](http://id.loc.gov/vocabulary/preservation/eventType/mem) | new metadata copy |
+| `format consistency` | none | whether format, file name and declared MIME type agree |
+| `withdrawal` | none | withdrawal; the content stays, it is not yet a deaccession |
+
+Events written before 29.11.2026 have no `type_uri`; OCFL does not rewrite them.
+
 ## Ingest in two steps {#uebernahme}
 
 An ingest happens in two steps: Lotte accepts the files checked but provisionally; only the commit turns them into OCFL objects. In between, the client creates its own records, and if that fails, it discards the package.

@@ -113,10 +113,13 @@ Lotte bringt keinen eigenen Zeitplan mit; die wiederkehrenden Aufgaben richtet d
 | [`lotte:prune-packages --all`](commands.md#lotte-prune-packages) | täglich | Pakete verwerfen, die nach der Aufbewahrungsfrist weder abgeschlossen noch verworfen sind |
 | [`lotte:derivatives <slug> --backfill`](commands.md#lotte-derivatives) | nachts | fehlende Ableitungen, solche mit weniger als drei Fehlschlägen und liegengebliebene in die Warteschlange stellen |
 | [`lotte:derivatives <slug> --reconcile`](commands.md#lotte-derivatives) | gelegentlich | den Stand der Ableitungen mit den Dateien in `derivatives/` und `text/` abgleichen |
-| [`lotte:verify <slug> --ocfl --queue`](commands.md#lotte-verify) | nach Grösse des Bestands, etwa monatlich | jede Datei gegen ihre Prüfsumme und jedes Objekt mit `ocfl-py` prüfen |
+| [`lotte:verify <slug> --share=12 --ocfl --report=<datei>`](commands.md#lotte-verify) | monatlich | ein Zwölftel der Objekte gegen ihre Prüfsummen und mit `ocfl-py` prüfen: zuerst die nie geprüften, dann die am längsten nicht geprüften; so ist jedes Objekt einmal im Jahr geprüft |
+| [`lotte:verify <slug> --sample=<n> --report=<datei>`](commands.md#lotte-verify) | nach jedem Update von Lotte | eine Stichprobe von `<n>` zufälligen Objekten prüfen |
 | [`lotte:health`](commands.md#lotte-health) | alle paar Minuten, aus der Überwachung | Zustand des Dienstes und jedes Mandanten |
 
 Eine vollständige Prüfung liest jede Datei; bei mehreren Terabyte will der Rhythmus geplant sein, wie bei [Antons Integritätsprüfung](../admin/preservation.md#integritat-prufen).
+
+Mit `--report` schreibt `lotte:verify` einen Bericht als JSON: geprüfte Kopie und Ablage, Auswahl (alle, genannte Objekte, Paket, Anteil, Stichprobe), ob `ocfl-py` mitgeprüft hat, Beginn und Ende, Zahlen und das Ergebnis je Objekt. Er ist der Nachweis auch eines Laufs ohne Befund, der in den Objekten keine Spur hinterlässt; der Betrieb legt ihn unter Git ab. `--report` geht nur ohne `--queue`.
 
 ## Sicherung {#sicherung}
 

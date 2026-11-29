@@ -57,6 +57,25 @@ Jede Mediendatei wird ein OCFL-Objekt, mit SHA-512 als Prüfsumme. Die ID vergib
 
 Jede Änderung ist eine neue Version: eine Migration, eine neue Metadaten-Kopie, ein Befund der Fixity-Prüfung, das Zurückziehen. Was vorher galt, bleibt in der früheren Version, bitgenau; eine nach einer Format-Regel behaltene gelieferte Datei ist die erste Version, das Ergebnis die zweite. Geschrieben wird je Objekt nacheinander, in ein neues Versionsverzeichnis, das erst fertig an seinen Platz kommt. Weil alles im Objekt steht, lässt es sich ohne Lottes Datenbank lesen, prüfen und wiederherstellen. Neben der OCFL-Bibliothek, die schreibt, prüft eine zweite Umsetzung (`ocfl-py`) jedes Objekt: in den Tests und auf Wunsch im Bestand ([`lotte:verify --ocfl`](commands.md#lotte-verify)).
 
+### Ereignistypen {#ereignistypen}
+
+Jedes Ereignis nennt seinen Typ und, wo es ihn gibt, den Begriff im [PREMIS-Vokabular der Library of Congress](https://id.loc.gov/vocabulary/preservation/eventType.html) als `type_uri`:
+
+| Typ in Lotte | PREMIS (LoC) | wann |
+|---|---|---|
+| `fixity check` | [fixity check](http://id.loc.gov/vocabulary/preservation/eventType/fix) | Prüfsumme bei der Übernahme, Befund einer Prüfung |
+| `virus check` | [virus check](http://id.loc.gov/vocabulary/preservation/eventType/vir) | bei der Übernahme |
+| `format identification` | [format identification](http://id.loc.gov/vocabulary/preservation/eventType/for) | Siegfried, bei der Übernahme und nach einer Migration |
+| `validation` | [validation](http://id.loc.gov/vocabulary/preservation/eventType/val) | Formatvalidierung bei der Übernahme |
+| `normalization` | [normalization](http://id.loc.gov/vocabulary/preservation/eventType/nor) | nach einer Format-Regel bei der Übernahme; bis 29.11.2026 `format normalization` |
+| `ingestion` | [ingestion](http://id.loc.gov/vocabulary/preservation/eventType/ing) | Abschluss eines Pakets |
+| `migration` | [migration](http://id.loc.gov/vocabulary/preservation/eventType/mig) | Formatmigration, neue Version |
+| `metadata modification` | [metadata modification](http://id.loc.gov/vocabulary/preservation/eventType/mem) | neue Metadaten-Kopie |
+| `format consistency` | keine Entsprechung | ob Format, Dateiname und angegebener MIME-Typ zusammenpassen |
+| `withdrawal` | keine Entsprechung | Zurückziehen; der Inhalt bleibt, es ist noch keine Abgabe (deaccession) |
+
+Ereignisse, die vor dem 29.11.2026 geschrieben wurden, haben kein `type_uri`; OCFL schreibt sie nicht um.
+
 ## Übernahme in zwei Schritten {#uebernahme}
 
 Eine Übernahme geht in zwei Schritten: Lotte nimmt die Dateien geprüft, aber vorläufig an; erst der Abschluss macht sie zu OCFL-Objekten. Dazwischen legt der Client seine eigenen Datensätze an, und misslingt das, verwirft er das Paket.

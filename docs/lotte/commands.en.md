@@ -308,7 +308,7 @@ php artisan lotte:tenant:init <tenant>
 Validate a customer's OCFL objects (fixity), with --ocfl also with ocfl-py
 
 ```bash
-php artisan lotte:verify [--ocfl] [--object [OBJECT]] [--package [PACKAGE]] [--queue] [--] <tenant>
+php artisan lotte:verify [--ocfl] [--object [OBJECT]] [--package [PACKAGE]] [--share [SHARE]] [--sample [SAMPLE]] [--report [REPORT]] [--queue] [--] <tenant>
 ```
 
 | Argument / option | Description | Default |
@@ -317,6 +317,9 @@ php artisan lotte:verify [--ocfl] [--object [OBJECT]] [--package [PACKAGE]] [--q
 | `--ocfl` | also validate each object with ocfl-py |  |
 | `--object=…` | only these objects (UUID or urn:uuid:…) |  |
 | `--package=…` | only the committed objects of this package |  |
+| `--share=…` | only one Nth of the objects, never checked first, then the oldest check (12: a twelfth a month) |  |
+| `--sample=…` | only N objects drawn at random |  |
+| `--report=…` | write what was checked and the outcome per object to this JSON file |  |
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
 
 ### `lotte:withdraw` {#lotte-withdraw}

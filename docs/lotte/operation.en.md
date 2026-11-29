@@ -113,10 +113,13 @@ Lotte brings no schedule of its own; operations set up the recurring tasks as cr
 | [`lotte:prune-packages --all`](commands.md#lotte-prune-packages) | daily | discard packages that are neither committed nor discarded after the retention time |
 | [`lotte:derivatives <slug> --backfill`](commands.md#lotte-derivatives) | nightly | queue missing derivatives, those with fewer than three failures, and stale ones |
 | [`lotte:derivatives <slug> --reconcile`](commands.md#lotte-derivatives) | occasionally | align the state of the derivatives with the files in `derivatives/` and `text/` |
-| [`lotte:verify <slug> --ocfl --queue`](commands.md#lotte-verify) | by the size of the holdings, e.g. monthly | check every file against its digest and every object with `ocfl-py` |
+| [`lotte:verify <slug> --share=12 --ocfl --report=<file>`](commands.md#lotte-verify) | monthly | check a twelfth of the objects against their digests and with `ocfl-py`: those never checked first, then those checked longest ago; so every object is checked once a year |
+| [`lotte:verify <slug> --sample=<n> --report=<file>`](commands.md#lotte-verify) | after every update of Lotte | check a sample of `<n>` random objects |
 | [`lotte:health`](commands.md#lotte-health) | every few minutes, from monitoring | state of the service and of each tenant |
 
 A full check reads every file; with several terabytes, the interval wants planning, as with [Anton's integrity check](../admin/preservation.md#integritat-prufen).
+
+With `--report`, `lotte:verify` writes a report as JSON: the copy and storage root checked, the selection (all, named objects, a package, a share, a sample), whether `ocfl-py` checked too, start and end, counts and the outcome per object. It is the proof also of a run without a finding, which leaves no trace in the objects; the operation keeps it under Git. `--report` works only without `--queue`.
 
 ## Backup {#sicherung}
 
