@@ -49,6 +49,7 @@ php artisan lotte:changes [--since [SINCE]] [--limit [LIMIT]] [--] <tenant>
 | `<tenant>` |  |  |
 | `--since=…` | the entries after this sequence | `0` |
 | `--limit=…` | at most this many (1 to 1000) | `100` |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:client:create` {#lotte-client-create}
 
@@ -64,6 +65,7 @@ php artisan lotte:client:create [--abilities [ABILITIES]] [--description [DESCRI
 | `<name>` |  |  |
 | `--abilities=…` | comma-separated: read, ingest, jobs, withdraw, metadata | `read` |
 | `--description=…` |  |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:client:revoke` {#lotte-client-revoke}
 
@@ -77,6 +79,7 @@ php artisan lotte:client:revoke <tenant> <name>
 |---|---|---|
 | `<tenant>` |  |  |
 | `<name>` |  |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:commit` {#lotte-commit}
 
@@ -90,6 +93,7 @@ php artisan lotte:commit <tenant> <package>
 |---|---|---|
 | `<tenant>` |  |  |
 | `<package>` |  |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:derivatives` {#lotte-derivatives}
 
@@ -108,6 +112,7 @@ php artisan lotte:derivatives [--reconcile] [--backfill] [--object [OBJECT]] [--
 | `--limit=…` | with --backfill, at most this many per run | `500` |
 | `--dry-run` | with --backfill, count only |  |
 | `--given-up` | list the derivatives failed three times, which the backfill no longer tries |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:derive` {#lotte-derive}
 
@@ -124,6 +129,7 @@ php artisan lotte:derive [--object [OBJECT]] [--conversion [CONVERSION]] [--retr
 | `--conversion=…` | only this conversion (web, thumb, poster, text …) |  |
 | `--retry-failed` | also what failed fewer than three times |  |
 | `--sync` | make them in this process instead of queueing |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:discard` {#lotte-discard}
 
@@ -137,6 +143,7 @@ php artisan lotte:discard <tenant> <package>
 |---|---|---|
 | `<tenant>` |  |  |
 | `<package>` |  |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:get` {#lotte-get}
 
@@ -153,6 +160,7 @@ php artisan lotte:get [--at [AT]] [--to [TO]] [--] <tenant> <object> <path>
 | `<path>` | logical path, e.g. data/scan.tif |  |
 | `--at=…` | version v1, v2, …; the head by default |  |
 | `--to=…` | target file |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:health` {#lotte-health}
 
@@ -161,6 +169,10 @@ Check the storage base and, per customer, database, folder and queue; Nagios out
 ```bash
 php artisan lotte:health
 ```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:ingest` {#lotte-ingest}
 
@@ -176,6 +188,7 @@ php artisan lotte:ingest [--reference-prefix [REFERENCE-PREFIX]] [--route [ROUTE
 | `<folder>` |  |  |
 | `--reference-prefix=…` | reference = prefix + file name |  |
 | `--route=…` | the route the files came by; the format policy decides by it | `upload` |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:metadata` {#lotte-metadata}
 
@@ -190,6 +203,7 @@ php artisan lotte:metadata <tenant> <object> <file>
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `<file>` | a JSON file with the new metadata copy |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:migrate` {#lotte-migrate}
 
@@ -203,6 +217,7 @@ php artisan lotte:migrate [--tenant [TENANT]] [--all]
 |---|---|---|
 | `--tenant=…` | only these customers |  |
 | `--all` | every customer in the tenants file |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:migrate-format` {#lotte-migrate-format}
 
@@ -220,6 +235,7 @@ php artisan lotte:migrate-format [--rule [RULE]] [--object [OBJECT]] [--package 
 | `--package=…` | the committed objects of this package |  |
 | `--probe` | run the rule on copies and report per object; changes nothing |  |
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:ocr` {#lotte-ocr}
 
@@ -235,6 +251,7 @@ php artisan lotte:ocr [--object [OBJECT]] [--package [PACKAGE]] [--queue] [--] <
 | `--object=…` | these objects (UUID or urn:uuid:…) |  |
 | `--package=…` | the committed objects of this package |  |
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:prune-packages` {#lotte-prune-packages}
 
@@ -248,13 +265,14 @@ php artisan lotte:prune-packages [--tenant [TENANT]] [--all]
 |---|---|---|
 | `--tenant=…` | only these customers |  |
 | `--all` | every customer |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:purge` {#lotte-purge}
 
 Purge a withdrawn object's content for good (operator only; the rule when this is allowed is not decided yet)
 
 ```bash
-php artisan lotte:purge [--reason [REASON]] [--operator [OPERATOR]] [--confirm] [--] <tenant> <object>
+php artisan lotte:purge [--reason [REASON]] [--confirm] [--] <tenant> <object>
 ```
 
 | Argument / option | Description | Default |
@@ -262,8 +280,8 @@ php artisan lotte:purge [--reason [REASON]] [--operator [OPERATOR]] [--confirm] 
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `--reason=…` | why the content is purged (required) |  |
-| `--operator=…` | who purges it (required) |  |
 | `--confirm` | remove for real; without it only say what would be removed |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:rebuild-index` {#lotte-rebuild-index}
 
@@ -277,13 +295,14 @@ php artisan lotte:rebuild-index [--prune] [--] <tenant>
 |---|---|---|
 | `<tenant>` |  |  |
 | `--prune` | remove index rows whose object is not in the storage root |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:repair` {#lotte-repair}
 
 Repair a damaged object from a copy in another storage root (operator only)
 
 ```bash
-php artisan lotte:repair [--from [FROM]] [--operator [OPERATOR]] [--confirm] [--] <tenant> <object>
+php artisan lotte:repair [--from [FROM]] [--confirm] [--] <tenant> <object>
 ```
 
 | Argument / option | Description | Default |
@@ -291,8 +310,8 @@ php artisan lotte:repair [--from [FROM]] [--operator [OPERATOR]] [--confirm] [--
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `--from=…` | the storage root of a copy, tried in the order given |  |
-| `--operator=…` | who repairs it (required) |  |
 | `--confirm` | repair for real; without it only say which copy would be taken |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:show` {#lotte-show}
 
@@ -306,6 +325,7 @@ php artisan lotte:show <tenant> <object>
 |---|---|---|
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:tenant:init` {#lotte-tenant-init}
 
@@ -318,6 +338,7 @@ php artisan lotte:tenant:init <tenant>
 | Argument / option | Description | Default |
 |---|---|---|
 | `<tenant>` | slug from the tenants file |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:verify` {#lotte-verify}
 
@@ -337,6 +358,7 @@ php artisan lotte:verify [--ocfl] [--object [OBJECT]] [--package [PACKAGE]] [--s
 | `--sample=…` | only N objects drawn at random |  |
 | `--report=…` | write what was checked and the outcome per object to this JSON file |  |
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:withdraw` {#lotte-withdraw}
 
@@ -351,6 +373,7 @@ php artisan lotte:withdraw [--reason [REASON]] [--] <tenant> <object>
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `--reason=…` | why it is withdrawn (required) |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:work` {#lotte-work}
 
@@ -365,4 +388,5 @@ php artisan lotte:work [--once] [--stop-when-empty] [--] <tenant>
 | `<tenant>` |  |  |
 | `--once` |  |  |
 | `--stop-when-empty` |  |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 <!-- END generated command reference -->

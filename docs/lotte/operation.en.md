@@ -43,6 +43,7 @@ The `.env` holds the database connection (Lotte's own user; Lotte chooses the da
 | `LOTTE_VIRUS_SCAN_MAX_SIZE` | the most bytes ClamAV checks whole; above it only in parts | 2 GiB |
 | `LOTTE_VIRUS_SCAN_PART_SIZE`, `LOTTE_VIRUS_SCAN_PART_OVERLAP` | size of the parts and their overlap in bytes; a part must stay below `clamd`'s `StreamMaxLength`. The result is then «clean in parts» | 256 MiB, 1 MiB |
 | `LOTTE_IDENTIFICATION` | `required` refuses a file when Siegfried is missing; an unknown format is never refused | `required` |
+| `LOTTE_OPERATOR_LOG` | the server's operator log, one JSON line per run of a command that writes | `storage/logs/operator.log` |
 | `LOTTE_FORMAT_VALIDATION_INVALID` | `warn` accepts an invalid file and records it, `reject` refuses it | `warn` |
 | `LOTTE_VERAPDF_BINARY`, `LOTTE_MUTOOL_BINARY` | veraPDF and MuPDF, where they are not on the path | |
 | `LOTTE_PACKAGE_RETENTION_DAYS` | after how many days a forgotten package is discarded | `7` |
@@ -138,6 +139,12 @@ Two ways show the state, neither asks Anton:
 - **[`lotte:health`](commands.md#lotte-health)** runs the same check on the server and gives the details: the storage location and every tenant where something is wrong. It prints one line for Nagios (`LOTTE OK - …`) and exits with 0 (OK), 1 (WARNING) or 2 (CRITICAL).
 
 Critical: the storage location or an area of a tenant is not writable, a database is not reachable. A warning is given when a job has waited longer than the set time (then no worker is taking jobs). Derivatives given up after three failures are named on the line as a finding (`kr: 3 derivatives given up (finding, …)`), but the state stays OK: usually the file itself is broken, and a warning would stand until someone cleans the data. [`lotte:derivatives <tenant> --given-up`](commands.md#lotte-derivatives) lists them. Anton hears of each one in the change feed (`derivative.failed` with `given_up`).
+
+## Operator protocol {#betreiber-protokoll}
+
+Every command takes the option `--operator=<name>`: the person running it. Without it, `SUDO_USER` counts, that is, whoever called `sudo -u <account> php artisan …`; else the Unix user, on the server mostly just the service account. Every run of a command that writes (ingest, commit, discard, metadata, withdrawal, purge, repair, verify, derive, OCR, format migration, `lotte:derivatives`, `lotte:prune-packages`, `lotte:rebuild-index`, creating and revoking clients, setting up and migrating a tenant) is recorded: person, account, host, the arguments and options given, start, end and exit code, also when the run fails. This goes into the tenant's table `operator_actions` and as a JSON line into the server's operator log (`LOTTE_OPERATOR_LOG`), which also holds the runs over several tenants. Reading commands such as `lotte:show` or `lotte:health` are not in it.
+
+[`lotte:purge`](commands.md#lotte-purge) and [`lotte:repair`](commands.md#lotte-repair) need a person: `--operator` or a call through `sudo`. The bare service account is not enough there.
 
 ## Recovery {#wiederherstellung}
 

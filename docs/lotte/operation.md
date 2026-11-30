@@ -43,6 +43,7 @@ In der `.env` stehen die Verbindung zur Datenbank (Lottes eigener Benutzer; die 
 | `LOTTE_VIRUS_SCAN_MAX_SIZE` | Bytes, die ClamAV höchstens am Stück prüft; darüber nur in Teilen | 2 GiB |
 | `LOTTE_VIRUS_SCAN_PART_SIZE`, `LOTTE_VIRUS_SCAN_PART_OVERLAP` | Grösse der Teile und ihre Überlappung in Bytes; ein Teil muss unter `StreamMaxLength` von `clamd` bleiben. Das Ergebnis heisst dann «clean in parts» | 256 MiB, 1 MiB |
 | `LOTTE_IDENTIFICATION` | `required` weist eine Datei ab, wenn Siegfried fehlt; ein unbekanntes Format wird nie abgewiesen | `required` |
+| `LOTTE_OPERATOR_LOG` | das Betreiber-Protokoll des Servers, eine JSON-Zeile je Lauf eines schreibenden Befehls | `storage/logs/operator.log` |
 | `LOTTE_FORMAT_VALIDATION_INVALID` | `warn` übernimmt eine ungültige Datei und vermerkt es, `reject` weist sie ab | `warn` |
 | `LOTTE_VERAPDF_BINARY`, `LOTTE_MUTOOL_BINARY` | veraPDF und MuPDF, wo sie nicht im Pfad liegen | |
 | `LOTTE_PACKAGE_RETENTION_DAYS` | nach wie vielen Tagen ein vergessenes Paket verworfen wird | `7` |
@@ -138,6 +139,12 @@ Zwei Wege zeigen den Zustand, beide ohne Anton zu fragen:
 - **[`lotte:health`](commands.md#lotte-health)** prüft dasselbe auf dem Server und nennt die Einzelheiten: den Speicherort und jeden Mandanten, bei dem etwas nicht stimmt. Es gibt eine Zeile für Nagios aus (`LOTTE OK - …`) und endet mit 0 (OK), 1 (WARNING) oder 2 (CRITICAL).
 
 Kritisch ist: der Speicherort oder ein Bereich eines Mandanten ist nicht beschreibbar, eine Datenbank nicht erreichbar. Eine Warnung gibt es, wenn ein Auftrag länger als die eingestellte Zeit wartet (dann nimmt kein Worker Aufträge an). Ableitungen, die nach drei Fehlschlägen aufgegeben sind, nennt die Zeile als Befund (`kr: 3 derivatives given up (finding, …)`), der Zustand bleibt aber OK: Meist ist die Datei selbst kaputt, und eine Warnung bliebe stehen, bis jemand die Daten bereinigt. Welche es sind, zeigt [`lotte:derivatives <mandant> --given-up`](commands.md#lotte-derivatives). Anton erfährt jede einzeln über den Änderungsfeed (`derivative.failed` mit `given_up`).
+
+## Betreiber-Protokoll {#betreiber-protokoll}
+
+Jeder Befehl nimmt die Option `--operator=<name>`: die Person, die ihn ausführt. Fehlt sie, gilt `SUDO_USER`, also wer `sudo -u <konto> php artisan …` aufgerufen hat; sonst der Unix-Benutzer, auf dem Server meist nur das Dienstkonto. Jeder Lauf eines Befehls, der schreibt (Ingest, Commit, Verwerfen, Metadaten, Zurückziehen, Löschen, Reparieren, Prüfen, Ableiten, OCR, Formatmigration, `lotte:derivatives`, `lotte:prune-packages`, `lotte:rebuild-index`, Clients anlegen und sperren, Mandant einrichten und migrieren), wird festgehalten: Person, Konto, Rechner, die angegebenen Argumente und Optionen, Beginn, Ende und Exit-Code, auch wenn der Lauf scheitert. Das steht in der Tabelle `operator_actions` des Mandanten und als JSON-Zeile im Betreiber-Protokoll des Servers (`LOTTE_OPERATOR_LOG`), das auch die Läufe über mehrere Mandanten enthält. Lesende Befehle wie `lotte:show` oder `lotte:health` stehen nicht darin.
+
+[`lotte:purge`](commands.md#lotte-purge) und [`lotte:repair`](commands.md#lotte-repair) verlangen eine Person: `--operator` oder einen Aufruf über `sudo`. Das blosse Dienstkonto genügt dort nicht.
 
 ## Wiederherstellung {#wiederherstellung}
 
