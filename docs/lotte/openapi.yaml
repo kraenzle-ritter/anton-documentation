@@ -863,7 +863,11 @@ components:
       properties:
         type:
           type: string
-          description: e.g. `virus check`, `fixity check`, `format identification`, `validation`, `ingestion`, `migration`, `metadata modification`, `withdrawal`.
+          description: e.g. `virus check`, `fixity check`, `format identification`, `validation`, `normalization`, `ingestion`, `migration`, `metadata modification`, `withdrawal`.
+        type_uri:
+          type: string
+          nullable: true
+          description: The type in the PREMIS event type vocabulary of the Library of Congress (`http://id.loc.gov/vocabulary/preservation/eventType/…`); null for Lotte's own types (`format consistency`, `withdrawal`). Missing in events written before 29.11.2026, whose `format normalization` means `normalization`.
         outcome: {type: string}
         detail: {type: string}
         agent: {type: string}

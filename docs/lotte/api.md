@@ -616,7 +616,8 @@ A preservation event (PREMIS) as kept in `metadata/events.json`.
 
 | Feld | Typ | Beschreibung |
 |---|---|---|
-| `type` | string | e.g. `virus check`, `fixity check`, `format identification`, `validation`, `ingestion`, `migration`, `metadata modification`, `withdrawal`. |
+| `type` | string | e.g. `virus check`, `fixity check`, `format identification`, `validation`, `normalization`, `ingestion`, `migration`, `metadata modification`, `withdrawal`. |
+| `type_uri` | string | The type in the PREMIS event type vocabulary of the Library of Congress (`http://id.loc.gov/vocabulary/preservation/eventType/…`); null for Lotte's own types (`format consistency`, `withdrawal`). Missing in events written before 29.11.2026, whose `format normalization` means `normalization`. |
 | `outcome` | string |  |
 | `detail` | string |  |
 | `agent` | string |  |
