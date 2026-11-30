@@ -21,9 +21,15 @@ Aufruf (aus dem anton-documentation-Repo):
 Setzt voraus, dass DDEV im jeweiligen Repo läuft (Standardpfade ../anton.test
 und ../lotte). Befehle, die dort nur in der Arbeitskopie stehen (untracked oder
 geändert), bleiben aussen vor — dokumentiert wird, was committet ist.
+
+Liegt der Stand in einem Worktree innerhalb des Repos (etwa
+.claude/worktrees/<name>), nennt ihn ANTON_CHECKOUT bzw. LOTTE_CHECKOUT:
+    ANTON_CHECKOUT=../anton.test/.claude/worktrees/foo python3 scripts/gen-command-reference.py --source anton
+artisan läuft dann im DDEV des Repos mit `--dir` auf den Worktree.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -96,6 +102,7 @@ SOURCES = {
         namespaces=frozenset({
             "anton", "media", "sip", "typesense", "resources",
             "inge", "notification", "storage", "format-policy", "contract",
+            "archive",
         }),
         # `matomo` registriert einen Mandanten bei Matomo (Website, Benutzer,
         # Token) und war deshalb in keiner Referenz zu finden, obwohl er zur
@@ -137,12 +144,29 @@ def artisan_list(source: Source) -> list[dict] | None:
         return None
     try:
         out = subprocess.run(
-            ["ddev", "exec", "php", "artisan", *source.artisan],
+            artisan_command(source),
             cwd=source.repo, capture_output=True, text=True, check=True, timeout=120,
         ).stdout
         return json.loads(out)["commands"]
     except (FileNotFoundError, subprocess.SubprocessError, json.JSONDecodeError, KeyError):
         return None
+
+
+def checkout(source: Source) -> Path:
+    """Der Stand, aus dem gelesen wird: das Repo, oder ein Worktree darin
+    (ANTON_CHECKOUT, LOTTE_CHECKOUT)."""
+    override = os.environ.get(f"{source.key.upper()}_CHECKOUT")
+    return Path(override).resolve() if override else source.repo
+
+
+def artisan_command(source: Source) -> list[str]:
+    """`ddev exec` im Repo, bei einem Worktree mit `--dir` dorthin."""
+    command = ["ddev", "exec"]
+    where = checkout(source)
+    if where != source.repo:
+        rel = where.relative_to(source.repo.resolve())
+        command += ["--dir", f"/var/www/html/{rel.as_posix()}"]
+    return command + ["php", "artisan", *source.artisan]
 
 
 def pending_command_names(source: Source) -> set[str]:
@@ -160,7 +184,7 @@ def pending_command_names(source: Source) -> set[str]:
     """
     try:
         out = subprocess.run(
-            ["git", "-C", str(source.repo), "status", "--porcelain", "--",
+            ["git", "-C", str(checkout(source)), "status", "--porcelain", "--",
              "app/Console/Commands"],
             capture_output=True, text=True, check=True, timeout=30,
         ).stdout
@@ -176,7 +200,7 @@ def pending_command_names(source: Source) -> set[str]:
         # Umbenanntes steht als «alt -> neu»; gemeint ist der neue Pfad.
         if " -> " in rel:
             rel = rel.split(" -> ", 1)[1]
-        f = source.repo / rel.strip('"')
+        f = checkout(source) / rel.strip('"')
         if not f.is_file():
             continue
         # Der Name steht am Anfang der Signatur, vor Argumenten und Optionen:
