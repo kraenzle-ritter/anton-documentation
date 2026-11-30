@@ -131,6 +131,16 @@ Ein Mandant ist gesichert, wenn zwei Dinge gesichert sind:
 
 Unersetzlich ist `ocfl/`: Dort liegen die Master, ihre früheren Fassungen, die Metadaten-Kopien und die Erhaltungsereignisse. OCFL beschreibt sich selbst; ein gesicherter Ordner lässt sich ohne Lottes Datenbank prüfen und lesen. `derivatives/` und `text/` lassen sich neu erzeugen, `work/` enthält nur, was noch nicht abgeschlossen ist, und in `work/quarantine/` die beschädigten Objekte, die `lotte:repair` ersetzt hat. Die Datenbank enthält neben dem Index, was im Ordner nicht steht: Clients und Schlüssel, offene Pakete, Aufträge und das Änderungsfeed.
 
+## Export {#export}
+
+[`lotte:export`](commands.md#lotte-export) kopiert die Objekte eines Mandanten in eine eigene OCFL-Ablage an einem anderen Ort, etwa für eine Übergabe, einen Umzug auf anderen Speicher oder eine Kopie ausserhalb von Lotte. `--all` nimmt alle Objekte samt den Grabsteinen gelöschter Objekte, `--object` nur die genannten.
+
+```bash
+php artisan lotte:export beispiel --all --to=/mnt/uebergabe/beispiel --operator=<name>
+```
+
+Jedes Objekt geht mit allen Versionen hinüber, so wie es ist, und wird am Ziel mit der Bibliothek und mit `ocfl-py` geprüft und mit dem kopierten Inventar verglichen. Ein Objekt, das die Prüfung nicht besteht, wird am Ziel wieder entfernt. Liegt ein Objekt schon mit demselben Inventar dort, bleibt es; ein abweichendes wird nie überschrieben. Das Ziel ist leer, fehlt oder ist die Ablage eines früheren Exports, nie ein Ort im Ordner des Mandanten. `lotte-export.json` am Ziel hält fest, wer was exportiert hat, wann und mit welchem Ergebnis je Objekt; ein neuer Lauf ersetzt die Datei. Der Befehl endet mit 1, wenn ein Objekt nicht exportiert werden konnte.
+
 ## Überwachung {#ueberwachung}
 
 Zwei Wege zeigen den Zustand, beide ohne Anton zu fragen:

@@ -131,6 +131,16 @@ A tenant is backed up when two things are backed up:
 
 `ocfl/` is irreplaceable: it holds the masters, their earlier versions, the metadata copies and the preservation events. OCFL is self-describing; a backed-up folder can be checked and read without Lotte's database. `derivatives/` and `text/` can be made again, `work/` holds only what has not been committed yet, and in `work/quarantine/` the damaged objects that `lotte:repair` replaced. Besides the index, the database holds what is not in the folder: clients and keys, open packages, jobs and the change feed.
 
+## Export {#export}
+
+[`lotte:export`](commands.md#lotte-export) copies a tenant's objects into an OCFL storage root of their own somewhere else, for instance for a handover, a move to other storage or a copy outside Lotte. `--all` takes every object together with the tombstones of purged objects, `--object` only those named.
+
+```bash
+php artisan lotte:export beispiel --all --to=/mnt/uebergabe/beispiel --operator=<name>
+```
+
+Each object goes across with all its versions, as it is, and is checked at the target with the library and with `ocfl-py` and compared with the inventory copied. An object that fails the check is removed from the target again. An object already there with the same inventory stays; a different one is never overwritten. The target is empty, missing or the storage root of an earlier export, never a place in the tenant's folder. `lotte-export.json` at the target records who exported what, when and with which outcome per object; a new run replaces the file. The command ends with 1 when an object could not be exported.
+
 ## Monitoring {#ueberwachung}
 
 Two ways show the state, neither asks Anton:

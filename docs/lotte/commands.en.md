@@ -145,6 +145,22 @@ php artisan lotte:discard <tenant> <package>
 | `<package>` |  |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
+### `lotte:export` {#lotte-export}
+
+Export a customer's OCFL objects into a storage root elsewhere, checked there with ocfl-py
+
+```bash
+php artisan lotte:export [--object [OBJECT]] [--all] [--to [TO]] [--] <tenant>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` |  |  |
+| `--object=…` | only these objects (UUID or urn:uuid:…) |  |
+| `--all` | every object of the customer |  |
+| `--to=…` | the target: empty, missing, or a storage root an earlier export made |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
 ### `lotte:get` {#lotte-get}
 
 Copy a file of an OCFL object of a customer
