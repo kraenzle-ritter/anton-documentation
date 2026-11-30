@@ -3,7 +3,7 @@
 Lotte ist das Digitale Archiv hinter Anton: ein eigener Dienst, der jede Mediendatei als OCFL-Objekt aufbewahrt und alles übernimmt, was mit den Bytes zu tun hat. Anton behält die Erschliessung und entscheidet, wer was sehen darf. Kurz: der Inhalt in Anton, die Technik in Lotte. Lotte ist eine eigene Laravel-Anwendung mit eigener Datenbank je Mandant, eigener Warteschlange und eigener Kommandozeile; sie läuft weiter, prüft und migriert auch dann, wenn Anton gerade gewartet oder einmal ersetzt wird.
 
 !!! note "Im Aufbau"
-    Lotte ist entwickelt, aber noch nicht an Anton angebunden und noch nicht produktiv im Einsatz (anton#857). Bis dahin übernimmt Anton Dateien wie bisher selbst, siehe [Digitales Archiv: Überblick](../admin/preservation.md). Die Schnittstelle kann sich bis zur Anbindung noch ändern; diese Seiten beschreiben den Stand des Dienstes.
+    Lotte ist entwickelt, aber noch nicht produktiv im Einsatz (anton#857). Anton lässt sich je Mandant anbinden, siehe [Anbindung an Lotte](../admin/lotte-anbindung.md); eingeschaltet ist das noch bei keinem Mandanten, ein Pilot steht aus. Bis dahin übernimmt Anton Dateien wie bisher selbst, siehe [Digitales Archiv: Überblick](../admin/preservation.md).
 
 Die Seiten dieses Abschnitts:
 
@@ -85,6 +85,8 @@ Eine Übernahme geht in zwei Schritten: Lotte nimmt die Dateien geprüft, aber v
 3. **Abschliessen oder verwerfen.** Mit `commit` schreibt Lotte je übernommene Datei ein OCFL-Objekt mit den Ereignissen der Prüfungen und einem Übernahme-Ereignis und stellt Ableitungen und Text in die Warteschlange. Mit `discard` verwirft der Client das Paket; nichts bleibt. Ein Paket, das weder abgeschlossen noch verworfen wird, verwirft [`lotte:prune-packages`](commands.md#lotte-prune-packages) nach der Aufbewahrungsfrist (Vorgabe 7 Tage).
 
 Jeder Schritt lässt sich wiederholen, ohne dass etwas doppelt entsteht: Ein Paket mit demselben `Idempotency-Key` wird nicht zweimal angelegt, ein abgeschlossenes Paket antwortet beim zweiten `commit` wie beim ersten. Die Prüfungen sind dieselben wie in Antons eigener Übernahme ([Prüfungen bei jeder Übernahme](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); Lotte hat sie übernommen. Operatoren übernehmen einen Ordner mit [`lotte:ingest`](commands.md#lotte-ingest).
+
+Der Client nennt mit jedem Paket den **Weg**, auf dem die Dateien kamen (`route`, Vorgabe `upload`); die Format Policy richtet sich danach. Zwei Wege weisen eine Datei nie wegen eines ungültigen Formats ab: `native_import` und `move`. Auf `move` bringt Anton Master, die es schon hält, nach Lotte ([Bestehende Master umziehen](../admin/lotte-anbindung.md#bestehende-master-umziehen)); dort wendet Lotte zudem keine Format-Regel an. Die Datei bleibt bitgenau, wie Anton sie hatte, damit ihre Prüfsumme dieselbe bleibt; Formaterkennung und Formatprüfung laufen trotzdem und stehen als Ereignisse am Objekt.
 
 ## Ableitungen und Text {#ableitungen}
 

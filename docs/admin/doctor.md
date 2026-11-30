@@ -84,6 +84,14 @@ Route und Middleware stehen in Frage, und eine Maschine erreicht ihren eigenen
 Dienst also noch abweisen, den diese Prüfung für gesund erklärt; die Meldung
 nennt darum die öffentliche Adresse zum Nachprüfen von aussen.
 
+### Das Digitale Archiv
+
+`--archive` prüft die [Anbindung an Lotte](lotte-anbindung.md#pruefen): ob die Einstellungen zusammenpassen, ob Lotte antwortet, ob der Schlüssel zum Mandanten gehört und alle nötigen Befugnisse hat, ob das Änderungsfeed abgeholt wird und ob Medien zu lange auf die Prüfung warten. Bei einem Mandanten ohne Lotte meldet es nur, dass keines seiner Medien in Lotte liegt. `--all` enthält diese Prüfung.
+
+```bash
+php artisan anton:doctor --archive --env=<slug>
+```
+
 ## Kein Automatismus
 
 Anton führt die Prüfungen **nicht** von sich aus aus; einen eingebauten

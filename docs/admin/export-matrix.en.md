@@ -9,7 +9,7 @@ native round trip and the SQL dump are backups, everything else is a publication
 or exchange view.**
 
 !!! info "Status"
-    This matrix reflects the state of **26 November 2026**. It is
+    This matrix reflects the state of **30 November 2026**. It is
     maintained together with the exporters.
 
 ## Available formats
@@ -241,6 +241,8 @@ Actors, places and keywords carry a portable UUID too — a re-import anchors th
 to it instead of merging authority records that happen to share a name.
 
 Since anton#706 authority records come back whole: other names, variants and abbreviations, type and subtype, the linked authority data (GND, Wikidata …), the concept schemes with URI and notation, the provisional mark, an actor's privacy and date type, a place's country and coordinates. With them the relations between them and to records. Before, these fields were missing, and **private actors** were lost from the export altogether, from events and descriptors alike, because the export runs on the console signed in as nobody. Backups written with `anton:export-native` before v0.124.0 have this gap.
+
+The native export takes the masters along wherever they are: on the Anton server, in DIMAG or S3, or in [Lotte](lotte-anbindung.md). What is not on disk it fetches as a copy, checks against the stored checksum and stops if it does not match. If a medium in Lotte lacks its MD5 (after a new version in Lotte), it computes it from the master. OCFL and the full E-ARK DIP do the same. Until the next release the native export carried a master from DIMAG or S3 in the ZIP but did not name it in the medium's entry, and `anton:import-native` did not attach it again; such backups can only be completed by hand from the files in the ZIP.
 
 !!! warning "Comments are lost in the round trip"
     «Lossless» refers to the description. Internal

@@ -674,7 +674,7 @@ string · Werte: `missing`, `queued`, `ready`, `failed`
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `route` | string | nein | The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format). · Vorgabe: `upload` · `^[a-z0-9_-]+$` |
+| `route` | string | nein | The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format). On `move` (Anton moving masters it already holds) the files are kept exactly as delivered — no format policy rule runs — and never refused for their format. · Vorgabe: `upload` · `^[a-z0-9_-]+$` |
 | `files` | Liste von object | ja |  |
 | `files[].name` | string | ja | The file name; a path is cut to its last part. |
 | `files[].reference` | string \| null | nein | The client's reference for the object to be; unique per customer. |

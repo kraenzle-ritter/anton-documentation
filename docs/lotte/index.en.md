@@ -3,7 +3,7 @@
 Lotte is the digital archive behind Anton: a service of its own that keeps each media file as an OCFL object and takes over everything that has to do with the bytes. Anton keeps the description and decides who may see what. In short: content in Anton, technique in Lotte. Lotte is a Laravel application of its own, with a database per tenant, its own queue and its own command line; it goes on running, checking and migrating while Anton is under maintenance, or after Anton has been replaced.
 
 !!! note "Under construction"
-    Lotte has been developed but is not yet connected to Anton and not yet in production use (anton#857). Until then, Anton ingests files itself as before, see [Digital archive: overview](../admin/preservation.md). The interface may still change until Anton is connected; these pages describe the state of the service.
+    Lotte has been developed but is not yet in production use (anton#857). Anton can be connected per tenant, see [Connecting to Lotte](../admin/lotte-anbindung.md); no tenant has it switched on yet, a pilot is pending. Until then, Anton ingests files itself as before, see [Digital archive: overview](../admin/preservation.md).
 
 The pages of this section:
 
@@ -85,6 +85,8 @@ An ingest happens in two steps: Lotte accepts the files checked but provisionall
 3. **Commit or discard.** With `commit`, Lotte writes one OCFL object per accepted file, with the events of the checks and an ingestion event, and queues derivatives and text. With `discard`, the client drops the package; nothing remains. A package neither committed nor discarded is discarded by [`lotte:prune-packages`](commands.md#lotte-prune-packages) after the retention time (default 7 days).
 
 Each step can be repeated without creating anything twice: a package with the same `Idempotency-Key` is not created twice, and a committed package answers a second `commit` as it did the first. The checks are the same as in Anton's own ingest ([Checks at every ingest](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); Lotte has taken them over. Operators ingest a folder with [`lotte:ingest`](commands.md#lotte-ingest).
+
+With each package the client names the **route** the files came by (`route`, default `upload`); the format policy goes by it. Two routes never refuse a file for an invalid format: `native_import` and `move`. On `move` Anton brings masters it already holds to Lotte ([Moving existing masters](../admin/lotte-anbindung.md#bestehende-master-umziehen)); there Lotte applies no format rule either. The file stays bit for bit as Anton had it, so that its checksum stays the same; identification and format validation still run and are recorded as events on the object.
 
 ## Derivatives and text {#ableitungen}
 

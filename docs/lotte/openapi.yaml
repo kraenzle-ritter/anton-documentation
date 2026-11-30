@@ -939,7 +939,7 @@ components:
           maxLength: 32
           pattern: '^[a-z0-9_-]+$'
           default: upload
-          description: The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format).
+          description: The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format). On `move` (Anton moving masters it already holds) the files are kept exactly as delivered — no format policy rule runs — and never refused for their format.
         files:
           type: array
           minItems: 1

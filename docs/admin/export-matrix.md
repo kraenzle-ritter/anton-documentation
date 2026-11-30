@@ -8,7 +8,7 @@ ein. Die Kurzfassung: **Nativer Round-Trip und SQL-Dump sind Sicherungen, alles
 andere sind Publikations- und Austauschsichten.**
 
 !!! info "Stand"
-    Diese Matrix bildet den Stand vom **26. November 2026** ab. Sie wird
+    Diese Matrix bildet den Stand vom **30. November 2026** ab. Sie wird
     zusammen mit den Exportern gepflegt.
 
 ## Verfügbare Formate
@@ -245,6 +245,8 @@ Auch Akteur:innen, Orte und Schlagwörter tragen eine portable UUID — ein
 Re-Import verankert sie daran, statt gleichnamige Normdatensätze zu verschmelzen.
 
 Seit anton#706 kommen die Normdatensätze vollständig zurück: weitere Namen, Varianten und Abkürzungen, Typ und Untertyp, die verknüpften Normdaten (GND, Wikidata …), die Begriffsschemata mit URI und Notation, das Merkmal «vorläufig», bei Akteur:innen «privat» und die Datumsart, bei Orten Land und Koordinaten. Dazu die Beziehungen zwischen ihnen und zu Datensätzen. Vorher fehlten diese Felder, und **private Akteur:innen** gingen beim Export ganz verloren, aus Ereignissen wie aus den Deskriptoren, weil der Export auf der Konsole ohne Anmeldung läuft. Sicherungen, die vor v0.124.0 mit `anton:export-native` geschrieben wurden, haben diese Lücke.
+
+Die Master nimmt der native Export mit, wo sie auch liegen: auf dem Anton-Server, in DIMAG oder S3, oder in [Lotte](lotte-anbindung.md). Was nicht auf der Platte liegt, holt er als Kopie, prüft sie gegen die gespeicherte Prüfsumme und bricht ab, wenn sie nicht passt. Fehlt einem Medium in Lotte die MD5 (nach einer neuen Version in Lotte), rechnet er sie aus dem Master nach. OCFL und der vollständige E-ARK DIP verfahren ebenso. Bis zur nächsten Version nannte der native Export einen Master aus DIMAG oder S3 zwar im ZIP, aber nicht im Eintrag des Mediums, und `anton:import-native` hängte ihn nicht wieder an; solche Sicherungen lassen sich nur mit den Dateien aus dem ZIP von Hand vervollständigen.
 
 !!! warning "Kommentare gehen beim Round-Trip verloren"
     «Verlustfrei» bezieht sich auf die Erschliessung. Interne

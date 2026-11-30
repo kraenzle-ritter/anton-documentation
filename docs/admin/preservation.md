@@ -2,7 +2,7 @@
 
 Anton übernimmt digitale Unterlagen geprüft, erkennt ihre Formate und hält fest, wie gut sie sich erhalten lassen. Einen Master verändert Anton nur, wo das Archiv es eingerichtet oder veranlasst hat: bei der Übernahme durch eine Format-Regel oder die Verarbeitung beim QR-Upload, danach durch eine Migration (siehe [Speicherung](#speicherung)). Die Speicherung selbst und ihre Redundanz leistet die Betriebsinfrastruktur; bei Installationen mit angebundenem Langzeitarchiv übernimmt dieses die Bitstream-Sicherung. Diese Seite zeigt, wie sich die Aufgaben verteilen, und verweist auf die Detailseiten. Sie beantwortet ausserdem die Frage, welches Artefakt eine **Sicherung** ist und welches eine **Publikationsansicht**.
 
-Künftig übernimmt [Lotte](../lotte/index.md), ein eigener Dienst für das Digitale Archiv, die Dateien und alles, was mit ihren Bytes zu tun hat; Anton ist noch nicht daran angebunden und arbeitet bis dahin wie auf dieser Seite beschrieben.
+Künftig übernimmt [Lotte](../lotte/index.md), ein eigener Dienst für das Digitale Archiv, die Dateien und alles, was mit ihren Bytes zu tun hat. Anton lässt sich je Mandant an Lotte anbinden ([Anbindung an Lotte](lotte-anbindung.md)); eingeschaltet ist das noch bei keinem Mandanten, ein Pilot steht aus. Bis dahin arbeitet Anton wie auf dieser Seite beschrieben.
 
 ## Aufgabenteilung
 
@@ -305,3 +305,5 @@ die Bitstream-Sicherung des Masters bei DIMAG.
     Auf diesen Installationen prüft das Langzeitarchiv die Master. `media:check`
     überspringt sie deshalb mit dem Hinweis, dass die Dateien in DIMAG liegen.
     Auf Wunsch löscht Anton nach verifizierter Übergabe die lokale Kopie.
+
+Bei Mandanten, die an [Lotte](lotte-anbindung.md) angebunden sind, liegen die Master in Lotte, und Lotte prüft sie; `media:check`, `media:snapshot`, `media:repair` und die übrigen Prüfbefehle lassen diese Medien aus.

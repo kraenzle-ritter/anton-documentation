@@ -140,6 +140,7 @@ nav:
       - KI-Assistenten (MCP): admin/mcp.md
     - Digitales Archiv:
       - Überblick: admin/preservation.md
+      - Anbindung an Lotte: admin/lotte-anbindung.md
       - Export-Matrix: admin/export-matrix.md
       - Preservation Planning: admin/preservation-planning.md
       - 'Bilder: Formate und Eigenschaften': admin/formate-bild.md
@@ -306,6 +307,7 @@ plugins:
                 - AI assistants (MCP): admin/mcp.md
               - Digital archive:
                 - Overview: admin/preservation.md
+                - Connecting to Lotte: admin/lotte-anbindung.md
                 - Export matrix: admin/export-matrix.md
                 - Preservation planning: admin/preservation-planning.md
                 - 'Images: formats and properties': admin/formate-bild.md

@@ -82,6 +82,14 @@ cannot always reach its own public name. A proxy in front of Anton can still
 refuse a harvester that this check calls healthy, which is why the message
 names the public address to try from outside.
 
+### The digital archive
+
+`--archive` checks the [connection to Lotte](lotte-anbindung.md#pruefen): whether the settings fit together, whether Lotte answers, whether the key belongs to the tenant and has every ability needed, whether the change feed is collected and whether media wait too long for the check. For a tenant without Lotte it only says that none of its media is in Lotte. `--all` includes this check.
+
+```bash
+php artisan anton:doctor --archive --env=<slug>
+```
+
 ## No automatism
 
 Anton does **not** run the checks of its own accord; there is no built-in

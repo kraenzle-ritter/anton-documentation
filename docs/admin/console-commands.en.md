@@ -321,6 +321,23 @@ php artisan media:derivatives --backfill --limit=500 --env=besenval
 
 What could not be made three times Anton no longer tries: something is wrong with the medium. Such derivatives are listed in preservation planning under «Derivatives», in the monthly report as a finding and in `anton:doctor --media`.
 
+### Digital archive: Lotte {#digitales-archiv-lotte}
+
+For tenants connected to [Lotte](lotte-anbindung.md), or moving there:
+
+**`archive:pull-changes`**{#archivepull-changes} applies the entries of Lotte's change feed since the last run: withdrawn objects, new versions, text for the search, the state of derivatives. Runs as a cron job every minute; two runs for the same tenant never overlap. `--limit` (default 500) and `--batches` (20) bound one run; the next one goes on.
+
+```bash
+php artisan archive:pull-changes --env=besenval
+```
+
+**`archive:move-to-lotte`**{#archivemove-to-lotte} moves the masters still on the Anton server to Lotte, each checked against Anton's SHA-512 before sending and after the commit, with a protocol per run. Without `--delete-local` the local master stays. Details in [Moving existing masters](lotte-anbindung.md#bestehende-master-umziehen).
+
+```bash
+php artisan archive:move-to-lotte --env=besenval --dry-run
+php artisan archive:move-to-lotte --env=besenval --limit=100
+```
+
 ## Search (Typesense)
 
 The [instant search](typesense.md) maintains its own index. In case of problems
@@ -457,6 +474,7 @@ php artisan anton:doctor --env=besenval --all -vv
 
 ```
     --all           check everything
+    --archive       connection to Lotte (digital archive)
     --binaries      external programs
     --closure       closure table (repair with --repair)
     --database      position collisions
@@ -579,6 +597,13 @@ up to date with every change to the commands.
 | `anton:update-release-year` | Materialize release_year_calculated (the single effective release year) for all objects (#256). |
 | `anton:upwd` | Set the password of an account; without the password argument it is asked for hidden. |
 
+### archive: (2)
+
+| Command | Description |
+|---|---|
+| `archive:move-to-lotte` | Move the masters kept on this server to Lotte, each checked against Anton's SHA-512, with a pr… |
+| `archive:pull-changes` | Apply the entries of Lotte's change feed after the tenant's cursor (digital archive, #857) |
+
 ### contract: (2)
 
 | Command | Description |
@@ -651,7 +676,7 @@ up to date with every change to the commands.
 | `resources:sync` | Anton-specific resources (external links) management |
 | `resources:test-resources` | Check that every configured resource provider still answers |
 
-### sip: (6)
+### sip: (5)
 
 | Command | Description |
 |---|---|
@@ -659,7 +684,6 @@ up to date with every change to the commands.
 | `sip:check-import` | Check the import of a SIP after it was done. Revert it if something failed downstream (INGE, D… |
 | `sip:import-agate` | Run an agate-driven SIP import for an existing Importevent (issue #190). |
 | `sip:import-file` | Import a large package in anton-import-format that lies on the server (#818). |
-| `sip:load-xml` | Transform a metadata.xml to LoadXml which can be fed to Dimag |
 | `sip:reconcile` | Reconcile SIP state across Anton DB, Inge and Dimag. Shows per-run media counts and flags disc… |
 
 ### storage: (3)

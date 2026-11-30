@@ -2,7 +2,7 @@
 
 Anton ingests digital records with verification, identifies their formats and records how well they can be preserved. Anton changes a master only where the archive has set it up or asked for it: at ingest through a format rule or the processing of a QR upload, afterwards through a migration (see [Storage](#speicherung)). Storage itself and its redundancy are provided by the operating infrastructure; in installations with a connected long-term archive, that archive takes over bitstream preservation. This page shows how the tasks are divided and refers to the detail pages. It also answers the question of which artefact is a **backup** and which is a **publication view**.
 
-In future, [Lotte](../lotte/index.md), a digital archive service of its own, takes over the files and everything that has to do with their bytes; Anton is not connected to it yet and works as described on this page until then.
+In future, [Lotte](../lotte/index.md), a digital archive service of its own, takes over the files and everything that has to do with their bytes. Anton can be connected to Lotte per tenant ([Connecting to Lotte](lotte-anbindung.md)); no tenant has it switched on yet, a pilot is pending. Until then Anton works as described on this page.
 
 ## Division of tasks {#aufgabenteilung}
 
@@ -295,3 +295,5 @@ that, the bitstream preservation of the master lies with DIMAG.
     On these installations, the long-term archive checks the masters.
     `media:check` therefore skips them with a note that the files are held in
     DIMAG. On request, Anton deletes the local copy after a verified handover.
+
+For tenants connected to [Lotte](lotte-anbindung.md) the masters are in Lotte, and Lotte checks them; `media:check`, `media:snapshot`, `media:repair` and the other checking commands leave these media out.
