@@ -128,7 +128,7 @@ A tenant is backed up when two things are backed up:
 - its database `<slug>_archiv`, as a dump in the same nightly run as the tenant's Anton database;
 - its folder `<base>/<slug>/`, as a snapshot like the media files, to another system and another location.
 
-`ocfl/` is irreplaceable: it holds the masters, their earlier versions, the metadata copies and the preservation events. OCFL is self-describing; a backed-up folder can be checked and read without Lotte's database. `derivatives/` and `text/` can be made again, `work/` holds only what has not been committed yet. Besides the index, the database holds what is not in the folder: clients and keys, open packages, jobs and the change feed.
+`ocfl/` is irreplaceable: it holds the masters, their earlier versions, the metadata copies and the preservation events. OCFL is self-describing; a backed-up folder can be checked and read without Lotte's database. `derivatives/` and `text/` can be made again, `work/` holds only what has not been committed yet, and in `work/quarantine/` the damaged objects that `lotte:repair` replaced. Besides the index, the database holds what is not in the folder: clients and keys, open packages, jobs and the change feed.
 
 ## Monitoring {#ueberwachung}
 
@@ -149,3 +149,14 @@ php artisan lotte:derive beispiel
 ```
 
 `lotte:rebuild-index` writes no entries into the change feed. Where it changed the index it says so; the clients then resync those objects. Clients, keys, open packages, jobs and the change feed exist only in the database. If it is missing altogether, `lotte:tenant:init` creates it empty before `lotte:rebuild-index` runs. The clients then get new keys, reset their position in the change feed to 0 and resync all objects, because the new feed starts empty.
+
+### Repairing a damaged object {#reparatur}
+
+When `lotte:verify` reports an object as invalid, [`lotte:repair`](commands.md#lotte-repair) takes it back from another copy. `--from` names the storage root of a copy, as a decrypted view (copy 2, else 3, 4); several `--from` are tried in order.
+
+```bash
+php artisan lotte:repair beispiel <uuid> --from=/mnt/kopie2/beispiel/ocfl --from=/mnt/kopie3/beispiel/ocfl --operator=<name>
+php artisan lotte:repair beispiel <uuid> --from=/mnt/kopie2/beispiel/ocfl --from=/mnt/kopie3/beispiel/ocfl --operator=<name> --confirm
+```
+
+It takes the first copy that is valid against its inventory and with `ocfl-py`, is at the same head (version) as the index and holds the same master; where the damaged object's inventory is still intact, the copy must also have that same inventory. A copy at an earlier head is refused, because the versions since would be lost with it. Without `--confirm` the command only says which copy it would take. With `--confirm` it stages the copy in `work/repair/`, checks it there once more, moves the damaged object to `work/quarantine/<uuid>-<time>` and puts the copy in its place. A `recovery` event in a new version then records which copy, where the damaged object went and who repaired it. A sound object is left as it is. When the quarantine is emptied is not decided yet.

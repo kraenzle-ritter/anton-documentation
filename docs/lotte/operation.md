@@ -128,7 +128,7 @@ Ein Mandant ist gesichert, wenn zwei Dinge gesichert sind:
 - seine Datenbank `<slug>_archiv`, als Dump im selben nächtlichen Lauf wie die Anton-Datenbank des Mandanten;
 - sein Ordner `<basis>/<slug>/`, als Snapshot wie die Mediendateien, auf ein anderes System und an einen anderen Standort.
 
-Unersetzlich ist `ocfl/`: Dort liegen die Master, ihre früheren Fassungen, die Metadaten-Kopien und die Erhaltungsereignisse. OCFL beschreibt sich selbst; ein gesicherter Ordner lässt sich ohne Lottes Datenbank prüfen und lesen. `derivatives/` und `text/` lassen sich neu erzeugen, `work/` enthält nur, was noch nicht abgeschlossen ist. Die Datenbank enthält neben dem Index, was im Ordner nicht steht: Clients und Schlüssel, offene Pakete, Aufträge und das Änderungsfeed.
+Unersetzlich ist `ocfl/`: Dort liegen die Master, ihre früheren Fassungen, die Metadaten-Kopien und die Erhaltungsereignisse. OCFL beschreibt sich selbst; ein gesicherter Ordner lässt sich ohne Lottes Datenbank prüfen und lesen. `derivatives/` und `text/` lassen sich neu erzeugen, `work/` enthält nur, was noch nicht abgeschlossen ist, und in `work/quarantine/` die beschädigten Objekte, die `lotte:repair` ersetzt hat. Die Datenbank enthält neben dem Index, was im Ordner nicht steht: Clients und Schlüssel, offene Pakete, Aufträge und das Änderungsfeed.
 
 ## Überwachung {#ueberwachung}
 
@@ -149,3 +149,14 @@ php artisan lotte:derive beispiel
 ```
 
 `lotte:rebuild-index` schreibt keine Einträge ins Änderungsfeed. Wo er den Index geändert hat, sagt er es; die Clients gleichen diese Objekte dann neu ab. Clients, Schlüssel, offene Pakete, Aufträge und das Änderungsfeed stehen nur in der Datenbank. Fehlt sie ganz, legt `lotte:tenant:init` sie leer an, bevor `lotte:rebuild-index` läuft. Die Clients bekommen dann neue Schlüssel, setzen ihren Stand im Änderungsfeed auf 0 zurück und gleichen alle Objekte neu ab, denn das neue Feed beginnt leer.
+
+### Ein beschädigtes Objekt reparieren {#reparatur}
+
+Meldet `lotte:verify` ein Objekt als ungültig, holt [`lotte:repair`](commands.md#lotte-repair) es aus einer anderen Kopie zurück. `--from` nennt die Ablage einer Kopie, als entschlüsselte Ansicht (Kopie 2, sonst 3, 4); mehrere `--from` werden der Reihe nach versucht.
+
+```bash
+php artisan lotte:repair beispiel <uuid> --from=/mnt/kopie2/beispiel/ocfl --from=/mnt/kopie3/beispiel/ocfl --operator=<name>
+php artisan lotte:repair beispiel <uuid> --from=/mnt/kopie2/beispiel/ocfl --from=/mnt/kopie3/beispiel/ocfl --operator=<name> --confirm
+```
+
+Genommen wird die erste Kopie, die gegen ihr Inventar und mit `ocfl-py` gültig ist, beim selben Stand (Version) steht wie der Index und denselben Master enthält; ist das Inventar des beschädigten Objekts noch intakt, muss die Kopie auch dasselbe Inventar haben. Eine Kopie mit älterem Stand wird abgelehnt, denn mit ihr gingen die Versionen seither verloren. Ohne `--confirm` sagt der Befehl nur, welche Kopie er nähme. Mit `--confirm` legt er die Kopie in `work/repair/` bereit, prüft sie dort noch einmal, verschiebt das beschädigte Objekt nach `work/quarantine/<uuid>-<zeit>` und setzt die Kopie an seine Stelle. Dann hält ein Ereignis `recovery` in einer neuen Version fest, aus welcher Kopie, wohin das beschädigte Objekt ging und wer repariert hat. Ein gesundes Objekt lässt der Befehl, wie es ist. Wann die Quarantäne geleert wird, ist noch nicht entschieden.

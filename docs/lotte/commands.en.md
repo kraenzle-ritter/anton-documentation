@@ -278,6 +278,22 @@ php artisan lotte:rebuild-index [--prune] [--] <tenant>
 | `<tenant>` |  |  |
 | `--prune` | remove index rows whose object is not in the storage root |  |
 
+### `lotte:repair` {#lotte-repair}
+
+Repair a damaged object from a copy in another storage root (operator only)
+
+```bash
+php artisan lotte:repair [--from [FROM]] [--operator [OPERATOR]] [--confirm] [--] <tenant> <object>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` |  |  |
+| `<object>` | the object's UUID |  |
+| `--from=…` | the storage root of a copy, tried in the order given |  |
+| `--operator=…` | who repairs it (required) |  |
+| `--confirm` | repair for real; without it only say which copy would be taken |  |
+
 ### `lotte:show` {#lotte-show}
 
 Show an OCFL object of a customer
