@@ -1883,6 +1883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="/en/api/" class="md-nav__link">
         
   
@@ -1918,10 +1945,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1939,8 +1966,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2412,7 +2439,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/forms/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/forms/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-11-23</span>
     </div>
   
   
@@ -2575,8 +2602,8 @@ normalen Spalten-Editor übergibt. Ab da lassen sich Spalten und Beschriftungen
 wie bei jedem anderen Formular ändern. Blosses Ansehen ändert nichts — erst
 <strong>Konfigurieren</strong> legt das editierbare Formular an.</p>
 <h2 id="beziehungen-zwischen-datensaetzen">Beziehungen zwischen Datensätzen<a class="headerlink" href="#beziehungen-zwischen-datensaetzen" title="Permanent link">&para;</a></h2>
-<p>Ein Datensatz kann in einen anderen <strong>eingebunden</strong> sein, etwa ein Blatt in ein gebundenes Exemplar. Im Archivbaum bleibt das Blatt, wo es ist; das Exemplar führt im Modul <strong>Beziehungen</strong> unter <strong>enthält</strong> alle eingebundenen Blätter auf, mit Signatur, Titel (ohne eigenen Titel der des übergeordneten Datensatzes) und alter Signatur, nach der alten Signatur geordnet. Das Blatt nennt unter <strong>eingebunden in</strong> das Exemplar. Datensätze, die jemand nicht sehen darf, fehlen in seiner Liste.</p>
-<p>Dafür muss die Einstellung <code>object_relations</code> unter <strong>Admin → Einstellungen</strong> eingeschaltet sein (Vorgabe: aus) und das Modul <strong>Beziehungen</strong> in der Detailansicht der betreffenden Formulare stehen. Anton setzt es in kein Objektformular von selbst; man fügt es im Formular-Editor hinzu. Die Beziehungen selbst werden heute über Importe und Befehle gesetzt, nicht im Formular (anton#706).</p>
+<p>Ein Datensatz kann in einen anderen <strong>eingebunden</strong> sein, etwa ein Blatt in ein gebundenes Exemplar. Im Archivbaum bleibt das Blatt, wo es ist; das Exemplar führt im Modul <strong>Beziehungen</strong> unter <strong>enthält</strong> alle eingebundenen Blätter auf, mit Signatur, Titel (ohne eigenen Titel der des übergeordneten Datensatzes) und alter Signatur, nach der alten Signatur geordnet. Das Blatt nennt unter <strong>eingebunden in</strong> das Exemplar. Datensätze, die jemand nicht sehen darf, fehlen in seiner Liste. Das gilt auch für Besucherinnen und Besucher ohne Konto: Sie sehen einen verknüpften Datensatz, wenn er öffentlich ist, etwa das Original zu einer Kopie (anton#868).</p>
+<p>Dafür muss die Einstellung <code>object_relations</code> unter <strong>Admin → Einstellungen</strong> eingeschaltet sein (Vorgabe: aus) und das Modul <strong>Beziehungen</strong> in der Detailansicht der betreffenden Formulare stehen. Anton setzt es in kein Objektformular von selbst; man fügt es im Formular-Editor hinzu. Die Beziehungen selbst werden heute über Importe und Befehle gesetzt, nicht im Formular (anton#706), etwa mit <code>anton:bind-sheets-to-copies</code> oder <code>anton:relate-by-identifier</code> (siehe <a href="../console-commands/">Konsolenbefehle</a>).</p>
 <h2 id="standard-sortierung">Standard-Sortierung<a class="headerlink" href="#standard-sortierung" title="Permanent link">&para;</a></h2>
 <p>In Listenformularen, also den Objektlisten und den eingebetteten Tabellen, hat
 der Spalten-Editor eine Spalte <strong>Standard-Sortierung</strong>. Wählen Sie dort bei

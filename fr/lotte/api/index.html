@@ -1,0 +1,4761 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Andreas Kraenzle, Gerold Ritter">
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../lotte/api/" hreflang="de">
+        
+          <link rel="alternate" href="../../../en/lotte/api/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="fr">
+        
+          <link rel="alternate" href="../../../it/lotte/api/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../../images/favicon-anton.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Lotte: API-Referenz - Anton – Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7COpen+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Open Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/anton.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lotte-api-referenz" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../" title="Anton – Documentation" class="md-header__button md-logo" aria-label="Anton – Documentation" data-md-component="logo">
+      
+  <img src="../../../images/kr_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Anton – Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lotte: API-Referenz
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../lotte/api/" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../en/lotte/api/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../it/lotte/api/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Partager" aria-label="Partager" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kraenzle-ritter/anton-documentation" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    anton-documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Anton – Documentation" class="md-nav__button md-logo" aria-label="Anton – Documentation" data-md-component="logo">
+      
+  <img src="../../../images/kr_logo.png" alt="logo">
+
+    </a>
+    Anton – Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kraenzle-ritter/anton-documentation" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    anton-documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilisation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilisation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prise en main
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Description
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unités de description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de classement et déplacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulaires et champs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/antonevents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Événements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/markdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Champs de texte et Markdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/comments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commentaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Données d'autorité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Données d'autorité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/actors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acteur·trice·s
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/places/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lieux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/keywords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mots-clés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/locations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lieux de conservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/authorities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synchronisation des données d'autorité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/editor-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Données d'autorité dans l'éditeur XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Médias
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Médias
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Médias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/gallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Galerie de médias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/qr-upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Téléversement par code QR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/movie-tracks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenu des films
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accès et délais de protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recherche
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche plein texte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/search-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche instantanée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/record-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche au-dessus de la liste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/weighted-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche pondérée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/correspondences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correspondances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/cart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connecter des assistants IA (MCP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import et export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Import et export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/sip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIP Ingest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/download-dip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Télécharger un DIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/my-exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mes exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestion
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestion
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/loans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prêt d'objets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sélection et actions groupées
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/ai-cataloging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description assistée par IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/languages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration linguistique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connexion
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connexion
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/2FA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentification à deux facteurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/passkey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentification par passkey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil et paramètres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/en/developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/en/admin/requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/en/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    FAQ
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ générales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/anton_as_service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anton as a Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/anton_on_premises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anton on Premises
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/open_source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/longterm_archives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive numérique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/erschliessung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description archivistique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration et import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/recherche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherche et consultation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/installationen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#grundsaetze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grundsätze
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiederholen ohne Doppel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hochladen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hochladen in Teilen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aenderungsfeed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Das Änderungsfeed lesen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signierte-adressen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signierte Adressen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alle Routen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alle Routen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tag-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-derivatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derivatives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jobs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tag-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datenstrukturen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+    <div class="page-meta">
+        <span class="page-meta__langs">
+          <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/lotte/api/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/lotte/api/" hreflang="en" lang="en">English</a></span>
+        <span class="page-meta__date">Last updated: 2026-11-30</span>
+    </div>
+  
+  
+                  
+
+
+  
+  
+
+
+<h1 id="lotte-api-referenz">Lotte: API-Referenz<a class="headerlink" href="#lotte-api-referenz" title="Permanent link">&para;</a></h1>
+<p>Lotte bietet eine REST-Schnittstelle für Clients wie Anton. Diese Seite erklärt die Grundsätze und listet darunter jede Route; die Liste wird aus der OpenAPI-Beschreibung erzeugt, die mit Lotte gepflegt und dort gegen die Routen getestet wird. Die Beschreibung selbst gibt es zum Herunterladen: <a href="../../../lotte/openapi.yaml">openapi.yaml</a> (OpenAPI 3.1).</p>
+<h2 id="grundsaetze">Grundsätze<a class="headerlink" href="#grundsaetze" title="Permanent link">&para;</a></h2>
+<p>Jede Anfrage nennt den Mandanten im Pfad, <code>/t/&lt;slug&gt;/…</code>. Lotte wählt zuerst die Datenbank dieses Mandanten und prüft erst dann den Schlüssel, als Bearer-Token in der Kopfzeile <code>Authorization</code>. Ein Schlüssel gilt darum nur für seinen eigenen Mandanten, und jeder trägt eine Reihe von Befugnissen (<code>read</code>, <code>ingest</code>, <code>jobs</code>, <code>withdraw</code>, <code>metadata</code>; siehe <a href="../operation/#clients">Clients und Schlüssel</a>). Ohne Schlüssel antworten nur <code>/health</code> und die signierten Adressen unter <code>/s/&lt;slug&gt;/…</code>.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer &lt;schlüssel&gt;"</span><span class="w"> </span>https://&lt;lotte&gt;/t/&lt;slug&gt;/whoami
+</code></pre></div>
+<p>Objekte stehen im Pfad mit ihrer UUID; in Antworten und im Änderungsfeed heissen sie mit ihrer OCFL-ID <code>urn:uuid:&lt;uuid&gt;</code>. Fehler antworten mit JSON, <code>{"message": "…"}</code>, bei ungültigen Angaben zusätzlich mit <code>errors</code> je Feld.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>202</td>
+<td>eine Ableitung oder der Text ist noch nicht da und steht jetzt in der Warteschlange; nach <code>Retry-After</code> Sekunden wieder fragen</td>
+</tr>
+<tr>
+<td>401</td>
+<td>kein Schlüssel, ein widerrufener Schlüssel oder einer eines anderen Mandanten</td>
+</tr>
+<tr>
+<td>403</td>
+<td>dem Schlüssel fehlt die Befugnis der Route; bei signierten Adressen: Signatur falsch oder abgelaufen</td>
+</tr>
+<tr>
+<td>404</td>
+<td>kein solcher Mandant, oder kein solches Objekt, Paket oder solcher Auftrag dieses Mandanten bzw. Clients</td>
+</tr>
+<tr>
+<td>409</td>
+<td>die Anfrage passt nicht zum Zustand des Pakets oder zu den bisher empfangenen Bytes</td>
+</tr>
+<tr>
+<td>410</td>
+<td>das Objekt ist zurückgezogen; die Antwort nennt den Grund</td>
+</tr>
+<tr>
+<td>422</td>
+<td>ungültige Angaben, oder es fehlt die Kopfzeile <code>Idempotency-Key</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="idempotenz">Wiederholen ohne Doppel<a class="headerlink" href="#idempotenz" title="Permanent link">&para;</a></h2>
+<p><code>POST /packages</code> und <code>POST /jobs</code> verlangen die Kopfzeile <code>Idempotency-Key</code>, einen Schlüssel des Clients für diese eine Anfrage. Kommt dieselbe Anfrage mit demselben Schlüssel noch einmal, etwa weil die Antwort verloren ging, antwortet Lotte mit 200 und dem Paket bzw. Auftrag vom ersten Mal und legt nichts neu an. Auch <code>check</code>, <code>commit</code> und <code>discard</code> eines Pakets und das Zurückziehen eines Objekts lassen sich wiederholen: Die zweite Anfrage ändert nichts und antwortet mit dem Stand nach der ersten.</p>
+<h2 id="hochladen">Hochladen in Teilen<a class="headerlink" href="#hochladen" title="Permanent link">&para;</a></h2>
+<p>Eine Datei eines Pakets geht mit <code>PUT /t/&lt;slug&gt;/packages/&lt;paket&gt;/files/&lt;n&gt;</code> als rohe Bytes; <code>&lt;n&gt;</code> ist ihre Stelle in der Beschreibung, ab 0. Grosse Dateien gehen in Teilen, je mit <code>Content-Range</code>; Lotte nimmt nur den Teil, der dort beginnt, wo der letzte aufhörte, und antwortet mit <code>Upload-Offset</code>. Nach einem Abbruch sagt <code>HEAD</code> auf dieselbe Adresse, wie viele Bytes angekommen sind.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer &lt;schlüssel&gt;"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Range: bytes 0-1048575/52428800"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>--data-binary<span class="w"> </span>@teil-1<span class="w"> </span>https://&lt;lotte&gt;/t/&lt;slug&gt;/packages/&lt;paket&gt;/files/0
+curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer &lt;schlüssel&gt;"</span><span class="w"> </span>https://&lt;lotte&gt;/t/&lt;slug&gt;/packages/&lt;paket&gt;/files/0
+</code></pre></div>
+<h2 id="aenderungsfeed">Das Änderungsfeed lesen<a class="headerlink" href="#aenderungsfeed" title="Permanent link">&para;</a></h2>
+<p>Ein Client merkt sich die letzte Folgenummer, die er verarbeitet hat, und fragt mit ihr nach: <code>GET /t/&lt;slug&gt;/changes?since=&lt;folge&gt;&amp;limit=&lt;1…1000&gt;</code>. Die Antwort enthält die Einträge danach, in Reihenfolge, und <code>next</code>, die Nummer für die nächste Anfrage; ist nichts Neues da, bleibt <code>next</code> gleich. Weil Einträge in der Reihenfolge ihrer Nummer sichtbar werden und nie geändert werden, geht keiner verloren. Welche Arten es gibt, steht im <a href="../#aenderungsfeed">Überblick</a> und unten bei <a href="#schema-changekind">ChangeKind</a>.</p>
+<h2 id="signierte-adressen">Signierte Adressen<a class="headerlink" href="#signierte-adressen" title="Permanent link">&para;</a></h2>
+<p>Ein Browser hat keinen Schlüssel. Für ihn gibt <code>GET /t/&lt;slug&gt;/objects/&lt;objekt&gt;/derivatives/&lt;ableitung&gt;/url</code> eine signierte Adresse unter <code>/s/&lt;slug&gt;/…</code> zurück, die einige Minuten gilt (Vorgabe 15). Sie liefert nur eine fertige Ableitung, stellt nichts in die Warteschlange und antwortet bei einem zurückgezogenen Objekt mit 410.</p>
+<h2 id="routen">Alle Routen<a class="headerlink" href="#routen" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Automatisch erzeugt</p>
+<p>Dieser Abschnitt wird aus Lottes <code>openapi.yaml</code> erzeugt (<code>scripts/gen-api-reference.py</code>); die Beschreibungen stehen in der Sprache des Codes (Englisch).</p>
+</div>
+<!-- BEGIN generated api reference -->
+
+<p>Version <code>0.1.0-draft</code> · <a href="../../../lotte/openapi.yaml">OpenAPI-Beschreibung herunterladen</a></p>
+<h3 id="tag-client">Client<a class="headerlink" href="#tag-client" title="Permanent link">&para;</a></h3>
+<p>What a key belongs to and may do.</p>
+<h4 id="op-whoami"><code>GET /t/{tenant}/whoami</code><a class="headerlink" href="#op-whoami" title="Permanent link">&para;</a></h4>
+<p><strong>The customer, client and abilities of the key.</strong> A client's first check; needs a valid key but no ability.</p>
+<p>Zugang: Schlüssel, keine besondere Befugnis</p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The key's customer, client and abilities.</td>
+<td><code>application/json</code> <a href="#schema-whoami">Whoami</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-objects">Objects<a class="headerlink" href="#tag-objects" title="Permanent link">&para;</a></h3>
+<p>OCFL objects, one per medium; their files, metadata copy and withdrawal.</p>
+<h4 id="op-objects-show"><code>GET /t/{tenant}/objects/{object}</code><a class="headerlink" href="#op-objects-show" title="Permanent link">&para;</a></h4>
+<p><strong>An object with its versions, files and events.</strong> The OCFL inventory as the client needs it: every version with its files (logical path, sha512 digest, size), the head, the client's reference and the preservation events of the head (<code>metadata/events.json</code>).</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The object.</td>
+<td><code>application/json</code> <a href="#schema-archiveobject">ArchiveObject</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-withdraw"><code>DELETE /t/{tenant}/objects/{object}</code><a class="headerlink" href="#op-objects-withdraw" title="Permanent link">&para;</a></h4>
+<p><strong>Withdraw an object.</strong> Writes a new version whose <code>metadata/object.json</code> says <code>withdrawn</code> (reason, time, client) and adds a <code>withdrawal</code> event; removes the derivative and text files and their rows; adds <code>object.withdrawn</code> to the feed. The content stays in OCFL until an operator purges it (<code>lotte:purge</code>; the rule when that is allowed is not decided yet). Afterwards the object, its files, derivatives, text and signed URLs answer 410; jobs skip it. Withdrawing it again answers 200 with <code>withdrawn: false</code> and adds no version.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>withdraw</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): object</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td>ja</td>
+<td>Why the object is withdrawn; kept in the object and in the feed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The object is withdrawn (by this request or before).</td>
+<td><code>application/json</code> <a href="#schema-withdrawalresult">WithdrawalResult</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The request is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-file"><code>GET /t/{tenant}/objects/{object}/files/{path}</code><a class="headerlink" href="#op-objects-file" title="Permanent link">&para;</a></h4>
+<p><strong>A file of an object, of the head or an earlier version.</strong> Streamed as an attachment.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The logical path inside the object, slashes included, e.g. <code>data/scan.tif</code> or <code>metadata/description.json</code>.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Abfrage</td>
+<td>nein</td>
+<td>string</td>
+<td>The OCFL version (<code>v1</code>, <code>v2</code>, …); the head when not given. · <code>^v[0-9]+$</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The file.</td>
+<td><code>application/octet-stream</code></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such object, version, or file in that version.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-metadata"><code>PUT /t/{tenant}/objects/{object}/metadata</code><a class="headerlink" href="#op-objects-metadata" title="Permanent link">&para;</a></h4>
+<p><strong>A new metadata copy.</strong> The JSON body, as sent, becomes the new <code>metadata/description.json</code> in a new version with a <code>metadata modification</code> event, and the feed gets <code>object.metadata_updated</code>. The same copy again adds no version and answers 200 with <code>updated: false</code>. What is in the copy is the client's; Lotte does not interpret it.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>metadata</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): object</p>
+<p>The metadata copy (a JSON object, not a list).</p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The head after the request.</td>
+<td><code>application/json</code> <a href="#schema-metadataresult">MetadataResult</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The request is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-derivatives">Derivatives<a class="headerlink" href="#tag-derivatives" title="Permanent link">&para;</a></h3>
+<p>Access copies, thumbnails, posters and text, kept outside OCFL and made again at will.</p>
+<h4 id="op-objects-derivative"><code>GET /t/{tenant}/objects/{object}/derivatives/{conversion}</code><a class="headerlink" href="#op-objects-derivative" title="Permanent link">&para;</a></h4>
+<p><strong>A derivative of an object.</strong> The file when it is ready. Not made yet: 202 with <code>Retry-After</code>, and the conversion is queued; a request never converts by itself.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+<tr>
+<td><code>conversion</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The conversion: <code>web</code> (access copy), <code>thumb</code> (thumbnail), <code>poster</code> (video still); which ones an object has depends on its MIME type. The text has its own route. · <code>^[a-z0-9_-]+$</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The derivative.</td>
+<td><code>image/jpeg</code><br><code>application/pdf</code><br><code>video/mp4</code><br><code>audio/mpeg</code></td>
+</tr>
+<tr>
+<td>202</td>
+<td>Not made yet; queued now. Ask again after <code>Retry-After</code> seconds. · Kopfzeilen: <code>Retry-After</code></td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with <code>status: failed</code>).</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-derivative-url"><code>GET /t/{tenant}/objects/{object}/derivatives/{conversion}/url</code><a class="headerlink" href="#op-objects-derivative-url" title="Permanent link">&para;</a></h4>
+<p><strong>A short-lived signed URL to a derivative.</strong> For a browser that has no key: a URL below <code>/s/{tenant}/…</code>, valid for a few minutes (default 15). Only for a ready derivative; otherwise the same answers as the derivative itself.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+<tr>
+<td><code>conversion</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The conversion: <code>web</code> (access copy), <code>thumb</code> (thumbnail), <code>poster</code> (video still); which ones an object has depends on its MIME type. The text has its own route. · <code>^[a-z0-9_-]+$</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The signed URL.</td>
+<td><code>application/json</code> <a href="#schema-signedurl">SignedUrl</a></td>
+</tr>
+<tr>
+<td>202</td>
+<td>Not made yet; queued now. Ask again after <code>Retry-After</code> seconds. · Kopfzeilen: <code>Retry-After</code></td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with <code>status: failed</code>).</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-text"><code>GET /t/{tenant}/objects/{object}/text</code><a class="headerlink" href="#op-objects-text" title="Permanent link">&para;</a></h4>
+<p><strong>The text of an object.</strong> Extracted text (PDF text layer, office documents, plain text) or, where the customer has OCR on, text by OCR; as written, UTF-8. Not made yet: 202 with <code>Retry-After</code>, and queued.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The text.</td>
+<td><code>text/plain</code></td>
+</tr>
+<tr>
+<td>202</td>
+<td>Not made yet; queued now. Ask again after <code>Retry-After</code> seconds. · Kopfzeilen: <code>Retry-After</code></td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with <code>status: failed</code>).</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-signed-derivative"><code>GET /s/{tenant}/objects/{object}/derivatives/{conversion}</code><a class="headerlink" href="#op-signed-derivative" title="Permanent link">&para;</a></h4>
+<p><strong>A derivative behind a signed URL.</strong> No key and no session, only a valid signature, as issued by <code>GET /t/{tenant}/objects/{object}/derivatives/{conversion}/url</code>. Serves a ready derivative only and never queues one.</p>
+<p>Zugang: ohne Schlüssel</p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+<tr>
+<td><code>conversion</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The conversion: <code>web</code> (access copy), <code>thumb</code> (thumbnail), <code>poster</code> (video still); which ones an object has depends on its MIME type. The text has its own route. · <code>^[a-z0-9_-]+$</code></td>
+</tr>
+<tr>
+<td><code>expires</code></td>
+<td>Abfrage</td>
+<td>ja</td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>Abfrage</td>
+<td>ja</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The derivative.</td>
+<td><code>image/jpeg</code><br><code>application/pdf</code><br><code>video/mp4</code><br><code>audio/mpeg</code></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The signature is missing, wrong or expired, or the URL was changed.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer or object, or the derivative is not ready.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-ingest">Ingest<a class="headerlink" href="#tag-ingest" title="Permanent link">&para;</a></h3>
+<p>Ingest in two steps: describe a package, upload its files (resumable), have them checked, then commit (one OCFL object per accepted file) or discard. A package neither committed nor discarded is discarded after the retention time (default 7 days).</p>
+<h4 id="op-packages-store"><code>POST /t/{tenant}/packages</code><a class="headerlink" href="#op-packages-store" title="Permanent link">&para;</a></h4>
+<p><strong>Describe a package.</strong> The first step of an ingest: the files to come, each with a name, the client's reference (unique per customer, it names the object later), an optional delivered checksum, a metadata copy and the size. The package is <code>open</code> until its files are uploaded and checked. The same <code>Idempotency-Key</code> again answers 200 with the package created the first time and creates nothing.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>Kopfzeile</td>
+<td>ja</td>
+<td>string</td>
+<td>The client's key for this request; the same key again creates nothing twice. Missing or empty answers 422.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): <a href="#schema-packagedescription">PackageDescription</a></p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>A package with this key exists already; it is returned unchanged.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>201</td>
+<td>The package was created.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The <code>Idempotency-Key</code> header is missing, or the description is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-show"><code>GET /t/{tenant}/packages/{package}</code><a class="headerlink" href="#op-packages-show" title="Permanent link">&para;</a></h4>
+<p><strong>A package with the result per file.</strong> A client sees its own packages only.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The package.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-upload"><code>PUT /t/{tenant}/packages/{package}/files/{n}</code><a class="headerlink" href="#op-packages-upload" title="Permanent link">&para;</a></h4>
+<p><strong>Upload a file or the next part of it.</strong> The body is the raw bytes. Without <code>Content-Range</code> the part starts at offset 0. Only the next part is taken: its first byte must be the <code>Upload-Offset</code> so far, otherwise 409. Only while the package is <code>open</code>.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>integer</td>
+<td>The file's position in the description, from 0.</td>
+</tr>
+<tr>
+<td><code>Content-Range</code></td>
+<td>Kopfzeile</td>
+<td>nein</td>
+<td>string</td>
+<td><code>bytes &lt;first&gt;-&lt;last&gt;/&lt;total&gt;</code> or <code>bytes &lt;first&gt;-&lt;last&gt;/*</code>; <code>&lt;first&gt;</code> must equal the current <code>Upload-Offset</code>. · <code>^bytes [0-9]+-[0-9]+/([0-9]+\|\*)$</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/octet-stream</code>): string</p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>The part was written. · Kopfzeilen: <code>Upload-Offset</code></td>
+<td></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>409</td>
+<td>The request does not fit the package's state (e.g. a commit before the check, an upload after it, discarding a committed package) or the bytes received so far (a part not starting at <code>Upload-Offset</code>).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-offset"><code>HEAD /t/{tenant}/packages/{package}/files/{n}</code><a class="headerlink" href="#op-packages-offset" title="Permanent link">&para;</a></h4>
+<p><strong>How many bytes of a file have arrived.</strong> To resume an interrupted upload, send the next part from <code>Upload-Offset</code>.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>integer</td>
+<td>The file's position in the description, from 0.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The bytes received so far. · Kopfzeilen: <code>Upload-Offset</code></td>
+<td></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No valid key for this customer (no body on HEAD).</td>
+<td></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability (no body on HEAD).</td>
+<td></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such package of this client, or no such file (no body on HEAD).</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-check"><code>POST /t/{tenant}/packages/{package}/check</code><a class="headerlink" href="#op-packages-check" title="Permanent link">&para;</a></h4>
+<p><strong>Have the files checked.</strong> Queues the checks on the customer's queue: virus check, delivered checksum, format policy (preingest and normalisation by the customer's rules and the package's route), identification, format validation, consistency of extension, content and PRONOM ID, and characteristics. The package is <code>checking</code>, then <code>provisional</code> with a result per file (<code>accepted</code>, or <code>refused</code> with a reason). Asking again while it is checking or provisional changes nothing.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The package after the request.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>409</td>
+<td>The request does not fit the package's state (e.g. a commit before the check, an upload after it, discarding a committed package) or the bytes received so far (a part not starting at <code>Upload-Offset</code>).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-commit"><code>POST /t/{tenant}/packages/{package}/commit</code><a class="headerlink" href="#op-packages-commit" title="Permanent link">&para;</a></h4>
+<p><strong>Commit a checked package.</strong> Writes one OCFL object per accepted file, with the check events and an ingestion event, removes the working files and queues each new object's derivatives and text; the feed gets <code>object.created</code> per object. Refused files are left out. A package committed before answers as it did then. Only a <code>provisional</code> package can be committed.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>Kopfzeile</td>
+<td>nein</td>
+<td>string</td>
+<td>Recorded with the commit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The committed package; each accepted file names its object.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>409</td>
+<td>The request does not fit the package's state (e.g. a commit before the check, an upload after it, discarding a committed package) or the bytes received so far (a part not starting at <code>Upload-Offset</code>).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-packages-discard"><code>POST /t/{tenant}/packages/{package}/discard</code><a class="headerlink" href="#op-packages-discard" title="Permanent link">&para;</a></h4>
+<p><strong>Discard a package.</strong> Removes the working files and marks the package <code>discarded</code>; the feed gets <code>package.discarded</code> with <code>by: client</code>. A package discarded before stays as it is; a committed package cannot be discarded.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The discarded package.</td>
+<td><code>application/json</code> <a href="#schema-package">Package</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>409</td>
+<td>The request does not fit the package's state (e.g. a commit before the check, an upload after it, discarding a committed package) or the bytes received so far (a part not starting at <code>Upload-Offset</code>).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-jobs">Jobs<a class="headerlink" href="#tag-jobs" title="Permanent link">&para;</a></h3>
+<p>derive, ocr, verify and migrate over objects or a committed package, asynchronous, idempotent by key.</p>
+<h4 id="op-jobs-store"><code>POST /t/{tenant}/jobs</code><a class="headerlink" href="#op-jobs-store" title="Permanent link">&para;</a></h4>
+<p><strong>Create a job.</strong> A job over objects or the objects of a committed package, run on the customer's queue in slices with progress and a result per object. <code>derive</code> makes missing derivatives and text (<code>options.conversion</code>, <code>options.retry_failed</code>); <code>ocr</code> makes text by OCR whether the customer has OCR on or not; <code>verify</code> checks fixity against the inventory and, with <code>options.ocfl</code>, validates each object with a second OCFL implementation — it adds no version, a finding is recorded as a failed fixity event; <code>migrate</code> applies one format policy rule (<code>options.rule</code>) and writes a new version only when the result passes the rule's verification, format validation and identification; <code>options.probe</code> only reports. Withdrawn objects are skipped. Every job ends with <code>job.finished</code> in the feed. The same <code>Idempotency-Key</code> again answers 200 with the job created the first time; a job that is over is never run again.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>jobs</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>Kopfzeile</td>
+<td>ja</td>
+<td>string</td>
+<td>The client's key for this request; the same key again creates nothing twice. Missing or empty answers 422.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): <a href="#schema-jobrequest">JobRequest</a></p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>A job with this key exists already; it is returned as it stands.</td>
+<td><code>application/json</code> <a href="#schema-job">Job</a></td>
+</tr>
+<tr>
+<td>201</td>
+<td>The job was created and queued.</td>
+<td><code>application/json</code> <a href="#schema-job">Job</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The <code>Idempotency-Key</code> header is missing, or the request is invalid: an unknown kind, neither or both of objects and package, an object not of this customer, a package not committed by this client, an unknown rule or conversion.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-jobs-show"><code>GET /t/{tenant}/jobs/{job}</code><a class="headerlink" href="#op-jobs-show" title="Permanent link">&para;</a></h4>
+<p><strong>A job with its progress and results.</strong> A client sees its own jobs only. Needs <code>jobs</code> or <code>read</code>.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>jobs</code> oder Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The job.</td>
+<td><code>application/json</code> <a href="#schema-job">Job</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-changes">Changes<a class="headerlink" href="#tag-changes" title="Permanent link">&para;</a></h3>
+<p>The change feed, append-only, in a monotonic sequence.</p>
+<h4 id="op-changes"><code>GET /t/{tenant}/changes</code><a class="headerlink" href="#op-changes" title="Permanent link">&para;</a></h4>
+<p><strong>The change feed after a cursor.</strong> The entries after <code>since</code>, in sequence order, and <code>next</code>: the last sequence returned, or <code>since</code> when there is nothing new. Each entry is written in the same database transaction as the change it reports; entries become visible in sequence order, so a cursor never skips one. No entry is ever changed or deleted. The feed is the customer's: every client with <code>read</code> sees all of it.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>since</code></td>
+<td>Abfrage</td>
+<td>nein</td>
+<td>integer</td>
+<td>The client's cursor; 0 for the beginning. · Vorgabe: <code>0</code></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Abfrage</td>
+<td>nein</td>
+<td>integer</td>
+<td>Vorgabe: <code>100</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The next entries.</td>
+<td><code>application/json</code> <a href="#schema-changespage">ChangesPage</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The request is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-monitoring">Monitoring<a class="headerlink" href="#tag-monitoring" title="Permanent link">&para;</a></h3>
+<p>Statuses for monitoring, without a key and without content.</p>
+<h4 id="op-health"><code>GET /health</code><a class="headerlink" href="#op-health" title="Permanent link">&para;</a></h4>
+<p><strong>Overall health of the service.</strong> The same check as <code>lotte:health</code> — the storage base, and per customer its database, its folder (<code>ocfl/</code>, <code>derivatives/</code>, <code>text/</code>, <code>work/</code> writable) and its queue (a job waiting too long) — but answered without a key, so it gives the overall status only: no customer, no path, no message. The details are given by <code>lotte:health</code> on the server, which also names derivatives given up after three attempts: a finding about the data, not a warning. No session, <code>Cache-Control: no-store</code>.</p>
+<p>Zugang: ohne Schlüssel</p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Nothing is critical (the status may be <code>warning</code>).</td>
+<td><code>application/json</code> <a href="#schema-health">Health</a></td>
+</tr>
+<tr>
+<td>503</td>
+<td>At least one check is critical.</td>
+<td><code>application/json</code> <a href="#schema-health">Health</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="schemas">Datenstrukturen<a class="headerlink" href="#schemas" title="Permanent link">&para;</a></h3>
+<h4 id="schema-error">Error<a class="headerlink" href="#schema-error" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-validationerror">ValidationError<a class="headerlink" href="#schema-validationerror" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-withdrawnerror">WithdrawnError<a class="headerlink" href="#schema-withdrawnerror" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td><code>The object is withdrawn.</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><a href="#schema-objectid">ObjectId</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>withdrawn</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>withdrawn_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-objectid">ObjectId<a class="headerlink" href="#schema-objectid" title="Permanent link">&para;</a></h4>
+<p>string · The OCFL object ID, <code>urn:uuid:&lt;uuid v7&gt;</code>. · <code>^urn:uuid:[0-9a-f-]{36}$</code></p>
+<h4 id="schema-healthstatus">HealthStatus<a class="headerlink" href="#schema-healthstatus" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>ok</code>, <code>warning</code>, <code>critical</code></p>
+<h4 id="schema-health">Health<a class="headerlink" href="#schema-health" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><a href="#schema-healthstatus">HealthStatus</a></td>
+<td>ja</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-whoami">Whoami<a class="headerlink" href="#schema-whoami" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>abilities</code></td>
+<td>Liste von <a href="#schema-ability">Ability</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-ability">Ability<a class="headerlink" href="#schema-ability" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>read</code>, <code>ingest</code>, <code>jobs</code>, <code>withdraw</code>, <code>metadata</code></p>
+<h4 id="schema-event">Event<a class="headerlink" href="#schema-event" title="Permanent link">&para;</a></h4>
+<p>A preservation event (PREMIS) as kept in <code>metadata/events.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>e.g. <code>virus check</code>, <code>fixity check</code>, <code>format identification</code>, <code>validation</code>, <code>normalization</code>, <code>ingestion</code>, <code>migration</code>, <code>metadata modification</code>, <code>withdrawal</code>.</td>
+</tr>
+<tr>
+<td><code>type_uri</code></td>
+<td>string</td>
+<td>The type in the PREMIS event type vocabulary of the Library of Congress (<code>http://id.loc.gov/vocabulary/preservation/eventType/…</code>); null for Lotte's own types (<code>format consistency</code>, <code>withdrawal</code>). Missing in events written before 29.11.2026, whose <code>format normalization</code> means <code>normalization</code>.</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>datetime</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-archiveobject">ArchiveObject<a class="headerlink" href="#schema-archiveobject" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><a href="#schema-objectid">ObjectId</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>string | null</td>
+<td>The client's reference, unique per customer.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>string</td>
+<td>Werte: <code>active</code>, <code>withdrawn</code></td>
+</tr>
+<tr>
+<td><code>withdrawal</code></td>
+<td>object | null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td>The newest version, e.g. <code>v2</code>.</td>
+</tr>
+<tr>
+<td><code>digest_algorithm</code></td>
+<td><code>sha512</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>versions</code></td>
+<td>Liste von object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>versions[].version</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>versions[].created</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>versions[].message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>versions[].files</code></td>
+<td>Liste von object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>Liste von <a href="#schema-event">Event</a></td>
+<td>The events of the head.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-metadataresult">MetadataResult<a class="headerlink" href="#schema-metadataresult" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><a href="#schema-objectid">ObjectId</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated</code></td>
+<td>boolean</td>
+<td>false when the copy was the same and no version was added.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-withdrawalresult">WithdrawalResult<a class="headerlink" href="#schema-withdrawalresult" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><a href="#schema-objectid">ObjectId</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>withdrawn</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>withdrawn_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>withdrawn</code></td>
+<td>boolean</td>
+<td>true when this request withdrew the object, false when it was withdrawn before.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-derivativestatus">DerivativeStatus<a class="headerlink" href="#schema-derivativestatus" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>missing</code>, <code>queued</code>, <code>ready</code>, <code>failed</code></p>
+<h4 id="schema-signedurl">SignedUrl<a class="headerlink" href="#schema-signedurl" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-packagedescription">PackageDescription<a class="headerlink" href="#schema-packagedescription" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route</code></td>
+<td>string</td>
+<td>nein</td>
+<td>The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format). On <code>move</code> (Anton moving masters it already holds) the files are kept exactly as delivered — no format policy rule runs — and never refused for their format. · Vorgabe: <code>upload</code> · <code>^[a-z0-9_-]+$</code></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Liste von object</td>
+<td>ja</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].name</code></td>
+<td>string</td>
+<td>ja</td>
+<td>The file name; a path is cut to its last part.</td>
+</tr>
+<tr>
+<td><code>files[].reference</code></td>
+<td>string | null</td>
+<td>nein</td>
+<td>The client's reference for the object to be; unique per customer.</td>
+</tr>
+<tr>
+<td><code>files[].checksum</code></td>
+<td>string | null</td>
+<td>nein</td>
+<td>The delivered checksum; the file is refused when it does not match. · <code>^(md5\|sha1\|sha256\|sha512):[0-9a-fA-F]+$</code></td>
+</tr>
+<tr>
+<td><code>files[].description</code></td>
+<td>object | null</td>
+<td>nein</td>
+<td>The metadata copy; becomes <code>metadata/description.json</code>.</td>
+</tr>
+<tr>
+<td><code>files[].size</code></td>
+<td>integer | null</td>
+<td>nein</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-packagestate">PackageState<a class="headerlink" href="#schema-packagestate" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>open</code>, <code>checking</code>, <code>provisional</code>, <code>committed</code>, <code>discarded</code></p>
+<h4 id="schema-package">Package<a class="headerlink" href="#schema-package" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#schema-packagestate">PackageState</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>route</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Liste von object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].n</code></td>
+<td>integer</td>
+<td>The position, as in the upload route.</td>
+</tr>
+<tr>
+<td><code>files[].name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].reference</code></td>
+<td>string | null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].received</code></td>
+<td>integer</td>
+<td>Bytes received.</td>
+</tr>
+<tr>
+<td><code>files[].status</code></td>
+<td>string</td>
+<td>Werte: <code>pending</code>, <code>accepted</code>, <code>refused</code></td>
+</tr>
+<tr>
+<td><code>files[].reason</code></td>
+<td>string | null</td>
+<td>Why the file was refused.</td>
+</tr>
+<tr>
+<td><code>files[].puid</code></td>
+<td>string | null</td>
+<td>The PRONOM ID found by the identification.</td>
+</tr>
+<tr>
+<td><code>files[].mime_type</code></td>
+<td>string | null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].normalized_name</code></td>
+<td>string | null</td>
+<td>The name after a format policy rule changed the file.</td>
+</tr>
+<tr>
+<td><code>files[].object</code></td>
+<td><a href="#schema-objectid">ObjectId</a> | null</td>
+<td>The object written at commit.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-jobkind">JobKind<a class="headerlink" href="#schema-jobkind" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>derive</code>, <code>ocr</code>, <code>verify</code>, <code>migrate</code></p>
+<h4 id="schema-jobstate">JobState<a class="headerlink" href="#schema-jobstate" title="Permanent link">&para;</a></h4>
+<p>string · Werte: <code>queued</code>, <code>running</code>, <code>finished</code>, <code>failed</code></p>
+<h4 id="schema-jobrequest">JobRequest<a class="headerlink" href="#schema-jobrequest" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#schema-jobkind">JobKind</a></td>
+<td>ja</td>
+<td></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>object</td>
+<td>ja</td>
+<td>Either <code>objects</code> or <code>package</code>, not both.</td>
+</tr>
+<tr>
+<td><code>target.objects</code></td>
+<td>Liste von string</td>
+<td>nein</td>
+<td></td>
+</tr>
+<tr>
+<td><code>target.package</code></td>
+<td>string</td>
+<td>nein</td>
+<td>A package of this client in state <code>committed</code>.</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>object</td>
+<td>nein</td>
+<td></td>
+</tr>
+<tr>
+<td><code>options.conversion</code></td>
+<td>string</td>
+<td>nein</td>
+<td>derive: only this conversion (<code>web</code>, <code>thumb</code>, <code>poster</code>, <code>text</code>).</td>
+</tr>
+<tr>
+<td><code>options.retry_failed</code></td>
+<td>boolean</td>
+<td>nein</td>
+<td>derive: also what failed fewer than three times.</td>
+</tr>
+<tr>
+<td><code>options.ocfl</code></td>
+<td>boolean</td>
+<td>nein</td>
+<td>verify: also validate each object with a second OCFL implementation.</td>
+</tr>
+<tr>
+<td><code>options.rule</code></td>
+<td>string</td>
+<td>nein</td>
+<td>migrate: the format policy rule, e.g. <code>tiff_zip</code>.</td>
+</tr>
+<tr>
+<td><code>options.probe</code></td>
+<td>boolean</td>
+<td>nein</td>
+<td>migrate: run the rule on copies and report; change nothing.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-job">Job<a class="headerlink" href="#schema-job" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#schema-jobkind">JobKind</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#schema-jobstate">JobState</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>object</td>
+<td>One result per object, by object ID.</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>string | null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string | null (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>finished_at</code></td>
+<td>string | null (date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-changekind">ChangeKind<a class="headerlink" href="#schema-changekind" title="Permanent link">&para;</a></h4>
+<p>string · <code>object.created</code> (committed from a package); <code>object.version_added</code> (migration, normalisation, a fixity finding); <code>object.metadata_updated</code>; <code>object.withdrawn</code>; <code>object.purged</code> (by an operator); <code>derivative.ready</code>; <code>derivative.failed</code> (every failure, with <code>attempts</code> and <code>given_up</code>; the text's with conversion <code>text</code>); <code>text.ready</code>; <code>package.discarded</code> (<code>by</code>: <code>client</code>, <code>operator</code> or <code>retention</code>); <code>job.finished</code>. · Werte: <code>object.created</code>, <code>object.version_added</code>, <code>object.metadata_updated</code>, <code>object.withdrawn</code>, <code>object.purged</code>, <code>derivative.ready</code>, <code>derivative.failed</code>, <code>text.ready</code>, <code>package.discarded</code>, <code>job.finished</code></p>
+<h4 id="schema-change">Change<a class="headerlink" href="#schema-change" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sequence</code></td>
+<td>integer</td>
+<td>Monotonic; never goes back.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#schema-changekind">ChangeKind</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td><a href="#schema-objectid">ObjectId</a> | null</td>
+<td>The object the entry is about; null for packages and jobs.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>object</td>
+<td>What a client needs, the object again as <code>id</code> where there is one: for object entries <code>head</code>, <code>file_name</code>, <code>size</code>, <code>digest</code>, <code>mime_type</code>, <code>puid</code> and <code>reference</code>; for derivatives <code>conversion</code>, <code>head</code> and size or <code>attempts</code>, <code>given_up</code>, <code>error</code>; for a withdrawal or purge <code>reason</code>; for packages <code>package</code>, <code>by</code>, <code>was</code>, <code>references</code>; for jobs <code>job</code>, <code>kind</code>, <code>state</code>, <code>total</code>, <code>done</code>, <code>failed</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-changespage">ChangesPage<a class="headerlink" href="#schema-changespage" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changes</code></td>
+<td>Liste von <a href="#schema-change">Change</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>integer</td>
+<td>The cursor for the next request: the last sequence returned, or <code>since</code> when there was nothing new.</td>
+</tr>
+</tbody>
+</table>
+<!-- END generated api reference -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Une partie de cette documentation a été produite et traduite à l'aide de l'IA. Toutes les indications sont donc fournies sans garantie.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+      
+    
+    
+    
+      
+      
+    
+    <a href="https://social.anoxinon.de/@anton" target="_blank" rel="noopener me" title="social.anoxinon.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M433 179.1c0-97.2-63.7-125.7-63.7-125.7-62.5-28.7-228.6-28.4-290.5 0 0 0-63.7 28.5-63.7 125.7 0 115.7-6.6 259.4 105.6 289.1 40.5 10.7 75.3 13 103.3 11.4 50.8-2.8 79.3-18.1 79.3-18.1l-1.7-36.9s-36.3 11.4-77.1 10.1c-40.4-1.4-83-4.4-89.6-54-.6-4.6-.9-9.3-.9-13.9 85.6 20.9 158.7 9.1 178.7 6.7 56.1-6.7 105-41.3 111.2-72.9 9.8-49.8 9-121.5 9-121.5zm-75.1 125.2h-46.6V190.1c0-49.7-64-51.6-64 6.9v62.5H201V197c0-58.5-64-56.6-64-6.9v114.2H90.3c0-122.1-5.2-147.9 18.4-175 25.9-28.9 79.8-30.8 103.8 6.1l11.6 19.5 11.6-19.5c24.1-37.1 78.1-34.8 103.8-6.1 23.7 27.3 18.4 53 18.4 175"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/kraenzle-ritter" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -772,6 +772,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#geschlecht" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#acteurtrices-bloquees" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1993,6 +2004,33 @@
   
   
     <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="/en/api/" class="md-nav__link">
         
   
@@ -2028,10 +2066,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -2049,8 +2087,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2407,6 +2445,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#geschlecht" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#acteurtrices-bloquees" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2445,7 +2494,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/actors/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/actors/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/actors/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-08-24</span>
+        <span class="page-meta__date">Last updated: 2026-11-26</span>
     </div>
   
   
@@ -2496,6 +2545,10 @@ est sélectionnée — l'unité de description elle-même doit encore être enre
 ensuite.</p>
 <p>L'association aux <a href="../authorities/">données d'autorité</a> telles que la GND ou
 Wikidata se fait dans la colonne de droite de la vue de saisie.</p>
+<h2 id="geschlecht">Genre<a class="headerlink" href="#geschlecht" title="Permanent link">&para;</a></h2>
+<p>Les personnes ont le champ <strong>Genre</strong>. Ses valeurs viennent de la <a href="../../admin/valuelists/">liste de valeurs</a> «Genre» : féminin, masculin, divers, inconnu. L'archive peut les renommer et en ajouter. Les autres types que les personnes n'ont pas de genre ; le formulaire y refuse une valeur.</p>
+<p>C'est l'archive qui décide si et où le champ apparaît. Anton ne le place dans aucun formulaire existant ; on l'ajoute au formulaire d'édition et au formulaire de détail interne dans l'<a href="../forms/">éditeur de formulaires</a>. Il n'est visible publiquement que si l'archive le place aussi dans le formulaire de détail public. L'API, l'interface MCP et les exports TEI, RDF et RiC suivent la même règle ; les personnes connectées en interne le voient toujours dans l'API. La sauvegarde au format natif l'emporte toujours, voir la <a href="../../admin/export-matrix/">matrice des exports</a>.</p>
+<p>Pour chaque valeur, Anton note sa provenance : saisie à la main, tirée d'un commentaire «Geschlecht: …», des données GND ou Wikidata enregistrées, estimée d'après le prénom ou la formule d'appel, ou importée. Modifier la valeur dans le formulaire la marque comme saisie à la main. Les champs vides peuvent être complétés à partir de ces indices avec <a href="../../admin/console-commands/"><code>anton:fill-gender</code></a>.</p>
 <h2 id="acteurtrices-bloquees">Acteur·trice·s bloqué·e·s<a class="headerlink" href="#acteurtrices-bloquees" title="Permanent link">&para;</a></h2>
 <p>Le champ <strong>bloqué</strong> masque entièrement un·e acteur·trice à toutes les personnes
 qui ne sont pas connectées en interne — dans les listes, dans la vue de détail,

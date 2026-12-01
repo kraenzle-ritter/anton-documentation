@@ -1883,6 +1883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="/en/api/" class="md-nav__link">
         
   
@@ -1918,10 +1945,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1939,8 +1966,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2412,7 +2439,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/export-matrix/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/export-matrix/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-08</span>
+        <span class="page-meta__date">Last updated: 2026-11-30</span>
     </div>
   
   
@@ -2431,7 +2458,7 @@ ein. Die Kurzfassung: <strong>Nativer Round-Trip und SQL-Dump sind Sicherungen, 
 andere sind Publikations- und Austauschsichten.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Stand</p>
-<p>Diese Matrix bildet den Stand vom <strong>8. November 2026</strong> ab. Sie wird
+<p>Diese Matrix bildet den Stand vom <strong>30. November 2026</strong> ab. Sie wird
 zusammen mit den Exportern gepflegt.</p>
 </div>
 <h2 id="verfugbare-formate">Verfügbare Formate<a class="headerlink" href="#verfugbare-formate" title="Permanent link">&para;</a></h2>
@@ -2507,7 +2534,7 @@ zusammen mit den Exportern gepflegt.</p>
 </tr>
 <tr>
 <td><strong>Nativer Round-Trip</strong></td>
-<td><code>anton-import-format</code> v0.10 (JSON) <strong>+ Master-Medien</strong> als ZIP</td>
+<td><code>anton-import-format</code> v0.11 (JSON) <strong>+ Master-Medien</strong> als ZIP</td>
 <td>Objekt-Baum, <strong>verlustfrei re-importierbar</strong></td>
 <td><code>anton:export-native</code> / <code>anton:import-native</code></td>
 </tr>
@@ -2552,6 +2579,12 @@ zusammen mit den Exportern gepflegt.</p>
 <td>DOCX / PDF</td>
 <td>Findbuch pro Objekt</td>
 <td>Taste am Datensatz</td>
+</tr>
+<tr>
+<td>LaTeX-Findbuch</td>
+<td>PDF, mit LuaLaTeX gesetzt (dazu die <code>.tex</code>-Datei)</td>
+<td>Findbuch ab Bestand: Titelblatt, Inhaltsverzeichnis, allgemeine Angaben, Gliederung als Überschriften, jede Verzeichnungseinheit; gesperrte Datensätze sind enthalten und als «gesperrt» markiert</td>
+<td><code>anton:latex --ids=…</code>, nur wo LaTeX installiert ist</td>
 </tr>
 <tr>
 <td>Paper</td>
@@ -2687,6 +2720,20 @@ zusammen mit den Exportern gepflegt.</p>
 <td>○</td>
 <td>○</td>
 <td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Geschlecht (Personen)⁶</td>
+<td>○</td>
+<td>○</td>
+<td>◐</td>
+<td>◐</td>
+<td>◐</td>
+<td>○</td>
+<td>○</td>
+<td>◐</td>
 <td>○</td>
 <td>○</td>
 <td>●</td>
@@ -2937,6 +2984,7 @@ Derivate (<code>thumb</code>/<code>web</code>) daneben — im Standardfall <stro
 behaltene Originale und alle Ereignisse an den Medien mit Werkzeug und Version.
 Nicht enthalten ist die NARA-Risikobewertung. Gilt auch für den nativen
 Round-Trip, nicht für die ZH-Variante des DIP.</p>
+<p>⁶ <strong>Geschlecht von Personen</strong> (anton#867): Die Publikationssichten — TEI, RDF «A+» (<code>crm:P2_has_type</code>), RiC (<code>rico:hasOrHadDemographicGroup</code> mit einer <code>rico:DemographicGroup</code> je Wert), die API für Gäste und die MCP-Schnittstelle — geben es nur aus, wenn das Archiv das Feld «Geschlecht» ins öffentliche Detailformular der Akteur:innen setzt. TEI schreibt nur weiblich und männlich (<code>gender="W"</code>/<code>"M"</code>). Mit <code>--include-protected</code> und im vollständigen E-ARK DIP kommt es immer mit, ebenso im nativen Round-Trip, dort samt Herkunft (von Hand, Kommentar, GND, Wikidata, Vorname, Import). EAD 2002 und EAD3 kennen kein Geschlecht. Die Excel-Tabelle der Akteur:innen (Admin → Deskriptoren) führt es in der Spalte <code>gender</code> und nimmt eine Änderung zurück.</p>
 <h2 id="gut-abgedeckt">Gut abgedeckt<a class="headerlink" href="#gut-abgedeckt" title="Permanent link">&para;</a></h2>
 <p><strong>Verzeichnungseinheiten</strong> sind breit unterstützt. <strong>EAD2002</strong> ist das
 vollständigste Format: Titel auch in den weiteren Sprachen, Signatur, Datierung
@@ -3039,6 +3087,10 @@ native Round-Trip zuständig. Und es enthält personenbezogene Daten: nicht öff
 <td>Nativer Round-Trip (<code>anton:export-native</code> / <code>anton:import-native</code>)</td>
 <td><strong>nein</strong> — reines CLI-Kommando</td>
 </tr>
+<tr>
+<td>LaTeX-Findbuch (<code>anton:latex</code>)</td>
+<td><strong>nein</strong> — nur CLI, auf einem Rechner mit LaTeX</td>
+</tr>
 </tbody>
 </table>
 <p>Bei <em>Anton as a Service</em> erzeugt k &amp; r die CLI-Artefakte auf Anfrage; <em>on premises</em>
@@ -3086,7 +3138,7 @@ lässt sich kein Anton-Mandant rekonstruieren: Es fehlen die UUIDs, der
 Formularsatz, die Rohwerte und die Schutzfristen.</p>
 <p>Für den verlustfreien Weg gibt es den <strong>nativen Round-Trip</strong>
 (<code>anton:export-native</code> → <code>anton:import-native</code>): ein Paket im
-<code>anton-import-format</code> v0.10 samt Master-Medien, das Anton wieder einliest.
+<code>anton-import-format</code> v0.11 samt Master-Medien, das Anton wieder einliest.
 Verankert über UUIDs (unbekannt → neu anlegen, bekannt → überspringen, mit
 <code>--update</code> aktualisieren), Hierarchie über die UUID der übergeordneten Einheit,
 alle Sprachen, Ereignisse, Textfelder <strong>aller</strong> Träger einschliesslich privater,
@@ -3097,6 +3149,7 @@ zurückgerollt.</p>
 <p>Auch Akteur:innen, Orte und Schlagwörter tragen eine portable UUID — ein
 Re-Import verankert sie daran, statt gleichnamige Normdatensätze zu verschmelzen.</p>
 <p>Seit anton#706 kommen die Normdatensätze vollständig zurück: weitere Namen, Varianten und Abkürzungen, Typ und Untertyp, die verknüpften Normdaten (GND, Wikidata …), die Begriffsschemata mit URI und Notation, das Merkmal «vorläufig», bei Akteur:innen «privat» und die Datumsart, bei Orten Land und Koordinaten. Dazu die Beziehungen zwischen ihnen und zu Datensätzen. Vorher fehlten diese Felder, und <strong>private Akteur:innen</strong> gingen beim Export ganz verloren, aus Ereignissen wie aus den Deskriptoren, weil der Export auf der Konsole ohne Anmeldung läuft. Sicherungen, die vor v0.124.0 mit <code>anton:export-native</code> geschrieben wurden, haben diese Lücke.</p>
+<p>Die Master nimmt der native Export mit, wo sie auch liegen: auf dem Anton-Server, in DIMAG oder S3, oder in <a href="../lotte-anbindung/">Lotte</a>. Was nicht auf der Platte liegt, holt er als Kopie, prüft sie gegen die gespeicherte Prüfsumme und bricht ab, wenn sie nicht passt. Fehlt einem Medium in Lotte die MD5 (nach einer neuen Version in Lotte), rechnet er sie aus dem Master nach. OCFL und der vollständige E-ARK DIP verfahren ebenso. Bis zur nächsten Version nannte der native Export einen Master aus DIMAG oder S3 zwar im ZIP, aber nicht im Eintrag des Mediums, und <code>anton:import-native</code> hängte ihn nicht wieder an; solche Sicherungen lassen sich nur mit den Dateien aus dem ZIP von Hand vervollständigen.</p>
 <div class="admonition warning">
 <p class="admonition-title">Kommentare gehen beim Round-Trip verloren</p>
 <p>«Verlustfrei» bezieht sich auf die Erschliessung. Interne

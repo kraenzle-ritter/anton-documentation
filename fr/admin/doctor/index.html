@@ -1883,6 +1883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="/en/api/" class="md-nav__link">
         
   
@@ -1918,10 +1945,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1939,8 +1966,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2297,6 +2324,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#das-digitale-archiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Das Digitale Archiv
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2330,7 +2368,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/doctor/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/doctor/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-06</span>
+        <span class="page-meta__date">Last updated: 2026-11-30</span>
     </div>
   
   
@@ -2407,6 +2445,10 @@ Route und Middleware stehen in Frage, und eine Maschine erreicht ihren eigenen
 öffentlichen Namen nicht immer. Ein vorgelagerter Proxy kann einen erntenden
 Dienst also noch abweisen, den diese Prüfung für gesund erklärt; die Meldung
 nennt darum die öffentliche Adresse zum Nachprüfen von aussen.</p>
+<h3 id="das-digitale-archiv">Das Digitale Archiv<a class="headerlink" href="#das-digitale-archiv" title="Permanent link">&para;</a></h3>
+<p><code>--archive</code> prüft die <a href="../lotte-anbindung/#pruefen">Anbindung an Lotte</a>: ob die Einstellungen zusammenpassen, ob Lotte antwortet, ob der Schlüssel zum Mandanten gehört und alle nötigen Befugnisse hat, ob das Änderungsfeed abgeholt wird und ob Medien zu lange auf die Prüfung warten. Bei einem Mandanten ohne Lotte meldet es nur, dass keines seiner Medien in Lotte liegt. <code>--all</code> enthält diese Prüfung.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:doctor<span class="w"> </span>--archive<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;
+</code></pre></div>
 <h2 id="kein-automatismus">Kein Automatismus<a class="headerlink" href="#kein-automatismus" title="Permanent link">&para;</a></h2>
 <p>Anton führt die Prüfungen <strong>nicht</strong> von sich aus aus; einen eingebauten
 Zeitplan gibt es nicht. Wo sie wiederkehrend laufen sollen, werden sie pro

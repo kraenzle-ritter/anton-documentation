@@ -3558,6 +3558,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../lotte-anbindung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connecting to Lotte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../export-matrix/" class="md-nav__link">
         
   
@@ -4206,7 +4234,7 @@
   <span class="md-ellipsis">
     
   
-    API
+    Lotte (digital archive)
   
 
     
@@ -4219,6 +4247,172 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lotte (digital archive)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lotte/operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lotte/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lotte/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4334,10 +4528,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -4355,8 +4549,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4828,7 +5022,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/forms/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-11-23</span>
     </div>
   
   
@@ -4989,8 +5183,8 @@ column editor. From then on, columns and labels can be changed as in any other
 form. Merely looking changes nothing — only <strong>Configure</strong> creates the editable
 form.</p>
 <h2 id="beziehungen-zwischen-datensaetzen">Relations between records<a class="headerlink" href="#beziehungen-zwischen-datensaetzen" title="Permanent link">&para;</a></h2>
-<p>A record can be <strong>bound into</strong> another one, a print into a bound copy for instance. The print stays where it is in the archive tree; the copy lists every print bound into it in the module <strong>Relations</strong> under <strong>contains</strong>, with identifier, title (the parent's where the print has none) and old identifier, ordered by the old identifier. The print names the copy under <strong>bound in</strong>. Records a person may not see are left out of their list.</p>
-<p>This needs the setting <code>object_relations</code> under <strong>Admin → Settings</strong> switched on (default: off) and the module <strong>Relations</strong> in the detail view of the forms concerned. Anton places it in no record form by itself; add it in the form editor. The relations themselves come from imports and commands for now, not from the form (anton#706).</p>
+<p>A record can be <strong>bound into</strong> another one, a print into a bound copy for instance. The print stays where it is in the archive tree; the copy lists every print bound into it in the module <strong>Relations</strong> under <strong>contains</strong>, with identifier, title (the parent's where the print has none) and old identifier, ordered by the old identifier. The print names the copy under <strong>bound in</strong>. Records a person may not see are left out of their list. This holds for visitors without an account too: they see a related record where it is public, the original of a copy for instance (anton#868).</p>
+<p>This needs the setting <code>object_relations</code> under <strong>Admin → Settings</strong> switched on (default: off) and the module <strong>Relations</strong> in the detail view of the forms concerned. Anton places it in no record form by itself; add it in the form editor. The relations themselves come from imports and commands for now, not from the form (anton#706), for instance <code>anton:bind-sheets-to-copies</code> or <code>anton:relate-by-identifier</code> (see <a href="../console-commands/">console commands</a>).</p>
 <h2 id="standard-sortierung">Default sort<a class="headerlink" href="#standard-sortierung" title="Permanent link">&para;</a></h2>
 <p>In list forms — the object lists and the embedded tables — the column editor has
 a column <strong>Default sort</strong>. Choose <strong>ascending</strong> or <strong>descending</strong> for a column,

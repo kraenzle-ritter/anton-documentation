@@ -1883,6 +1883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="/en/lotte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotte (en)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="/en/api/" class="md-nav__link">
         
   
@@ -1918,10 +1945,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1939,8 +1966,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2468,7 +2495,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/preservation/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/preservation/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-15</span>
+        <span class="page-meta__date">Last updated: 2026-11-30</span>
     </div>
   
   
@@ -2481,6 +2508,7 @@
 
 <h1 id="digitales-archiv-uberblick">Digitales Archiv: Überblick<a class="headerlink" href="#digitales-archiv-uberblick" title="Permanent link">&para;</a></h1>
 <p>Anton übernimmt digitale Unterlagen geprüft, erkennt ihre Formate und hält fest, wie gut sie sich erhalten lassen. Einen Master verändert Anton nur, wo das Archiv es eingerichtet oder veranlasst hat: bei der Übernahme durch eine Format-Regel oder die Verarbeitung beim QR-Upload, danach durch eine Migration (siehe <a href="#speicherung">Speicherung</a>). Die Speicherung selbst und ihre Redundanz leistet die Betriebsinfrastruktur; bei Installationen mit angebundenem Langzeitarchiv übernimmt dieses die Bitstream-Sicherung. Diese Seite zeigt, wie sich die Aufgaben verteilen, und verweist auf die Detailseiten. Sie beantwortet ausserdem die Frage, welches Artefakt eine <strong>Sicherung</strong> ist und welches eine <strong>Publikationsansicht</strong>.</p>
+<p>Künftig übernimmt <a href="../../lotte/">Lotte</a>, ein eigener Dienst für das Digitale Archiv, die Dateien und alles, was mit ihren Bytes zu tun hat. Anton lässt sich je Mandant an Lotte anbinden (<a href="../lotte-anbindung/">Anbindung an Lotte</a>); eingeschaltet ist das noch bei keinem Mandanten, ein Pilot steht aus. Bis dahin arbeitet Anton wie auf dieser Seite beschrieben.</p>
 <h2 id="aufgabenteilung">Aufgabenteilung<a class="headerlink" href="#aufgabenteilung" title="Permanent link">&para;</a></h2>
 <p>Das Digitale Archiv besteht aus mehreren Schichten. Anton deckt
 die fachlichen ab, der Betrieb die Speicherung:</p>
@@ -2814,6 +2842,7 @@ die Bitstream-Sicherung des Masters bei DIMAG.</p>
 überspringt sie deshalb mit dem Hinweis, dass die Dateien in DIMAG liegen.
 Auf Wunsch löscht Anton nach verifizierter Übergabe die lokale Kopie.</p>
 </div>
+<p>Bei Mandanten, die an <a href="../lotte-anbindung/">Lotte</a> angebunden sind, liegen die Master in Lotte, und Lotte prüft sie; <code>media:check</code>, <code>media:snapshot</code>, <code>media:repair</code> und die übrigen Prüfbefehle lassen diese Medien aus.</p>
 
 
 
