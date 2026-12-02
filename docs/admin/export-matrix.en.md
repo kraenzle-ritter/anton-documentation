@@ -9,7 +9,7 @@ native round trip and the SQL dump are backups, everything else is a publication
 or exchange view.**
 
 !!! info "Status"
-    This matrix reflects the state of **30 November 2026**. It is
+    This matrix reflects the state of **2 December 2026**. It is
     maintained together with the exporters.
 
 ## Available formats
@@ -150,7 +150,7 @@ switches that lift it out of the publication corner:
 
 | Switch | Effect |
 |---|---|
-| `--include-protected` | bypasses the data protection filter — withheld records, internal-only media and internal text fields come along. Takes effect with `a-plus`, `ric` and `a-plus-bundle`, **not** with `memobase` |
+| `--include-protected` | bypasses the data protection filter — withheld records, private agents, internal-only media and internal text fields come along, each with an access rule of the type `access/internal` («Internal in Anton: not published, for staff only»), built like the rule of a protection period (anton#894). Takes effect with `a-plus`, `ric` and `a-plus-bundle`, **not** with `memobase`. Before v0.133.0, private agents and private media were missing from this package despite the switch. |
 | `--include-originals` | `a-plus-bundle` only: packs the **original masters** into the ZIP, not just `web`/`thumb` |
 
 ```bash

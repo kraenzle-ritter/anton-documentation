@@ -8,7 +8,7 @@ ein. Die Kurzfassung: **Nativer Round-Trip und SQL-Dump sind Sicherungen, alles
 andere sind Publikations- und Austauschsichten.**
 
 !!! info "Stand"
-    Diese Matrix bildet den Stand vom **30. November 2026** ab. Sie wird
+    Diese Matrix bildet den Stand vom **2. Dezember 2026** ab. Sie wird
     zusammen mit den Exportern gepflegt.
 
 ## Verfügbare Formate
@@ -149,7 +149,7 @@ die ihn aus der Publikationsecke herausheben:
 
 | Schalter | Wirkung |
 |---|---|
-| `--include-protected` | umgeht den Datenschutzfilter — gesperrte Datensätze, nur interne Medien und interne Textfelder kommen mit. Wirkt bei `a-plus`, `ric` und `a-plus-bundle`, **nicht** bei `memobase` |
+| `--include-protected` | umgeht den Datenschutzfilter — gesperrte Datensätze, private Akteur:innen, nur interne Medien und interne Textfelder kommen mit, jeweils mit einer Zugangsregel vom Typ `access/internal` («Internal in Anton: not published, for staff only»), gebaut wie die Regel einer Schutzfrist (anton#894). Wirkt bei `a-plus`, `ric` und `a-plus-bundle`, **nicht** bei `memobase`. Vor v0.133.0 fehlten private Akteur:innen und private Medien in diesem Paket trotz des Schalters. |
 | `--include-originals` | nur `a-plus-bundle`: packt die **Original-Master** ins ZIP, nicht nur `web`/`thumb` |
 
 ```bash
