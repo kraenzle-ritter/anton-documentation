@@ -18,6 +18,8 @@ The order is the reverse of what one is used to and is the most common stumbling
 !!! warning "Changing the action clears the selection"
     If the selection field is changed afterwards, the previous selection is discarded. The action therefore has to be determined before ticking.
 
+The actions and moving a single row exclude each other: with an action chosen, the rows have no move button. With a unit marked to be moved, the **actions** selection field returns once it has been moved or the move cancelled.
+
 ## What can be selected together
 
 For **moving**, only units that **could be siblings**. As soon as a file is ticked, a fonds can no longer be added — Anton prevents selections that could not be moved together. Anyone unable to tick a unit should therefore check the levels already selected. For **editing**, any units can be selected together.

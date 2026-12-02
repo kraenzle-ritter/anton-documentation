@@ -18,6 +18,8 @@ Die Reihenfolge ist umgekehrt zum Gewohnten und die häufigste Stolperstelle:
 !!! warning "Aktion wechseln leert die Auswahl"
     Wird das Auswahlfeld nachträglich geändert, wird die bisherige Auswahl verworfen. Die Aktion ist also vor dem Ankreuzen festzulegen.
 
+Aktionen und das Verschieben einzelner Zeilen schliessen sich aus: Ist eine Aktion gewählt, fehlt in den Zeilen der Knopf zum Verschieben. Ist eine Einheit zum Verschieben vorgemerkt, gibt es das Auswahlfeld **Aktionen** erst wieder, wenn sie verschoben oder das Verschieben abgebrochen ist.
+
 ## Was sich zusammen auswählen lässt
 
 Zum **Verschieben** nur Einheiten, die **Geschwister sein könnten**. Sobald ein Dossier angekreuzt ist, lässt sich kein Bestand mehr dazunehmen — Anton verhindert Auswahlen, die sich nicht gemeinsam verschieben liessen. Wer eine Einheit nicht ankreuzen kann, sollte deshalb die bereits gewählten Stufen prüfen. Zum **Bearbeiten** lassen sich beliebige Einheiten zusammen wählen.

@@ -16,6 +16,8 @@ The order on the page is the order when inserting.
 
 In the edit form, below every text field that has snippets, there is the button **Text snippet**, from the role editor on. It opens the list of snippets for that field; a click inserts the text at the cursor and replaces a selection. The text can then be edited like any other.
 
+The [bulk edit](../user/selection.md#sammelbearbeitung) offers the snippets too, below the text of **Set text field**: first the snippets for every field, and once a field is chosen, also those for that field. Whether the text replaces, fills only empty fields or is appended is decided there as always by the choice below it.
+
 Whoever does not need the snippets hides the button in their own profile under **Settings**.
 
 ## Later
