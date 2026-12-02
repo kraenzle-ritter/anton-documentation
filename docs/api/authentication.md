@@ -49,6 +49,18 @@ curl -X GET "https://ihre-anton-instanz.ch/api/objects" \
   -H "Accept: application/json"
 ```
 
+### Basic Auth für Werkzeuge ohne eigenen Header
+
+Manche Werkzeuge können keinen `Authorization`-Header setzen, etwa ein XSLT in Oxygen XML Editor, das Normdaten-Listen mit `document()` lädt. Für sie nimmt Anton den Token auch als **Passwort der HTTP-Basic-Authentifizierung** an. Als Benutzername gilt der Benutzername oder die E-Mail-Adresse des Kontos, dem der Token gehört; ein anderer Name wird abgewiesen.
+
+Ruft das Werkzeug die URL ohne Zugangsdaten auf, antwortet Anton mit **401** und dem Header `WWW-Authenticate: Basic realm="Anton API"`. Oxygen fragt dann selbst nach Benutzername und Passwort und merkt sich beides. Der Token steht so weder in der URL noch im Stylesheet.
+
+```bash
+curl -u "benutzername:IHR_API_TOKEN" "https://ihre-anton-instanz.ch/api/actors?type=Person"
+```
+
+Skripte der Weboberfläche, die JSON verlangen (`Accept: application/json` oder `X-Requested-With`), erhalten den Header nicht; der Browser zeigt ihnen keinen Anmeldedialog.
+
 ### Kein Token in der URL
 
 Der Query-Parameter `?api_token=` wird nicht mehr angenommen. Eine Anfrage, die `api_token` in der URL oder im Formular mitschickt, erhält **401** mit dem Hinweis, den Token im Header zu senden — auch wenn sie zusätzlich einen gültigen Header trägt:
