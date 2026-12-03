@@ -57,6 +57,8 @@ Successful runs are shown by default; a filter reveals failed and aborted ones. 
 
 The **details** link leads to the run: source file, checksum, settings used together with their origin, who triggered it, and the records it created.
 
+**Hand-over to DIMAG.** In an archive with DIMAG every run shows two things apart: its own result («Successful» as soon as the records stand in Anton) and below it the state of the hand-over of its media, for instance «DIMAG: 12 of 14 handed over, 11 checked, 2 failed · confirmed on …». The list has the column **DIMAG** for it; the page of the run names the media that need something, with their [state](../admin/dimag-uploads.md). There, admins can send failed media and media not yet handed over to DIMAG once more with **Hand over the failed ones again**; it runs in the background. A delivery is confirmed only when all its media are in DIMAG, and only once.
+
 The imported file is kept. After a successful run it moves to `metadata_imported/` — so it stops appearing in the picker — and the entry says where it went.
 
 The settings are recorded in plain text, one line per setting with its value and origin. They remain there permanently — even a year later it is thus possible to trace the assumptions under which a delivery came in.

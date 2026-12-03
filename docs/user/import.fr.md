@@ -57,6 +57,8 @@ Les exécutions réussies sont affichées par défaut ; un filtre révèle celle
 
 Le lien **Détails** conduit à l'exécution : fichier source, somme de contrôle, réglages utilisés avec leur provenance, qui l'a déclenchée, et les notices qu'elle a créées.
 
+**Transfert vers DIMAG.** Dans une archive avec DIMAG, chaque import montre deux choses séparément : son propre résultat (« Réussi » dès que les notices sont dans Anton) et, en dessous, l'état du transfert de ses médias, par exemple « DIMAG : 12 sur 14 transférés, 11 vérifiés, 2 échoués · confirmé le … ». La liste a pour cela la colonne **DIMAG** ; la page de l'import nomme les médias qui demandent une action, avec leur [état](../admin/dimag-uploads.md). Les admins peuvent y renvoyer vers DIMAG les médias échoués et ceux pas encore transférés avec **Transférer à nouveau ceux qui ont échoué** ; cela se fait en arrière-plan. Une livraison n'est confirmée que lorsque tous ses médias sont dans DIMAG, et une seule fois.
+
 Le fichier importé est conservé. Après une exécution réussie, il passe dans `metadata_imported/` — afin de ne plus figurer dans la liste de sélection — et l'entrée indique où il se trouve.
 
 Les réglages sont consignés en clair, une ligne par réglage avec sa valeur et sa provenance. Ils y restent durablement — même un an plus tard, il est ainsi possible de retracer sous quelles hypothèses un versement est entré.

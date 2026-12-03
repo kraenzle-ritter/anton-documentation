@@ -57,6 +57,8 @@ Gezeigt werden standardmässig die erfolgreichen Läufe; ein Filter blendet gesc
 
 Der **Details**-Link führt zum Lauf: Quelldatei, Prüfsumme, verwendete Einstellungen samt Herkunft, wer ihn ausgelöst hat, und die Datensätze, die er angelegt hat.
 
+**Übergabe an DIMAG.** In einem Archiv mit DIMAG zeigt jeder Lauf zwei Dinge getrennt: sein eigenes Ergebnis («Erfolgreich», sobald die Datensätze in Anton stehen) und darunter den Stand der Übergabe seiner Medien, etwa «DIMAG: 12 von 14 übergeben, 11 geprüft, 2 fehlgeschlagen · bestätigt am …». Die Liste hat dafür die Spalte **DIMAG**, die Seite des Laufs nennt die Medien, die etwas brauchen, mit ihrem [Zustand](../admin/dimag-uploads.md). Admins können dort fehlgeschlagene und noch nicht übergebene Medien mit **Fehlgeschlagene erneut übergeben** noch einmal an DIMAG schicken; das läuft im Hintergrund. Eine Lieferung wird erst bestätigt, wenn alle Medien in DIMAG sind, und nur einmal.
+
 Die eingespielte Datei bleibt erhalten. Nach einem erfolgreichen Lauf wandert sie nach `metadata_imported/` — damit sie nicht mehr in der Auswahlliste steht — und der Eintrag nennt den Ablageort.
 
 Die Einstellungen werden im Klartext festgehalten, eine Zeile je Einstellung mit Wert und Herkunft. Sie stehen dort dauerhaft — auch ein Jahr später ist damit nachvollziehbar, unter welchen Annahmen eine Lieferung hereingekommen ist.

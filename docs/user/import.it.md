@@ -57,6 +57,8 @@ Di norma vengono mostrate le esecuzioni riuscite; un filtro rivela quelle fallit
 
 Il link **Dettagli** porta all'esecuzione: file di origine, somma di controllo, impostazioni utilizzate con la loro provenienza, chi l'ha avviata e le schede che ha creato.
 
+**Trasferimento a DIMAG.** In un archivio con DIMAG ogni importazione mostra due cose separate: il proprio risultato («Riuscito» non appena le schede sono in Anton) e, sotto, lo stato del trasferimento dei suoi media, ad esempio «DIMAG: 12 di 14 trasferiti, 11 verificati, 2 falliti · confermato il …». L'elenco ha per questo la colonna **DIMAG**; la pagina dell'importazione indica i media che richiedono un intervento, con il loro [stato](../admin/dimag-uploads.md). Lì gli admin possono inviare di nuovo a DIMAG i media falliti e quelli non ancora trasferiti con **Trasferire di nuovo quelli falliti**; avviene in background. Una consegna viene confermata solo quando tutti i suoi media sono in DIMAG, e una sola volta.
+
 Il file importato viene conservato. Dopo un'esecuzione riuscita passa in `metadata_imported/` — così non compare più nell'elenco di scelta — e la voce indica dove si trova.
 
 Le impostazioni vengono registrate in chiaro, una riga per impostazione con valore e provenienza. Vi restano in modo permanente — anche un anno dopo è così ricostruibile sotto quali presupposti è entrata una consegna.
