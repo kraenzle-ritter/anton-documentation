@@ -8,7 +8,7 @@ ein. Die Kurzfassung: **Nativer Round-Trip und SQL-Dump sind Sicherungen, alles
 andere sind Publikations- und Austauschsichten.**
 
 !!! info "Stand"
-    Diese Matrix bildet den Stand vom **2. Dezember 2026** ab. Sie wird
+    Diese Matrix bildet den Stand vom **3. Dezember 2026** ab. Sie wird
     zusammen mit den Exportern gepflegt.
 
 ## Verfügbare Formate
@@ -237,7 +237,7 @@ Verankert über UUIDs (unbekannt → neu anlegen, bekannt → überspringen, mit
 `--update` aktualisieren), Hierarchie über die UUID der übergeordneten Einheit,
 alle Sprachen, Ereignisse, Textfelder **aller** Träger einschliesslich privater,
 Akteur:innen als Schlagwort (anton#825; vorher gingen sie beim Re-Import verloren),
-Termselect-Werte, Formularsatz und die Wiederanbindung der Medien. Vor jedem
+Termselect-Werte, Formularsatz, Schutzfrist, Standort samt Magazin-Pfad, Status und Detailstufe der Verzeichnung (anton#897; vorher fehlten diese vier ohne Meldung) und die Wiederanbindung der Medien. Vor jedem
 Schreibvorgang wird das ganze Paket validiert; schlägt es fehl, wird
 zurückgerollt.
 

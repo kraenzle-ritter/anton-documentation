@@ -9,7 +9,7 @@ native round trip and the SQL dump are backups, everything else is a publication
 or exchange view.**
 
 !!! info "Status"
-    This matrix reflects the state of **2 December 2026**. It is
+    This matrix reflects the state of **3 December 2026**. It is
     maintained together with the exporters.
 
 ## Available formats
@@ -233,8 +233,8 @@ For the lossless route there is the **native round trip**
 `anton-import-format` v0.11 together with master media, which Anton reads back in.
 Anchored via UUIDs (unknown → create new, known → skip, update with `--update`),
 hierarchy via the UUID of the superordinate unit, all languages, events, text
-fields of **all** carriers including private ones, actors as descriptors (anton#825; a re-import used to lose them), termselect values, form set
-and the reconnection of the media. Before every write operation the whole package
+fields of **all** carriers including private ones, actors as descriptors (anton#825; a re-import used to lose them), termselect values, form set,
+protection period, location with its path in the magazine, status and detail of description (anton#897; before, these four were left out without a word) and the reconnection of the media. Before every write operation the whole package
 is validated; if it fails, it is rolled back.
 
 Actors, places and keywords carry a portable UUID too — a re-import anchors them
