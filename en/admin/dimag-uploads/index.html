@@ -4968,7 +4968,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/dimag-uploads/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-10-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5006,28 +5006,37 @@ Anton shows a small badge per file:</p>
 <thead>
 <tr>
 <th>Badge</th>
-<th>Status</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>🟢 <strong>DIMAG</strong></td>
-<td>ok</td>
-<td>File arrived successfully in DIMAG</td>
+<td>⚪ <strong>Not in DIMAG yet</strong></td>
+<td>The file has not been handed over yet.</td>
 </tr>
 <tr>
-<td>🟡 <strong>waiting for DIMAG</strong></td>
-<td>pending</td>
-<td>Transfer still running (queue job active)</td>
+<td>🟡 <strong>In DIMAG, checksum open</strong></td>
+<td>DIMAG holds the file, its checksum is not confirmed yet. The local master stays until it is.</td>
 </tr>
 <tr>
-<td>🔴 <strong>DIMAG error</strong></td>
-<td>failed</td>
-<td>Transfer failed — the tooltip shows the error message</td>
+<td>🟢 <strong>In DIMAG</strong></td>
+<td>DIMAG holds the file and has confirmed its checksum.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Checksum differs</strong></td>
+<td>DIMAG reports a checksum other than the file's. The local master stays.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Hand-over failed</strong></td>
+<td>The last attempt to hand the file over failed.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Missing in DIMAG</strong></td>
+<td>A check did not find the file in DIMAG.</td>
 </tr>
 </tbody>
 </table>
+<p>The tooltip gives the last message from Inge or DIMAG with its date. Since anton v0.133.0 Anton derives the state from the file itself (is it in DIMAG, is its checksum confirmed, did the last attempt fail) rather than from whichever message came last. Before, a differing checksum could turn green again as soon as the next message came in.</p>
 <p>The badge is visible only to <strong>logged-in Anton users</strong>, not to external
 catalogue visitors. It is deliberately not built into gallery views (it would
 disturb the public view).</p>
@@ -5115,11 +5124,10 @@ feedback module is connected).</p>
 which 5+ classes filled with differing schemas.</p>
 <p>Helpers:</p>
 <div class="highlight"><pre><span></span><code><span class="x">MediumEvent::record($medium, $type, $status, $category, $details);</span>
-<span class="x">Media::ingestStatus(?string $category)  // → 'ok' | 'pending' | 'failed' | null</span>
+<span class="x">Media::dimagState()  // → DimagState (six states) | null without Inge</span>
 <span class="x">Media::latestIngestEvent(?string $category)  // → MediumEvent | null</span>
 </code></pre></div>
-<p><code>pending</code> is only returned for <code>category=dimag-ingest</code> if the file has
-<code>original_location='inge'</code> but no events yet.</p>
+<p><code>dimagState()</code> reads <code>cloud_status</code>, the checksum DIMAG confirmed and the events by kind (<code>copy-to-cloud</code>, <code>ingest-failed</code>, <code>md5sum-check</code>, <code>exists</code>), not only the latest event.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5136,7 +5144,7 @@ which 5+ classes filled with differing schemas.</p>
 <td>Set the new password in the <code>.env</code>, restart the queue worker</td>
 </tr>
 <tr>
-<td>Uploads stay 🟡 "waiting for DIMAG"</td>
+<td>Uploads stay ⚪ "Not in DIMAG yet"</td>
 <td>Queue worker is down</td>
 <td>Check the supervisor: <code>supervisorctl status</code></td>
 </tr>

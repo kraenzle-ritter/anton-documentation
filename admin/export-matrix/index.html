@@ -5022,7 +5022,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/export-matrix/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5041,7 +5041,7 @@ ein. Die Kurzfassung: <strong>Nativer Round-Trip und SQL-Dump sind Sicherungen, 
 andere sind Publikations- und Austauschsichten.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Stand</p>
-<p>Diese Matrix bildet den Stand vom <strong>30. November 2026</strong> ab. Sie wird
+<p>Diese Matrix bildet den Stand vom <strong>3. Dezember 2026</strong> ab. Sie wird
 zusammen mit den Exportern gepflegt.</p>
 </div>
 <h2 id="verfugbare-formate">Verfügbare Formate<a class="headerlink" href="#verfugbare-formate" title="Permanent link">&para;</a></h2>
@@ -5622,7 +5622,7 @@ die ihn aus der Publikationsecke herausheben:</p>
 <tbody>
 <tr>
 <td><code>--include-protected</code></td>
-<td>umgeht den Datenschutzfilter — gesperrte Datensätze, nur interne Medien und interne Textfelder kommen mit. Wirkt bei <code>a-plus</code>, <code>ric</code> und <code>a-plus-bundle</code>, <strong>nicht</strong> bei <code>memobase</code></td>
+<td>umgeht den Datenschutzfilter — gesperrte Datensätze, private Akteur:innen, nur interne Medien und interne Textfelder kommen mit, jeweils mit einer Zugangsregel vom Typ <code>access/internal</code> («Internal in Anton: not published, for staff only»), gebaut wie die Regel einer Schutzfrist (anton#894). Wirkt bei <code>a-plus</code>, <code>ric</code> und <code>a-plus-bundle</code>, <strong>nicht</strong> bei <code>memobase</code>. Vor v0.133.0 fehlten private Akteur:innen und private Medien in diesem Paket trotz des Schalters.</td>
 </tr>
 <tr>
 <td><code>--include-originals</code></td>
@@ -5726,7 +5726,7 @@ Verankert über UUIDs (unbekannt → neu anlegen, bekannt → überspringen, mit
 <code>--update</code> aktualisieren), Hierarchie über die UUID der übergeordneten Einheit,
 alle Sprachen, Ereignisse, Textfelder <strong>aller</strong> Träger einschliesslich privater,
 Akteur:innen als Schlagwort (anton#825; vorher gingen sie beim Re-Import verloren),
-Termselect-Werte, Formularsatz und die Wiederanbindung der Medien. Vor jedem
+Termselect-Werte, Formularsatz, Schutzfrist, Standort samt Magazin-Pfad, Status und Detailstufe der Verzeichnung (anton#897; vorher fehlten diese vier ohne Meldung) und die Wiederanbindung der Medien. Vor jedem
 Schreibvorgang wird das ganze Paket validiert; schlägt es fehl, wird
 zurückgerollt.</p>
 <p>Auch Akteur:innen, Orte und Schlagwörter tragen eine portable UUID — ein

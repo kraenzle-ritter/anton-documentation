@@ -5022,7 +5022,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/export-matrix/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5042,7 +5042,7 @@ native round trip and the SQL dump are backups, everything else is a publication
 or exchange view.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Status</p>
-<p>This matrix reflects the state of <strong>30 November 2026</strong>. It is
+<p>This matrix reflects the state of <strong>3 December 2026</strong>. It is
 maintained together with the exporters.</p>
 </div>
 <h2 id="available-formats">Available formats<a class="headerlink" href="#available-formats" title="Permanent link">&para;</a></h2>
@@ -5623,7 +5623,7 @@ switches that lift it out of the publication corner:</p>
 <tbody>
 <tr>
 <td><code>--include-protected</code></td>
-<td>bypasses the data protection filter — withheld records, internal-only media and internal text fields come along. Takes effect with <code>a-plus</code>, <code>ric</code> and <code>a-plus-bundle</code>, <strong>not</strong> with <code>memobase</code></td>
+<td>bypasses the data protection filter — withheld records, private agents, internal-only media and internal text fields come along, each with an access rule of the type <code>access/internal</code> («Internal in Anton: not published, for staff only»), built like the rule of a protection period (anton#894). Takes effect with <code>a-plus</code>, <code>ric</code> and <code>a-plus-bundle</code>, <strong>not</strong> with <code>memobase</code>. Before v0.133.0, private agents and private media were missing from this package despite the switch.</td>
 </tr>
 <tr>
 <td><code>--include-originals</code></td>
@@ -5722,8 +5722,8 @@ the protection periods are missing.</p>
 <code>anton-import-format</code> v0.11 together with master media, which Anton reads back in.
 Anchored via UUIDs (unknown → create new, known → skip, update with <code>--update</code>),
 hierarchy via the UUID of the superordinate unit, all languages, events, text
-fields of <strong>all</strong> carriers including private ones, actors as descriptors (anton#825; a re-import used to lose them), termselect values, form set
-and the reconnection of the media. Before every write operation the whole package
+fields of <strong>all</strong> carriers including private ones, actors as descriptors (anton#825; a re-import used to lose them), termselect values, form set,
+protection period, location with its path in the magazine, status and detail of description (anton#897; before, these four were left out without a word) and the reconnection of the media. Before every write operation the whole package
 is validated; if it fails, it is rolled back.</p>
 <p>Actors, places and keywords carry a portable UUID too — a re-import anchors them
 to it instead of merging authority records that happen to share a name.</p>

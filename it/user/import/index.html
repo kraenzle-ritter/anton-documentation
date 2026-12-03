@@ -2944,7 +2944,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><span class="page-meta__lang page-meta__lang--current" lang="it">Italiano</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-27</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -2958,7 +2958,7 @@
   <h1>Importazione dati</h1>
 
 <h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
-<p>L'importazione di tabelle porta in Anton unità di descrizione e i loro file (media) da una tabella Excel, ODS o CSV. La tabella viene caricata, controllata e poi importata; i media si caricano prima nella scheda «Media». L'aiuto in Anton (Importazione di tabelle → scheda «Documentazione», <code>/import/excel/documentation</code>) mostra lo stesso elenco di colonne di questa pagina, con i valori e i separatori del proprio archivio.</p>
+<p>L'importazione di tabelle porta in Anton unità di descrizione e i loro file (media) da una tabella Excel, ODS o CSV. Il percorso ha cinque passi: scegliere se creare o modificare, caricare la tabella, caricarne i media, verificare, importare. L'aiuto in Anton (Importazione di tabelle → «Documentazione», <code>/import/excel/documentation</code>) mostra lo stesso elenco di colonne di questa pagina, con i valori e i separatori del proprio archivio.</p>
 <h2 id="importazione-dati-import">Importazione dati <code>/import</code><a class="headerlink" href="#importazione-dati-import" title="Permanent link">&para;</a></h2>
 <p>Tutte le vie di importazione partono da <strong>Admin → Import / Export → Importazione dati</strong> (<code>/import</code>). La pagina mostra un riquadro per ogni via:</p>
 <table>
@@ -2971,7 +2971,7 @@
 <tbody>
 <tr>
 <td><strong>Importazione di tabelle</strong></td>
-<td>Tabella Excel, ODS o CSV con unità e media (il tema di questa pagina). Schede: Metadati, Media, Update, Documentazione, Elenchi di valori.</td>
+<td>Tabella Excel, ODS o CSV con unità e media (il tema di questa pagina). Cinque passi con una barra dei passi; documentazione ed elenchi di valori come link.</td>
 </tr>
 <tr>
 <td><strong>SIP eCH-0160</strong></td>
@@ -2986,8 +2986,8 @@
 <td>solo dove configurata: pacchetti da agate, vedi <a href="../../admin/agate-sip/">agate SIP</a>.</td>
 </tr>
 <tr>
-<td><strong>Lista di controllo delle proposte</strong>, <strong>Importazioni</strong>, <strong>Stato DIMAG</strong></td>
-<td>secondo diritti e configurazione: controllare proposte, il <a href="#import-protokoll">registro delle importazioni</a>, lo stato del trasferimento a DIMAG.</td>
+<td><strong>Lista di controllo delle proposte</strong>, <strong>Importazioni</strong>, <strong>Connessione a DIMAG</strong></td>
+<td>secondo diritti e configurazione: controllare proposte, il <a href="#import-protokoll">registro delle importazioni</a>, verificare se Anton raggiunge Inge e DIMAG. La scheda di ogni media mostra lo stato del suo trasferimento a DIMAG.</td>
 </tr>
 </tbody>
 </table>
@@ -3024,17 +3024,20 @@
 <p>Sotto <strong><code>/import/audit</code></strong> si trova l'elenco di tutte le esecuzioni di importazione: segnatura, file di origine, momento, numero di schede create e lingua dei contenuti utilizzata. Si tratta di una normale tabella Anton — ordinabile, con lunghezza di pagina impostabile, e le colonne possono essere adattate in <em>Admin → Formulari</em> come per qualsiasi altro elenco.</p>
 <p>Di norma vengono mostrate le esecuzioni riuscite; un filtro rivela quelle fallite o interrotte. Nulla viene mai cancellato.</p>
 <p>Il link <strong>Dettagli</strong> porta all'esecuzione: file di origine, somma di controllo, impostazioni utilizzate con la loro provenienza, chi l'ha avviata e le schede che ha creato.</p>
+<p><strong>Trasferimento a DIMAG.</strong> In un archivio con DIMAG ogni importazione mostra due cose separate: il proprio risultato («Riuscito» non appena le schede sono in Anton) e, sotto, lo stato del trasferimento dei suoi media, ad esempio «DIMAG: 12 di 14 trasferiti, 11 verificati, 2 falliti · confermato il …». L'elenco ha per questo la colonna <strong>DIMAG</strong>; la pagina dell'importazione indica i media che richiedono un intervento, con il loro <a href="../../admin/dimag-uploads/">stato</a>. Lì gli admin possono inviare di nuovo a DIMAG i media falliti e quelli non ancora trasferiti con <strong>Trasferire di nuovo quelli falliti</strong>; avviene in background. Una consegna viene confermata solo quando tutti i suoi media sono in DIMAG, e una sola volta.</p>
 <p>Il file importato viene conservato. Dopo un'esecuzione riuscita passa in <code>metadata_imported/</code> — così non compare più nell'elenco di scelta — e la voce indica dove si trova.</p>
 <p>Le impostazioni vengono registrate in chiaro, una riga per impostazione con valore e provenienza. Vi restano in modo permanente — anche un anno dopo è così ricostruibile sotto quali presupposti è entrata una consegna.</p>
 <h2 id="svolgimento-importazione-di-tabelle">Svolgimento (importazione di tabelle)<a class="headerlink" href="#svolgimento-importazione-di-tabelle" title="Permanent link">&para;</a></h2>
+<p>L'importazione di tabelle è un percorso in cinque passi; la barra dei passi in alto mostra dove ci si trova e riporta a ogni passo già aperto. Documentazione ed elenchi di valori sono link accanto al titolo.</p>
 <ol>
-<li><strong>Prendere il modello.</strong> La scheda «Documentazione» offre il modello, con un commento per colonna, elenchi di scelta e un foglio «Guida», e una tabella di esempio con righe valide del proprio archivio. Viene letto solo il primo foglio; il controllo segnala gli altri fogli come non letti.</li>
-<li><strong>Caricare i media.</strong> Se la tabella nomina dei file (colonna <code>media</code>), caricarli prima nella scheda «Media». Un file mancante è un errore del controllo.</li>
-<li><strong>Caricare la tabella</strong> nella scheda «Metadati» (<code>.xlsx</code>, <code>.ods</code> o <code>.csv</code>; Anton non legge i vecchi file <code>.xls</code>).</li>
-<li><strong>Controllare.</strong> L'icona a forma di occhio nell'elenco apre il controllo: colonne riconosciute e ignorate, errori, avvisi, che cosa verrebbe creato e con quali impostazioni (vedi <a href="#anteprima-che-cosa-creerebbe-limportazione">anteprima</a>).</li>
-<li><strong>Importare.</strong> Superato il controllo, «Importa» avvia l'esecuzione in background.</li>
+<li><strong>Creare o modificare.</strong> La pagina iniziale <code>/import/excel</code> chiede che cosa fare: creare nuove schede o modificare quelle esistenti (vedi <a href="#aggiornare-schede-esistenti-aggiornamento-tramite-browser">sotto</a>). Lì si trovano anche il modello, con un commento per colonna, elenchi di scelta e un foglio «Guida», e una tabella di esempio con righe valide del proprio archivio. Sotto compaiono le <strong>importazioni iniziate</strong>: tabelle caricate e non ancora importate, con il loro stato (caricata, verificata, importazione in corso, importazione fallita); un clic porta al passo aperto. Una tabella modificata dopo la verifica torna «caricata».</li>
+<li><strong>Caricare la tabella</strong> (<code>.xlsx</code>, <code>.ods</code> o <code>.csv</code>; Anton non legge i vecchi file <code>.xls</code>). Viene letto solo il primo foglio. La tabella compare nell'elenco; un clic su di essa porta avanti.</li>
+<li><strong>Media.</strong> La pagina della tabella dice prima come è stata letta: righe, colonne, colonne sconosciute con un suggerimento, fogli tralasciati. Poi confronta i file che la tabella nomina (colonne <code>media</code> e <code>private_media</code>) con ciò che è pronto: quanti sono presenti, quali <strong>mancano</strong> e quali file nella cartella non sono nominati da nessuna riga. I media vanno in una <strong>cartella di questa tabella</strong>. L'importazione trova ancora i media della cartella comune di prima; sono indicati come tali. Se la tabella non nomina media, si prosegue direttamente.</li>
+<li><strong>Verificare:</strong> colonne riconosciute e ignorate, errori, avvisi, che cosa verrebbe creato e con quali impostazioni (vedi <a href="#anteprima-che-cosa-creerebbe-limportazione">anteprima</a>).</li>
+<li><strong>Importare.</strong> Superata la verifica, «Importa» avvia l'esecuzione in background.</li>
 </ol>
-<p>Solo la scheda «Update» modifica unità esistenti (vedi <a href="#aggiornare-schede-esistenti-aggiornamento-tramite-browser">sotto</a>), mai una nuova importazione: il controllo rifiuta una riga con un <code>id</code> esistente.</p>
+<p><strong>Scartare</strong> elimina la tabella con la sua cartella dei media, come anche l'eliminazione nell'elenco. Dopo un'esecuzione riuscita i media sono in Anton; una cartella dei media vuota viene eliminata, i file non nominati da nessuna riga restano.</p>
+<p>Solo «Modificare schede esistenti» modifica unità esistenti, mai una nuova importazione: la verifica rifiuta una riga con un <code>id</code> esistente.</p>
 <h2 id="lingua-dei-contenuti-dellimportazione">Lingua dei contenuti dell'importazione<a class="headerlink" href="#lingua-dei-contenuti-dellimportazione" title="Permanent link">&para;</a></h2>
 <p>I campi traducibili — titoli, campi di testo, parole chiave, attori e attrici, luoghi e collocazioni di nuova creazione — necessitano di una lingua. Si tratta di una decisione consapevole, visibile prima dell'esecuzione.</p>
 <!-- v0.87.0: lingua dei contenuti esplicita; prima l'importazione seguiva la lingua dell'interfaccia -->
@@ -3390,7 +3393,7 @@
 </tr>
 <tr>
 <td><code>media</code></td>
-<td>Nomi dei file dei media, esattamente come caricati nella scheda «Media». Un file mancante è un errore del controllo.</td>
+<td>Nomi dei file dei media, esattamente come caricati nel passo «Media» della tabella. Un file mancante è un errore del controllo.</td>
 <td>nomi di file (separati da <code>::</code> <code>,</code> <code>;</code>)</td>
 <td>sì</td>
 <td>sì</td>

@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-27</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5354,7 +5354,7 @@
   <h1>Datenimport</h1>
 
 <h2 id="zusammenfassung">Zusammenfassung<a class="headerlink" href="#zusammenfassung" title="Permanent link">&para;</a></h2>
-<p>Mit dem Tabellen-Import kommen Datensätze und ihre Dateien (Medien) aus einer Excel-, ODS- oder CSV-Tabelle nach Anton. Die Tabelle wird hochgeladen, geprüft und dann importiert; die Medien liegen vorher im Reiter «Medien» bereit. Die Hilfe in Anton (Tabellen-Import → Reiter «Dokumentation», <code>/import/excel/documentation</code>) zeigt dieselbe Spaltenliste wie diese Seite, dazu die Werte und Trennzeichen des eigenen Archivs.</p>
+<p>Mit dem Tabellen-Import kommen Datensätze und ihre Dateien (Medien) aus einer Excel-, ODS- oder CSV-Tabelle nach Anton. Der Weg hat fünf Schritte: wählen, ob angelegt oder geändert wird, Tabelle hochladen, ihre Medien hochladen, prüfen, importieren. Die Hilfe in Anton (Tabellen-Import → «Dokumentation», <code>/import/excel/documentation</code>) zeigt dieselbe Spaltenliste wie diese Seite, dazu die Werte und Trennzeichen des eigenen Archivs.</p>
 <h2 id="daten-import-import">Daten-Import <code>/import</code><a class="headerlink" href="#daten-import-import" title="Permanent link">&para;</a></h2>
 <p>Alle Import-Wege beginnen unter <strong>Admin → Import / Export → Daten-Import</strong> (<code>/import</code>). Die Seite zeigt je Weg eine Kachel:</p>
 <table>
@@ -5367,7 +5367,7 @@
 <tbody>
 <tr>
 <td><strong>Tabellen-Import</strong></td>
-<td>Excel-, ODS- oder CSV-Tabelle mit Datensätzen und Medien (das Thema dieser Seite). Reiter: Metadaten, Medien, Update, Dokumentation, Wertelisten.</td>
+<td>Excel-, ODS- oder CSV-Tabelle mit Datensätzen und Medien (das Thema dieser Seite). Fünf Schritte mit Schrittleiste; Dokumentation und Wertelisten als Links.</td>
 </tr>
 <tr>
 <td><strong>SIP eCH-0160</strong></td>
@@ -5382,8 +5382,8 @@
 <td>nur wo eingerichtet: Pakete aus agate, siehe <a href="../../admin/agate-sip/">agate SIP</a>.</td>
 </tr>
 <tr>
-<td><strong>Prüfliste für Vorschläge</strong>, <strong>Imports</strong>, <strong>DIMAG-Status</strong></td>
-<td>je nach Recht und Einrichtung: Vorschläge prüfen, das <a href="#import-protokoll">Import-Protokoll</a>, der Stand der Übergabe an DIMAG.</td>
+<td><strong>Prüfliste für Vorschläge</strong>, <strong>Imports</strong>, <strong>Verbindung zu DIMAG</strong></td>
+<td>je nach Recht und Einrichtung: Vorschläge prüfen, das <a href="#import-protokoll">Import-Protokoll</a>, prüfen, ob Anton Inge und DIMAG erreicht. Den Stand der Übergabe an DIMAG zeigt die Karte jedes Mediums.</td>
 </tr>
 </tbody>
 </table>
@@ -5420,17 +5420,20 @@
 <p>Unter <strong><code>/import/audit</code></strong> steht die Liste aller Importläufe: Signatur, Quelldatei, Zeitpunkt, Zahl der erzeugten Datensätze und die verwendete Inhaltssprache. Es ist eine gewöhnliche Anton-Tabelle — sortierbar, mit einstellbarer Seitenlänge, und die Spalten lassen sich wie bei jeder anderen Liste unter <em>Admin → Formulare</em> anpassen.</p>
 <p>Gezeigt werden standardmässig die erfolgreichen Läufe; ein Filter blendet gescheiterte und abgebrochene ein. Gelöscht wird nie.</p>
 <p>Der <strong>Details</strong>-Link führt zum Lauf: Quelldatei, Prüfsumme, verwendete Einstellungen samt Herkunft, wer ihn ausgelöst hat, und die Datensätze, die er angelegt hat.</p>
+<p><strong>Übergabe an DIMAG.</strong> In einem Archiv mit DIMAG zeigt jeder Lauf zwei Dinge getrennt: sein eigenes Ergebnis («Erfolgreich», sobald die Datensätze in Anton stehen) und darunter den Stand der Übergabe seiner Medien, etwa «DIMAG: 12 von 14 übergeben, 11 geprüft, 2 fehlgeschlagen · bestätigt am …». Die Liste hat dafür die Spalte <strong>DIMAG</strong>, die Seite des Laufs nennt die Medien, die etwas brauchen, mit ihrem <a href="../../admin/dimag-uploads/">Zustand</a>. Admins können dort fehlgeschlagene und noch nicht übergebene Medien mit <strong>Fehlgeschlagene erneut übergeben</strong> noch einmal an DIMAG schicken; das läuft im Hintergrund. Eine Lieferung wird erst bestätigt, wenn alle Medien in DIMAG sind, und nur einmal.</p>
 <p>Die eingespielte Datei bleibt erhalten. Nach einem erfolgreichen Lauf wandert sie nach <code>metadata_imported/</code> — damit sie nicht mehr in der Auswahlliste steht — und der Eintrag nennt den Ablageort.</p>
 <p>Die Einstellungen werden im Klartext festgehalten, eine Zeile je Einstellung mit Wert und Herkunft. Sie stehen dort dauerhaft — auch ein Jahr später ist damit nachvollziehbar, unter welchen Annahmen eine Lieferung hereingekommen ist.</p>
 <h2 id="ablauf-tabellen-import">Ablauf (Tabellen-Import)<a class="headerlink" href="#ablauf-tabellen-import" title="Permanent link">&para;</a></h2>
+<p>Der Tabellen-Import ist ein Weg in fünf Schritten; die Schrittleiste oben zeigt, wo man steht, und führt zu jedem schon offenen Schritt zurück. Dokumentation und Wertelisten stehen als Links neben dem Titel.</p>
 <ol>
-<li><strong>Vorlage holen.</strong> Im Reiter «Dokumentation» liegen die Vorlage, mit einem Kommentar je Spalte, Auswahllisten und einem Blatt «Anleitung», und eine Beispieltabelle mit gültigen Zeilen aus dem eigenen Archiv. Gelesen wird nur das erste Tabellenblatt; weitere Blätter meldet die Prüfung als nicht gelesen.</li>
-<li><strong>Medien hochladen.</strong> Nennt die Tabelle Dateien (Spalte <code>media</code>), diese zuerst im Reiter «Medien» hochladen. Fehlt eine Datei, meldet die Prüfung einen Fehler.</li>
-<li><strong>Tabelle hochladen</strong> im Reiter «Metadaten» (<code>.xlsx</code>, <code>.ods</code> oder <code>.csv</code>; alte <code>.xls</code>-Dateien kann Anton nicht lesen).</li>
-<li><strong>Prüfen.</strong> Das Augen-Symbol in der Liste öffnet die Prüfung: erkannte und ignorierte Spalten, Fehler, Warnungen, was neu angelegt würde und mit welchen Einstellungen (siehe <a href="#vorschau-was-der-import-neu-anlegen-wurde">Vorschau</a>).</li>
+<li><strong>Anlegen oder ändern.</strong> Die Startseite <code>/import/excel</code> fragt, was zu tun ist: neue Datensätze anlegen oder bestehende ändern (siehe <a href="#bestehende-datensatze-aktualisieren-update-uber-den-browser">unten</a>). Dort liegen auch die Vorlage, mit einem Kommentar je Spalte, Auswahllisten und einem Blatt «Anleitung», und eine Beispieltabelle mit gültigen Zeilen aus dem eigenen Archiv. Darunter stehen die <strong>angefangenen Importe</strong>: Tabellen, die hochgeladen und noch nicht importiert sind, mit ihrem Stand (hochgeladen, geprüft, Import läuft, Import fehlgeschlagen); ein Klick führt zum offenen Schritt. Eine Tabelle, die nach der Prüfung geändert wurde, gilt wieder als «hochgeladen».</li>
+<li><strong>Tabelle hochladen</strong> (<code>.xlsx</code>, <code>.ods</code> oder <code>.csv</code>; alte <code>.xls</code>-Dateien kann Anton nicht lesen). Gelesen wird nur das erste Tabellenblatt. Die Tabelle erscheint in der Liste; ein Klick auf sie führt weiter.</li>
+<li><strong>Medien.</strong> Die Seite der Tabelle sagt zuerst, wie sie gelesen wurde: Zeilen, Spalten, unbekannte Spalten mit Vorschlag, übergangene Blätter. Dann vergleicht sie die Dateien, die die Tabelle nennt (Spalten <code>media</code> und <code>private_media</code>), mit dem, was bereitliegt: wie viele vorhanden sind, welche <strong>fehlen</strong>, und welche Dateien im Ordner liegen, die keine Zeile nennt. Die Medien kommen in einen <strong>Ordner dieser Tabelle</strong>. Medien aus dem früheren gemeinsamen Medienordner findet der Import weiterhin; sie sind als solche markiert. Nennt die Tabelle keine Medien, geht es direkt weiter.</li>
+<li><strong>Prüfen:</strong> erkannte und ignorierte Spalten, Fehler, Warnungen, was neu angelegt würde und mit welchen Einstellungen (siehe <a href="#vorschau-was-der-import-neu-anlegen-wurde">Vorschau</a>).</li>
 <li><strong>Importieren.</strong> Ist die Prüfung bestanden, startet «Importieren» den Lauf im Hintergrund.</li>
 </ol>
-<p>Bestehende Datensätze ändert nur der Reiter «Update» (siehe <a href="#bestehende-datensatze-aktualisieren-update-uber-den-browser">unten</a>), nie ein Neu-Import: Eine Zeile mit einer bestehenden <code>id</code> lehnt die Prüfung ab.</p>
+<p><strong>Verwerfen</strong> entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.</p>
+<p>Bestehende Datensätze ändert nur «Bestehende Datensätze ändern», nie ein Neu-Import: Eine Zeile mit einer bestehenden <code>id</code> lehnt die Prüfung ab.</p>
 <h2 id="inhaltssprache-des-imports">Inhaltssprache des Imports<a class="headerlink" href="#inhaltssprache-des-imports" title="Permanent link">&para;</a></h2>
 <p>Übersetzbare Felder — Titel, Textfelder, neu angelegte Schlagworte, Akteur:innen, Orte und Standorte — brauchen eine Sprache. Das ist eine bewusste Entscheidung, die vor dem Lauf sichtbar ist.</p>
 <!-- v0.87.0: Inhaltssprache explizit, vorher richtete sich der Import nach der Oberflächensprache -->
@@ -5786,7 +5789,7 @@
 </tr>
 <tr>
 <td><code>media</code></td>
-<td>Dateinamen der Medien, genau wie im Reiter «Medien» hochgeladen. Fehlt eine Datei, meldet die Prüfung einen Fehler.</td>
+<td>Dateinamen der Medien, genau wie im Schritt «Medien» der Tabelle hochgeladen. Fehlt eine Datei, meldet die Prüfung einen Fehler.</td>
 <td>Dateinamen (getrennt durch <code>::</code> <code>,</code> <code>;</code>)</td>
 <td>ja</td>
 <td>ja</td>

@@ -2944,7 +2944,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-27</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -2958,7 +2958,7 @@
   <h1>Import de données</h1>
 
 <h2 id="resume">Résumé<a class="headerlink" href="#resume" title="Permanent link">&para;</a></h2>
-<p>L'import de tableaux amène dans Anton des unités de description et leurs fichiers (médias) à partir d'un tableau Excel, ODS ou CSV. Le tableau est téléversé, contrôlé puis importé ; les médias sont déposés au préalable dans l'onglet « Médias ». L'aide dans Anton (Import de tableaux → onglet « Documentation », <code>/import/excel/documentation</code>) montre la même liste de colonnes que cette page, avec les valeurs et les séparateurs de votre archive.</p>
+<p>L'import de tableaux amène dans Anton des unités de description et leurs fichiers (médias) à partir d'un tableau Excel, ODS ou CSV. Le chemin a cinq étapes : choisir s'il faut créer ou modifier, téléverser le tableau, téléverser ses médias, contrôler, importer. L'aide dans Anton (Import de tableaux → « Documentation », <code>/import/excel/documentation</code>) montre la même liste de colonnes que cette page, avec les valeurs et les séparateurs de votre archive.</p>
 <h2 id="import-de-donnees-import">Import de données <code>/import</code><a class="headerlink" href="#import-de-donnees-import" title="Permanent link">&para;</a></h2>
 <p>Toutes les voies d'import partent de <strong>Admin → Import / Export → Import de données</strong> (<code>/import</code>). La page montre une tuile par voie :</p>
 <table>
@@ -2971,7 +2971,7 @@
 <tbody>
 <tr>
 <td><strong>Import de tableaux</strong></td>
-<td>Tableau Excel, ODS ou CSV avec unités et médias (le sujet de cette page). Onglets : Métadonnées, Médias, Update, Documentation, Listes de valeurs.</td>
+<td>Tableau Excel, ODS ou CSV avec unités et médias (le sujet de cette page). Cinq étapes avec une barre d'étapes ; documentation et listes de valeurs en liens.</td>
 </tr>
 <tr>
 <td><strong>SIP eCH-0160</strong></td>
@@ -2986,8 +2986,8 @@
 <td>seulement là où il est configuré : paquets d'agate, voir <a href="../../admin/agate-sip/">agate SIP</a>.</td>
 </tr>
 <tr>
-<td><strong>Liste de contrôle des propositions</strong>, <strong>Imports</strong>, <strong>Statut DIMAG</strong></td>
-<td>selon les droits et la configuration : contrôler des propositions, le <a href="#import-protokoll">journal des imports</a>, l'état du transfert vers DIMAG.</td>
+<td><strong>Liste de contrôle des propositions</strong>, <strong>Imports</strong>, <strong>Connexion à DIMAG</strong></td>
+<td>selon les droits et la configuration : contrôler des propositions, le <a href="#import-protokoll">journal des imports</a>, vérifier qu'Anton atteint Inge et DIMAG. La fiche de chaque média indique l'état de son transfert vers DIMAG.</td>
 </tr>
 </tbody>
 </table>
@@ -3024,17 +3024,20 @@
 <p>Sous <strong><code>/import/audit</code></strong> se trouve la liste de toutes les exécutions d'import : cote, fichier source, moment, nombre de notices créées et langue de contenu utilisée. Il s'agit d'un tableau Anton ordinaire — triable, avec une longueur de page paramétrable, et les colonnes peuvent être adaptées sous <em>Admin → Formulaires</em> comme pour n'importe quelle autre liste.</p>
 <p>Les exécutions réussies sont affichées par défaut ; un filtre révèle celles qui ont échoué ou été interrompues. Rien n'est jamais supprimé.</p>
 <p>Le lien <strong>Détails</strong> conduit à l'exécution : fichier source, somme de contrôle, réglages utilisés avec leur provenance, qui l'a déclenchée, et les notices qu'elle a créées.</p>
+<p><strong>Transfert vers DIMAG.</strong> Dans une archive avec DIMAG, chaque import montre deux choses séparément : son propre résultat (« Réussi » dès que les notices sont dans Anton) et, en dessous, l'état du transfert de ses médias, par exemple « DIMAG : 12 sur 14 transférés, 11 vérifiés, 2 échoués · confirmé le … ». La liste a pour cela la colonne <strong>DIMAG</strong> ; la page de l'import nomme les médias qui demandent une action, avec leur <a href="../../admin/dimag-uploads/">état</a>. Les admins peuvent y renvoyer vers DIMAG les médias échoués et ceux pas encore transférés avec <strong>Transférer à nouveau ceux qui ont échoué</strong> ; cela se fait en arrière-plan. Une livraison n'est confirmée que lorsque tous ses médias sont dans DIMAG, et une seule fois.</p>
 <p>Le fichier importé est conservé. Après une exécution réussie, il passe dans <code>metadata_imported/</code> — afin de ne plus figurer dans la liste de sélection — et l'entrée indique où il se trouve.</p>
 <p>Les réglages sont consignés en clair, une ligne par réglage avec sa valeur et sa provenance. Ils y restent durablement — même un an plus tard, il est ainsi possible de retracer sous quelles hypothèses un versement est entré.</p>
 <h2 id="deroulement-import-de-tableaux">Déroulement (import de tableaux)<a class="headerlink" href="#deroulement-import-de-tableaux" title="Permanent link">&para;</a></h2>
+<p>L'import de tableaux est un chemin en cinq étapes ; la barre d'étapes en haut montre où l'on en est et ramène à chaque étape déjà ouverte. La documentation et les listes de valeurs sont des liens à côté du titre.</p>
 <ol>
-<li><strong>Prendre le modèle.</strong> L'onglet « Documentation » propose le modèle, avec un commentaire par colonne, des listes de choix et une feuille « Guide », ainsi qu'un tableau d'exemple avec des lignes valides de votre archive. Seule la première feuille est lue ; le contrôle signale les autres feuilles comme non lues.</li>
-<li><strong>Téléverser les médias.</strong> Si le tableau nomme des fichiers (colonne <code>media</code>), les téléverser d'abord dans l'onglet « Médias ». Un fichier manquant est une erreur du contrôle.</li>
-<li><strong>Téléverser le tableau</strong> dans l'onglet « Métadonnées » (<code>.xlsx</code>, <code>.ods</code> ou <code>.csv</code> ; Anton ne lit pas les anciens fichiers <code>.xls</code>).</li>
-<li><strong>Contrôler.</strong> L'icône en forme d'œil dans la liste ouvre le contrôle : colonnes reconnues et ignorées, erreurs, avertissements, ce qui serait créé et avec quels réglages (voir <a href="#apercu-ce-que-limport-creerait">aperçu</a>).</li>
+<li><strong>Créer ou modifier.</strong> La page de départ <code>/import/excel</code> demande ce qu'il faut faire : créer de nouvelles notices ou modifier des notices existantes (voir <a href="#mettre-a-jour-des-notices-existantes-mise-a-jour-via-le-navigateur">plus bas</a>). On y trouve aussi le modèle, avec un commentaire par colonne, des listes de choix et une feuille « Guide », ainsi qu'un tableau d'exemple avec des lignes valides de votre archive. En dessous figurent les <strong>imports commencés</strong> : tableaux téléversés et pas encore importés, avec leur état (téléversé, contrôlé, import en cours, import échoué) ; un clic mène à l'étape ouverte. Un tableau modifié après son contrôle redevient « téléversé ».</li>
+<li><strong>Téléverser le tableau</strong> (<code>.xlsx</code>, <code>.ods</code> ou <code>.csv</code> ; Anton ne lit pas les anciens fichiers <code>.xls</code>). Seule la première feuille est lue. Le tableau apparaît dans la liste ; un clic dessus mène plus loin.</li>
+<li><strong>Médias.</strong> La page du tableau indique d'abord comment il a été lu : lignes, colonnes, colonnes inconnues avec une proposition, feuilles ignorées. Elle compare ensuite les fichiers que le tableau cite (colonnes <code>media</code> et <code>private_media</code>) avec ce qui est prêt : combien sont présents, lesquels <strong>manquent</strong>, et quels fichiers du dossier ne sont cités par aucune ligne. Les médias vont dans un <strong>dossier de ce tableau</strong>. L'import trouve toujours les médias de l'ancien dossier commun ; ils sont signalés comme tels. Si le tableau ne cite aucun média, on passe directement à la suite.</li>
+<li><strong>Contrôler :</strong> colonnes reconnues et ignorées, erreurs, avertissements, ce qui serait créé et avec quels réglages (voir <a href="#apercu-ce-que-limport-creerait">aperçu</a>).</li>
 <li><strong>Importer.</strong> Une fois le contrôle réussi, « Importer » lance l'exécution en arrière-plan.</li>
 </ol>
-<p>Seul l'onglet « Update » modifie des unités existantes (voir <a href="#mettre-a-jour-des-notices-existantes-mise-a-jour-via-le-navigateur">plus bas</a>), jamais un nouvel import : le contrôle refuse une ligne dont l'<code>id</code> existe déjà.</p>
+<p><strong>Rejeter</strong> supprime le tableau avec son dossier de médias, de même que la suppression dans la liste. Après une exécution réussie, les médias sont dans Anton ; un dossier de médias vide est supprimé, les fichiers qu'aucune ligne ne citait restent.</p>
+<p>Seul « Modifier des notices existantes » modifie des unités existantes, jamais un nouvel import : le contrôle refuse une ligne dont l'<code>id</code> existe déjà.</p>
 <h2 id="langue-de-contenu-de-limport">Langue de contenu de l'import<a class="headerlink" href="#langue-de-contenu-de-limport" title="Permanent link">&para;</a></h2>
 <p>Les champs traduisibles — titres, champs de texte, mots-clés, acteur·trice·s, lieux et lieux de conservation nouvellement créés — ont besoin d'une langue. Il s'agit d'une décision délibérée, visible avant l'exécution.</p>
 <!-- v0.87.0 : langue de contenu explicite ; auparavant l'import suivait la langue de l'interface -->
@@ -3390,7 +3393,7 @@
 </tr>
 <tr>
 <td><code>media</code></td>
-<td>Noms des fichiers, exactement comme téléversés dans l'onglet « Médias ». Un fichier manquant est une erreur du contrôle.</td>
+<td>Noms des fichiers, exactement comme téléversés à l'étape « Médias » du tableau. Un fichier manquant est une erreur du contrôle.</td>
 <td>noms de fichiers (séparés par <code>::</code> <code>,</code> <code>;</code>)</td>
 <td>oui</td>
 <td>oui</td>

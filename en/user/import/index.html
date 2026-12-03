@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-27</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5354,7 +5354,7 @@
   <h1>Data import</h1>
 
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
-<p>The table import brings records and their files (media) into Anton from an Excel, ODS or CSV table. The table is uploaded, checked and then imported; the media are uploaded beforehand in the «Media» tab. The help in Anton (Table import → tab «Documentation», <code>/import/excel/documentation</code>) shows the same column list as this page, with the values and separators of your own archive.</p>
+<p>The table import brings records and their files (media) into Anton from an Excel, ODS or CSV table. The way has five steps: choose whether to create or change, upload the table, upload its media, check, import. The help in Anton (Table import → «Documentation», <code>/import/excel/documentation</code>) shows the same column list as this page, with the values and separators of your own archive.</p>
 <h2 id="data-import-import">Data import <code>/import</code><a class="headerlink" href="#data-import-import" title="Permanent link">&para;</a></h2>
 <p>Every import path starts under <strong>Admin → Import / Export → Data import</strong> (<code>/import</code>). The page shows a tile per path:</p>
 <table>
@@ -5367,7 +5367,7 @@
 <tbody>
 <tr>
 <td><strong>Table import</strong></td>
-<td>Excel, ODS or CSV table with records and media (the subject of this page). Tabs: Metadata, Media, Update, Documentation, Value lists.</td>
+<td>Excel, ODS or CSV table with records and media (the subject of this page). Five steps with a step bar; documentation and value lists as links.</td>
 </tr>
 <tr>
 <td><strong>SIP eCH-0160</strong></td>
@@ -5382,8 +5382,8 @@
 <td>only where set up: packages from agate, see <a href="../../admin/agate-sip/">agate SIP</a>.</td>
 </tr>
 <tr>
-<td><strong>Review list for suggestions</strong>, <strong>Imports</strong>, <strong>DIMAG status</strong></td>
-<td>depending on permission and setup: review suggestions, the <a href="#import-protokoll">import log</a>, the state of the hand-over to DIMAG.</td>
+<td><strong>Review list for suggestions</strong>, <strong>Imports</strong>, <strong>Connection to DIMAG</strong></td>
+<td>depending on permission and setup: review suggestions, the <a href="#import-protokoll">import log</a>, check whether Anton reaches Inge and DIMAG. The card of each medium shows the state of its hand-over to DIMAG.</td>
 </tr>
 </tbody>
 </table>
@@ -5420,17 +5420,20 @@
 <p>Under <strong><code>/import/audit</code></strong> is the list of all import runs: reference code, source file, time, number of records created and the content language used. It is an ordinary Anton table — sortable, with a configurable page length, and the columns can be adapted under <em>Admin → Forms</em> like those of any other list.</p>
 <p>Successful runs are shown by default; a filter reveals failed and aborted ones. Nothing is ever deleted.</p>
 <p>The <strong>details</strong> link leads to the run: source file, checksum, settings used together with their origin, who triggered it, and the records it created.</p>
+<p><strong>Hand-over to DIMAG.</strong> In an archive with DIMAG every run shows two things apart: its own result («Successful» as soon as the records stand in Anton) and below it the state of the hand-over of its media, for instance «DIMAG: 12 of 14 handed over, 11 checked, 2 failed · confirmed on …». The list has the column <strong>DIMAG</strong> for it; the page of the run names the media that need something, with their <a href="../../admin/dimag-uploads/">state</a>. There, admins can send failed media and media not yet handed over to DIMAG once more with <strong>Hand over the failed ones again</strong>; it runs in the background. A delivery is confirmed only when all its media are in DIMAG, and only once.</p>
 <p>The imported file is kept. After a successful run it moves to <code>metadata_imported/</code> — so it stops appearing in the picker — and the entry says where it went.</p>
 <p>The settings are recorded in plain text, one line per setting with its value and origin. They remain there permanently — even a year later it is thus possible to trace the assumptions under which a delivery came in.</p>
 <h2 id="procedure-table-import">Procedure (table import)<a class="headerlink" href="#procedure-table-import" title="Permanent link">&para;</a></h2>
+<p>The table import is one way in five steps; the step bar at the top shows where you are and leads back to every step already open. Documentation and value lists are links beside the title.</p>
 <ol>
-<li><strong>Get the template.</strong> The «Documentation» tab offers the template, with a comment per column, choice lists and a sheet «Guide», and an example table with valid rows from your own archive. Only the first sheet is read; the check names further sheets as not read.</li>
-<li><strong>Upload the media.</strong> If the table names files (column <code>media</code>), upload them first in the «Media» tab. A missing file is an error in the check.</li>
-<li><strong>Upload the table</strong> in the «Metadata» tab (<code>.xlsx</code>, <code>.ods</code> or <code>.csv</code>; Anton cannot read old <code>.xls</code> files).</li>
-<li><strong>Check.</strong> The eye icon in the list opens the check: recognised and ignored columns, errors, warnings, what would be created and under which settings (see <a href="#preview-what-the-import-would-create">preview</a>).</li>
+<li><strong>Create or change.</strong> The start page <code>/import/excel</code> asks what to do: create new records or change existing ones (see <a href="#updating-existing-records-update-via-the-browser">below</a>). The template is there too, with a comment per column, choice lists and a sheet «Guide», and an example table with valid rows from your own archive. Below are the <strong>imports begun</strong>: tables uploaded and not imported yet, with their state (uploaded, checked, import running, import failed); a click leads to the open step. A table changed after its check counts as «uploaded» again.</li>
+<li><strong>Upload the table</strong> (<code>.xlsx</code>, <code>.ods</code> or <code>.csv</code>; Anton cannot read old <code>.xls</code> files). Only the first sheet is read. The table appears in the list; a click on it leads on.</li>
+<li><strong>Media.</strong> The table's page first says how it was read: rows, columns, unknown columns with a suggestion, sheets passed over. Then it compares the files the table names (columns <code>media</code> and <code>private_media</code>) with what lies ready: how many are present, which are <strong>missing</strong>, and which files lie in the folder that no row names. The media go into a <strong>folder of this table</strong>. The import still finds media in the earlier shared media folder; they are marked as such. If the table names no media, go straight on.</li>
+<li><strong>Check:</strong> recognised and ignored columns, errors, warnings, what would be created and under which settings (see <a href="#preview-what-the-import-would-create">preview</a>).</li>
 <li><strong>Import.</strong> Once the check has passed, «Import» starts the run in the background.</li>
 </ol>
-<p>Only the «Update» tab changes existing records (see <a href="#updating-existing-records-update-via-the-browser">below</a>), never a new import: the check refuses a row with an existing <code>id</code>.</p>
+<p><strong>Discard</strong> removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.</p>
+<p>Only «Change existing records» changes existing records, never a new import: the check refuses a row with an existing <code>id</code>.</p>
 <h2 id="content-language-of-the-import">Content language of the import<a class="headerlink" href="#content-language-of-the-import" title="Permanent link">&para;</a></h2>
 <p>Translatable fields — titles, text fields, newly created keywords, actors, places and locations — need a language. This is a deliberate decision that is visible before the run.</p>
 <!-- v0.87.0: content language made explicit; before that the import followed the interface language -->
@@ -5786,7 +5789,7 @@
 </tr>
 <tr>
 <td><code>media</code></td>
-<td>File names of the media, exactly as uploaded in the «Media» tab. A missing file is an error in the check.</td>
+<td>File names of the media, exactly as uploaded in the table's step «Media». A missing file is an error in the check.</td>
 <td>file names (separated by <code>::</code> <code>,</code> <code>;</code>)</td>
 <td>yes</td>
 <td>yes</td>

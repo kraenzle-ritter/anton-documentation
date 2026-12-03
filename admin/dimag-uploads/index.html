@@ -4968,7 +4968,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/dimag-uploads/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-10-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-03</span>
     </div>
   
   
@@ -5007,28 +5007,37 @@ ausgeklappten Medien-Ansicht zeigt Anton pro Datei ein kleines Badge:</p>
 <thead>
 <tr>
 <th>Badge</th>
-<th>Status</th>
 <th>Bedeutung</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>🟢 <strong>DIMAG</strong></td>
-<td>ok</td>
-<td>Datei erfolgreich im DIMAG angekommen</td>
+<td>⚪ <strong>Noch nicht in DIMAG</strong></td>
+<td>Die Datei ist noch nicht übergeben.</td>
 </tr>
 <tr>
-<td>🟡 <strong>wartet auf DIMAG</strong></td>
-<td>pending</td>
-<td>Übertragung läuft noch (Queue-Job aktiv)</td>
+<td>🟡 <strong>In DIMAG, Prüfsumme offen</strong></td>
+<td>DIMAG hat die Datei, ihre Prüfsumme ist noch nicht bestätigt. Der lokale Master bleibt so lange.</td>
 </tr>
 <tr>
-<td>🔴 <strong>DIMAG-Fehler</strong></td>
-<td>failed</td>
-<td>Übertragung fehlgeschlagen — Tooltip zeigt Fehlermeldung</td>
+<td>🟢 <strong>In DIMAG</strong></td>
+<td>DIMAG hat die Datei und hat ihre Prüfsumme bestätigt.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Prüfsumme weicht ab</strong></td>
+<td>DIMAG meldet eine andere Prüfsumme als die der Datei. Der lokale Master bleibt.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Übergabe fehlgeschlagen</strong></td>
+<td>Der letzte Versuch, die Datei zu übergeben, ist fehlgeschlagen.</td>
+</tr>
+<tr>
+<td>🔴 <strong>Fehlt in DIMAG</strong></td>
+<td>Eine Prüfung hat die Datei in DIMAG nicht gefunden.</td>
 </tr>
 </tbody>
 </table>
+<p>Der Tooltip nennt die letzte Meldung von Inge oder DIMAG mit Datum. Seit anton v0.133.0 leitet Anton den Zustand aus der Datei selbst ab (ist sie in DIMAG, ist die Prüfsumme bestätigt, ist der letzte Versuch fehlgeschlagen) und nicht mehr aus der jeweils letzten Meldung. Vorher konnte eine abweichende Prüfsumme wieder grün erscheinen, sobald die nächste Meldung kam.</p>
 <p>Das Badge ist nur für <strong>eingeloggte Anton-Nutzer:innen</strong> sichtbar,
 nicht für externe Katalog-Besucher:innen. Bewusst nicht in
 Galerie-Views eingebaut (würde die Public-Ansicht stören).</p>
@@ -5118,11 +5127,10 @@ das Feedback-Modul verbunden ist).</p>
 das 5+ Klassen mit unterschiedlichen Schemata befüllt haben.</p>
 <p>Helper:</p>
 <div class="highlight"><pre><span></span><code><span class="x">MediumEvent::record($medium, $type, $status, $category, $details);</span>
-<span class="x">Media::ingestStatus(?string $category)  // → 'ok' | 'pending' | 'failed' | null</span>
+<span class="x">Media::dimagState()  // → DimagState (sechs Zustände) | null ohne Inge</span>
 <span class="x">Media::latestIngestEvent(?string $category)  // → MediumEvent | null</span>
 </code></pre></div>
-<p><code>pending</code> wird nur für <code>category=dimag-ingest</code> zurückgegeben, wenn die
-Datei <code>original_location='inge'</code> hat aber noch keine Events.</p>
+<p><code>dimagState()</code> liest <code>cloud_status</code>, die von DIMAG bestätigte Prüfsumme und die Ereignisse je Art (<code>copy-to-cloud</code>, <code>ingest-failed</code>, <code>md5sum-check</code>, <code>exists</code>), nicht nur das letzte Ereignis.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5139,7 +5147,7 @@ Datei <code>original_location='inge'</code> hat aber noch keine Events.</p>
 <td>Neues Passwort im <code>.env</code> setzen, Queue-Worker neu starten</td>
 </tr>
 <tr>
-<td>Uploads bleiben 🟡 „wartet auf DIMAG"</td>
+<td>Uploads bleiben ⚪ „Noch nicht in DIMAG"</td>
 <td>Queue-Worker steht</td>
 <td>Supervisor checken: <code>supervisorctl status</code></td>
 </tr>
