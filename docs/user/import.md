@@ -11,7 +11,7 @@ Alle Import-Wege beginnen unter **Admin → Import / Export → Daten-Import** (
 | **SIP eCH-0160** | Ablieferungspakete nach eCH-0160, siehe [SIP Ingest](../admin/sip-ingest.md). |
 | **Verzeichnis-Import** | Import einer Verzeichnisstruktur (ZIP/GZ). |
 | **Agate Sipline Import** | nur wo eingerichtet: Pakete aus agate, siehe [agate SIP](../admin/agate-sip.md). |
-| **Prüfliste für Vorschläge**, **Imports**, **DIMAG-Status** | je nach Recht und Einrichtung: Vorschläge prüfen, das [Import-Protokoll](#import-protokoll), der Stand der Übergabe an DIMAG. |
+| **Prüfliste für Vorschläge**, **Imports**, **Verbindung zu DIMAG** | je nach Recht und Einrichtung: Vorschläge prüfen, das [Import-Protokoll](#import-protokoll), prüfen, ob Anton Inge und DIMAG erreicht. Den Stand der Übergabe an DIMAG zeigt die Karte jedes Mediums. |
 
 Alte Adressen wie `/import/validation`, `/import/ingest`, `/import/documentation` oder `/sip/validation` führen auf den Tabellen-Import bzw. auf diese Übersicht.
 

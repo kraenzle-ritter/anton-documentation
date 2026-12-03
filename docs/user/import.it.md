@@ -11,7 +11,7 @@ Tutte le vie di importazione partono da **Admin → Import / Export → Importaz
 | **SIP eCH-0160** | Pacchetti di versamento secondo eCH-0160, vedi [SIP Ingest](../admin/sip-ingest.md). |
 | **Importazione di cartelle** | Importazione di una struttura di cartelle (ZIP/GZ). |
 | **Importazione Agate Sipline** | solo dove configurata: pacchetti da agate, vedi [agate SIP](../admin/agate-sip.md). |
-| **Lista di controllo delle proposte**, **Importazioni**, **Stato DIMAG** | secondo diritti e configurazione: controllare proposte, il [registro delle importazioni](#import-protokoll), lo stato del trasferimento a DIMAG. |
+| **Lista di controllo delle proposte**, **Importazioni**, **Connessione a DIMAG** | secondo diritti e configurazione: controllare proposte, il [registro delle importazioni](#import-protokoll), verificare se Anton raggiunge Inge e DIMAG. La scheda di ogni media mostra lo stato del suo trasferimento a DIMAG. |
 
 Indirizzi vecchi come `/import/validation`, `/import/ingest`, `/import/documentation` o `/sip/validation` portano all'importazione di tabelle o a questa panoramica.
 

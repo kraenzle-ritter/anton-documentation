@@ -11,7 +11,7 @@ Toutes les voies d'import partent de **Admin → Import / Export → Import de d
 | **SIP eCH-0160** | Paquets de versement selon eCH-0160, voir [SIP Ingest](../admin/sip-ingest.md). |
 | **Import de répertoire** | Import d'une arborescence (ZIP/GZ). |
 | **Import Agate Sipline** | seulement là où il est configuré : paquets d'agate, voir [agate SIP](../admin/agate-sip.md). |
-| **Liste de contrôle des propositions**, **Imports**, **Statut DIMAG** | selon les droits et la configuration : contrôler des propositions, le [journal des imports](#import-protokoll), l'état du transfert vers DIMAG. |
+| **Liste de contrôle des propositions**, **Imports**, **Connexion à DIMAG** | selon les droits et la configuration : contrôler des propositions, le [journal des imports](#import-protokoll), vérifier qu'Anton atteint Inge et DIMAG. La fiche de chaque média indique l'état de son transfert vers DIMAG. |
 
 Les anciennes adresses comme `/import/validation`, `/import/ingest`, `/import/documentation` ou `/sip/validation` mènent à l'import de tableaux ou à cette vue d'ensemble.
 

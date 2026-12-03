@@ -11,7 +11,7 @@ Every import path starts under **Admin → Import / Export → Data import** (`/
 | **SIP eCH-0160** | Submission packages according to eCH-0160, see [SIP ingest](../admin/sip-ingest.md). |
 | **Directory import** | Import of a directory structure (ZIP/GZ). |
 | **Agate Sipline import** | only where set up: packages from agate, see [agate SIP](../admin/agate-sip.md). |
-| **Review list for suggestions**, **Imports**, **DIMAG status** | depending on permission and setup: review suggestions, the [import log](#import-protokoll), the state of the hand-over to DIMAG. |
+| **Review list for suggestions**, **Imports**, **Connection to DIMAG** | depending on permission and setup: review suggestions, the [import log](#import-protokoll), check whether Anton reaches Inge and DIMAG. The card of each medium shows the state of its hand-over to DIMAG. |
 
 Old addresses such as `/import/validation`, `/import/ingest`, `/import/documentation` or `/sip/validation` lead to the table import or to this overview.
 
