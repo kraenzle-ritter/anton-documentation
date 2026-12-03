@@ -1,5 +1,5 @@
 ## Zusammenfassung
-Mit dem Tabellen-Import kommen Datensätze und ihre Dateien (Medien) aus einer Excel-, ODS- oder CSV-Tabelle nach Anton. Die Tabelle wird hochgeladen, geprüft und dann importiert; die Medien liegen vorher im Reiter «Medien» bereit. Die Hilfe in Anton (Tabellen-Import → Reiter «Dokumentation», `/import/excel/documentation`) zeigt dieselbe Spaltenliste wie diese Seite, dazu die Werte und Trennzeichen des eigenen Archivs.
+Mit dem Tabellen-Import kommen Datensätze und ihre Dateien (Medien) aus einer Excel-, ODS- oder CSV-Tabelle nach Anton. Der Weg hat fünf Schritte: wählen, ob angelegt oder geändert wird, Tabelle hochladen, ihre Medien hochladen, prüfen, importieren. Die Hilfe in Anton (Tabellen-Import → «Dokumentation», `/import/excel/documentation`) zeigt dieselbe Spaltenliste wie diese Seite, dazu die Werte und Trennzeichen des eigenen Archivs.
 
 ## Daten-Import `/import`
 
@@ -7,7 +7,7 @@ Alle Import-Wege beginnen unter **Admin → Import / Export → Daten-Import** (
 
 | Kachel | Inhalt |
 |---|---|
-| **Tabellen-Import** | Excel-, ODS- oder CSV-Tabelle mit Datensätzen und Medien (das Thema dieser Seite). Reiter: Metadaten, Medien, Update, Dokumentation, Wertelisten. |
+| **Tabellen-Import** | Excel-, ODS- oder CSV-Tabelle mit Datensätzen und Medien (das Thema dieser Seite). Fünf Schritte mit Schrittleiste; Dokumentation und Wertelisten als Links. |
 | **SIP eCH-0160** | Ablieferungspakete nach eCH-0160, siehe [SIP Ingest](../admin/sip-ingest.md). |
 | **Verzeichnis-Import** | Import einer Verzeichnisstruktur (ZIP/GZ). |
 | **Agate Sipline Import** | nur wo eingerichtet: Pakete aus agate, siehe [agate SIP](../admin/agate-sip.md). |
@@ -65,13 +65,17 @@ Die Einstellungen werden im Klartext festgehalten, eine Zeile je Einstellung mit
 
 ## Ablauf (Tabellen-Import)
 
-1. **Vorlage holen.** Im Reiter «Dokumentation» liegen die Vorlage, mit einem Kommentar je Spalte, Auswahllisten und einem Blatt «Anleitung», und eine Beispieltabelle mit gültigen Zeilen aus dem eigenen Archiv. Gelesen wird nur das erste Tabellenblatt; weitere Blätter meldet die Prüfung als nicht gelesen.
-2. **Medien hochladen.** Nennt die Tabelle Dateien (Spalte `media`), diese zuerst im Reiter «Medien» hochladen. Fehlt eine Datei, meldet die Prüfung einen Fehler.
-3. **Tabelle hochladen** im Reiter «Metadaten» (`.xlsx`, `.ods` oder `.csv`; alte `.xls`-Dateien kann Anton nicht lesen).
-4. **Prüfen.** Das Augen-Symbol in der Liste öffnet die Prüfung: erkannte und ignorierte Spalten, Fehler, Warnungen, was neu angelegt würde und mit welchen Einstellungen (siehe [Vorschau](#vorschau-was-der-import-neu-anlegen-wurde)).
+Der Tabellen-Import ist ein Weg in fünf Schritten; die Schrittleiste oben zeigt, wo man steht, und führt zu jedem schon offenen Schritt zurück. Dokumentation und Wertelisten stehen als Links neben dem Titel.
+
+1. **Anlegen oder ändern.** Die Startseite `/import/excel` fragt, was zu tun ist: neue Datensätze anlegen oder bestehende ändern (siehe [unten](#bestehende-datensatze-aktualisieren-update-uber-den-browser)). Dort liegen auch die Vorlage, mit einem Kommentar je Spalte, Auswahllisten und einem Blatt «Anleitung», und eine Beispieltabelle mit gültigen Zeilen aus dem eigenen Archiv. Darunter stehen die **angefangenen Importe**: Tabellen, die hochgeladen und noch nicht importiert sind, mit ihrem Stand (hochgeladen, geprüft, Import läuft, Import fehlgeschlagen); ein Klick führt zum offenen Schritt. Eine Tabelle, die nach der Prüfung geändert wurde, gilt wieder als «hochgeladen».
+2. **Tabelle hochladen** (`.xlsx`, `.ods` oder `.csv`; alte `.xls`-Dateien kann Anton nicht lesen). Gelesen wird nur das erste Tabellenblatt. Die Tabelle erscheint in der Liste; ein Klick auf sie führt weiter.
+3. **Medien.** Die Seite der Tabelle sagt zuerst, wie sie gelesen wurde: Zeilen, Spalten, unbekannte Spalten mit Vorschlag, übergangene Blätter. Dann vergleicht sie die Dateien, die die Tabelle nennt (Spalten `media` und `private_media`), mit dem, was bereitliegt: wie viele vorhanden sind, welche **fehlen**, und welche Dateien im Ordner liegen, die keine Zeile nennt. Die Medien kommen in einen **Ordner dieser Tabelle**. Medien aus dem früheren gemeinsamen Medienordner findet der Import weiterhin; sie sind als solche markiert. Nennt die Tabelle keine Medien, geht es direkt weiter.
+4. **Prüfen:** erkannte und ignorierte Spalten, Fehler, Warnungen, was neu angelegt würde und mit welchen Einstellungen (siehe [Vorschau](#vorschau-was-der-import-neu-anlegen-wurde)).
 5. **Importieren.** Ist die Prüfung bestanden, startet «Importieren» den Lauf im Hintergrund.
 
-Bestehende Datensätze ändert nur der Reiter «Update» (siehe [unten](#bestehende-datensatze-aktualisieren-update-uber-den-browser)), nie ein Neu-Import: Eine Zeile mit einer bestehenden `id` lehnt die Prüfung ab.
+**Verwerfen** entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.
+
+Bestehende Datensätze ändert nur «Bestehende Datensätze ändern», nie ein Neu-Import: Eine Zeile mit einer bestehenden `id` lehnt die Prüfung ab.
 
 ## Inhaltssprache des Imports
 
@@ -168,7 +172,7 @@ Die Tabelle wird aus Anton erzeugt (`anton:import-columns`), aus denselben Regel
 | `detail_of_description` | Detailgrad der Verzeichnung aus der Werteliste: Bezeichnung, Name oder ID. | Werteliste | ja | ja | `detail_beschreibung` |
 | `vacat` | Vacat aus der Werteliste: Bezeichnung oder ID; 0 und 1 aus älteren Tabellen werden noch verstanden. | Werteliste | ja | ja | `fehlt` |
 | `private` | 1 sperrt den Datensatz und alles darunter für die Öffentlichkeit; 0 oder leer nicht. | 0 oder 1 | ja | ja | `privat` |
-| `media` | Dateinamen der Medien, genau wie im Reiter «Medien» hochgeladen. Fehlt eine Datei, meldet die Prüfung einen Fehler. | Dateinamen (getrennt durch `::` `,` `;`) | ja | ja | `bilder` |
+| `media` | Dateinamen der Medien, genau wie im Schritt «Medien» der Tabelle hochgeladen. Fehlt eine Datei, meldet die Prüfung einen Fehler. | Dateinamen (getrennt durch `::` `,` `;`) | ja | ja | `bilder` |
 | `private_media` | Wie media, aber die Medien sind nur angemeldeten Konten mit Berechtigung sichtbar. | Dateinamen (getrennt durch `::` `,` `;`) | ja | ja | `private_bilder` |
 | `loan` | Leihnehmer:in: «Nachname, Vorname» oder Benutzer-ID. | Benutzer:in | ja | ja |  |
 

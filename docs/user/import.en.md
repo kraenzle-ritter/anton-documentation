@@ -1,5 +1,5 @@
 ## Summary
-The table import brings records and their files (media) into Anton from an Excel, ODS or CSV table. The table is uploaded, checked and then imported; the media are uploaded beforehand in the «Media» tab. The help in Anton (Table import → tab «Documentation», `/import/excel/documentation`) shows the same column list as this page, with the values and separators of your own archive.
+The table import brings records and their files (media) into Anton from an Excel, ODS or CSV table. The way has five steps: choose whether to create or change, upload the table, upload its media, check, import. The help in Anton (Table import → «Documentation», `/import/excel/documentation`) shows the same column list as this page, with the values and separators of your own archive.
 
 ## Data import `/import`
 
@@ -7,7 +7,7 @@ Every import path starts under **Admin → Import / Export → Data import** (`/
 
 | Tile | Content |
 |---|---|
-| **Table import** | Excel, ODS or CSV table with records and media (the subject of this page). Tabs: Metadata, Media, Update, Documentation, Value lists. |
+| **Table import** | Excel, ODS or CSV table with records and media (the subject of this page). Five steps with a step bar; documentation and value lists as links. |
 | **SIP eCH-0160** | Submission packages according to eCH-0160, see [SIP ingest](../admin/sip-ingest.md). |
 | **Directory import** | Import of a directory structure (ZIP/GZ). |
 | **Agate Sipline import** | only where set up: packages from agate, see [agate SIP](../admin/agate-sip.md). |
@@ -65,13 +65,17 @@ The settings are recorded in plain text, one line per setting with its value and
 
 ## Procedure (table import)
 
-1. **Get the template.** The «Documentation» tab offers the template, with a comment per column, choice lists and a sheet «Guide», and an example table with valid rows from your own archive. Only the first sheet is read; the check names further sheets as not read.
-2. **Upload the media.** If the table names files (column `media`), upload them first in the «Media» tab. A missing file is an error in the check.
-3. **Upload the table** in the «Metadata» tab (`.xlsx`, `.ods` or `.csv`; Anton cannot read old `.xls` files).
-4. **Check.** The eye icon in the list opens the check: recognised and ignored columns, errors, warnings, what would be created and under which settings (see [preview](#preview-what-the-import-would-create)).
+The table import is one way in five steps; the step bar at the top shows where you are and leads back to every step already open. Documentation and value lists are links beside the title.
+
+1. **Create or change.** The start page `/import/excel` asks what to do: create new records or change existing ones (see [below](#updating-existing-records-update-via-the-browser)). The template is there too, with a comment per column, choice lists and a sheet «Guide», and an example table with valid rows from your own archive. Below are the **imports begun**: tables uploaded and not imported yet, with their state (uploaded, checked, import running, import failed); a click leads to the open step. A table changed after its check counts as «uploaded» again.
+2. **Upload the table** (`.xlsx`, `.ods` or `.csv`; Anton cannot read old `.xls` files). Only the first sheet is read. The table appears in the list; a click on it leads on.
+3. **Media.** The table's page first says how it was read: rows, columns, unknown columns with a suggestion, sheets passed over. Then it compares the files the table names (columns `media` and `private_media`) with what lies ready: how many are present, which are **missing**, and which files lie in the folder that no row names. The media go into a **folder of this table**. The import still finds media in the earlier shared media folder; they are marked as such. If the table names no media, go straight on.
+4. **Check:** recognised and ignored columns, errors, warnings, what would be created and under which settings (see [preview](#preview-what-the-import-would-create)).
 5. **Import.** Once the check has passed, «Import» starts the run in the background.
 
-Only the «Update» tab changes existing records (see [below](#updating-existing-records-update-via-the-browser)), never a new import: the check refuses a row with an existing `id`.
+**Discard** removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.
+
+Only «Change existing records» changes existing records, never a new import: the check refuses a row with an existing `id`.
 
 ## Content language of the import
 
@@ -168,7 +172,7 @@ The table is generated from Anton (`anton:import-columns`), from the same rules 
 | `detail_of_description` | Level of detail from the value list: label, name or id. | value list | yes | yes | `detail_beschreibung` |
 | `vacat` | Vacat from the value list: label or id; 0 and 1 from older tables are still understood. | value list | yes | yes | `fehlt` |
 | `private` | 1 locks the record and everything below it for the public; 0 or empty does not. | 0 or 1 | yes | yes | `privat` |
-| `media` | File names of the media, exactly as uploaded in the «Media» tab. A missing file is an error in the check. | file names (separated by `::` `,` `;`) | yes | yes | `bilder` |
+| `media` | File names of the media, exactly as uploaded in the table's step «Media». A missing file is an error in the check. | file names (separated by `::` `,` `;`) | yes | yes | `bilder` |
 | `private_media` | Like media, but the media are visible only to signed-in accounts with permission. | file names (separated by `::` `,` `;`) | yes | yes | `private_bilder` |
 | `loan` | Borrower: «surname, first name» or user id. | user | yes | yes |  |
 

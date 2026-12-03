@@ -1,5 +1,5 @@
 ## Riepilogo
-L'importazione di tabelle porta in Anton unità di descrizione e i loro file (media) da una tabella Excel, ODS o CSV. La tabella viene caricata, controllata e poi importata; i media si caricano prima nella scheda «Media». L'aiuto in Anton (Importazione di tabelle → scheda «Documentazione», `/import/excel/documentation`) mostra lo stesso elenco di colonne di questa pagina, con i valori e i separatori del proprio archivio.
+L'importazione di tabelle porta in Anton unità di descrizione e i loro file (media) da una tabella Excel, ODS o CSV. Il percorso ha cinque passi: scegliere se creare o modificare, caricare la tabella, caricarne i media, verificare, importare. L'aiuto in Anton (Importazione di tabelle → «Documentazione», `/import/excel/documentation`) mostra lo stesso elenco di colonne di questa pagina, con i valori e i separatori del proprio archivio.
 
 ## Importazione dati `/import`
 
@@ -7,7 +7,7 @@ Tutte le vie di importazione partono da **Admin → Import / Export → Importaz
 
 | Riquadro | Contenuto |
 |---|---|
-| **Importazione di tabelle** | Tabella Excel, ODS o CSV con unità e media (il tema di questa pagina). Schede: Metadati, Media, Update, Documentazione, Elenchi di valori. |
+| **Importazione di tabelle** | Tabella Excel, ODS o CSV con unità e media (il tema di questa pagina). Cinque passi con una barra dei passi; documentazione ed elenchi di valori come link. |
 | **SIP eCH-0160** | Pacchetti di versamento secondo eCH-0160, vedi [SIP Ingest](../admin/sip-ingest.md). |
 | **Importazione di cartelle** | Importazione di una struttura di cartelle (ZIP/GZ). |
 | **Importazione Agate Sipline** | solo dove configurata: pacchetti da agate, vedi [agate SIP](../admin/agate-sip.md). |
@@ -65,13 +65,17 @@ Le impostazioni vengono registrate in chiaro, una riga per impostazione con valo
 
 ## Svolgimento (importazione di tabelle)
 
-1. **Prendere il modello.** La scheda «Documentazione» offre il modello, con un commento per colonna, elenchi di scelta e un foglio «Guida», e una tabella di esempio con righe valide del proprio archivio. Viene letto solo il primo foglio; il controllo segnala gli altri fogli come non letti.
-2. **Caricare i media.** Se la tabella nomina dei file (colonna `media`), caricarli prima nella scheda «Media». Un file mancante è un errore del controllo.
-3. **Caricare la tabella** nella scheda «Metadati» (`.xlsx`, `.ods` o `.csv`; Anton non legge i vecchi file `.xls`).
-4. **Controllare.** L'icona a forma di occhio nell'elenco apre il controllo: colonne riconosciute e ignorate, errori, avvisi, che cosa verrebbe creato e con quali impostazioni (vedi [anteprima](#anteprima-che-cosa-creerebbe-limportazione)).
-5. **Importare.** Superato il controllo, «Importa» avvia l'esecuzione in background.
+L'importazione di tabelle è un percorso in cinque passi; la barra dei passi in alto mostra dove ci si trova e riporta a ogni passo già aperto. Documentazione ed elenchi di valori sono link accanto al titolo.
 
-Solo la scheda «Update» modifica unità esistenti (vedi [sotto](#aggiornare-schede-esistenti-aggiornamento-tramite-browser)), mai una nuova importazione: il controllo rifiuta una riga con un `id` esistente.
+1. **Creare o modificare.** La pagina iniziale `/import/excel` chiede che cosa fare: creare nuove schede o modificare quelle esistenti (vedi [sotto](#aggiornare-schede-esistenti-aggiornamento-tramite-browser)). Lì si trovano anche il modello, con un commento per colonna, elenchi di scelta e un foglio «Guida», e una tabella di esempio con righe valide del proprio archivio. Sotto compaiono le **importazioni iniziate**: tabelle caricate e non ancora importate, con il loro stato (caricata, verificata, importazione in corso, importazione fallita); un clic porta al passo aperto. Una tabella modificata dopo la verifica torna «caricata».
+2. **Caricare la tabella** (`.xlsx`, `.ods` o `.csv`; Anton non legge i vecchi file `.xls`). Viene letto solo il primo foglio. La tabella compare nell'elenco; un clic su di essa porta avanti.
+3. **Media.** La pagina della tabella dice prima come è stata letta: righe, colonne, colonne sconosciute con un suggerimento, fogli tralasciati. Poi confronta i file che la tabella nomina (colonne `media` e `private_media`) con ciò che è pronto: quanti sono presenti, quali **mancano** e quali file nella cartella non sono nominati da nessuna riga. I media vanno in una **cartella di questa tabella**. L'importazione trova ancora i media della cartella comune di prima; sono indicati come tali. Se la tabella non nomina media, si prosegue direttamente.
+4. **Verificare:** colonne riconosciute e ignorate, errori, avvisi, che cosa verrebbe creato e con quali impostazioni (vedi [anteprima](#anteprima-che-cosa-creerebbe-limportazione)).
+5. **Importare.** Superata la verifica, «Importa» avvia l'esecuzione in background.
+
+**Scartare** elimina la tabella con la sua cartella dei media, come anche l'eliminazione nell'elenco. Dopo un'esecuzione riuscita i media sono in Anton; una cartella dei media vuota viene eliminata, i file non nominati da nessuna riga restano.
+
+Solo «Modificare schede esistenti» modifica unità esistenti, mai una nuova importazione: la verifica rifiuta una riga con un `id` esistente.
 
 ## Lingua dei contenuti dell'importazione
 
@@ -168,7 +172,7 @@ La tabella è prodotta da Anton (`anton:import-columns`), dalle stesse regole de
 | `detail_of_description` | Grado di dettaglio dall'elenco di valori: etichetta, nome o ID. | elenco di valori | sì | sì | `detail_beschreibung` |
 | `vacat` | Vacat dall'elenco di valori: etichetta o ID; 0 e 1 di tabelle più vecchie sono ancora compresi. | elenco di valori | sì | sì | `fehlt` |
 | `private` | 1 blocca l'unità e tutto ciò che sta sotto per il pubblico; 0 o vuoto no. | 0 o 1 | sì | sì | `privat` |
-| `media` | Nomi dei file dei media, esattamente come caricati nella scheda «Media». Un file mancante è un errore del controllo. | nomi di file (separati da `::` `,` `;`) | sì | sì | `bilder` |
+| `media` | Nomi dei file dei media, esattamente come caricati nel passo «Media» della tabella. Un file mancante è un errore del controllo. | nomi di file (separati da `::` `,` `;`) | sì | sì | `bilder` |
 | `private_media` | Come media, ma i media sono visibili solo agli account autorizzati. | nomi di file (separati da `::` `,` `;`) | sì | sì | `private_bilder` |
 | `loan` | Chi prende in prestito: «Cognome, Nome» o ID utente. | utente | sì | sì |  |
 

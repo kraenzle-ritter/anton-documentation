@@ -1,5 +1,5 @@
 ## Résumé
-L'import de tableaux amène dans Anton des unités de description et leurs fichiers (médias) à partir d'un tableau Excel, ODS ou CSV. Le tableau est téléversé, contrôlé puis importé ; les médias sont déposés au préalable dans l'onglet « Médias ». L'aide dans Anton (Import de tableaux → onglet « Documentation », `/import/excel/documentation`) montre la même liste de colonnes que cette page, avec les valeurs et les séparateurs de votre archive.
+L'import de tableaux amène dans Anton des unités de description et leurs fichiers (médias) à partir d'un tableau Excel, ODS ou CSV. Le chemin a cinq étapes : choisir s'il faut créer ou modifier, téléverser le tableau, téléverser ses médias, contrôler, importer. L'aide dans Anton (Import de tableaux → « Documentation », `/import/excel/documentation`) montre la même liste de colonnes que cette page, avec les valeurs et les séparateurs de votre archive.
 
 ## Import de données `/import`
 
@@ -7,7 +7,7 @@ Toutes les voies d'import partent de **Admin → Import / Export → Import de d
 
 | Tuile | Contenu |
 |---|---|
-| **Import de tableaux** | Tableau Excel, ODS ou CSV avec unités et médias (le sujet de cette page). Onglets : Métadonnées, Médias, Update, Documentation, Listes de valeurs. |
+| **Import de tableaux** | Tableau Excel, ODS ou CSV avec unités et médias (le sujet de cette page). Cinq étapes avec une barre d'étapes ; documentation et listes de valeurs en liens. |
 | **SIP eCH-0160** | Paquets de versement selon eCH-0160, voir [SIP Ingest](../admin/sip-ingest.md). |
 | **Import de répertoire** | Import d'une arborescence (ZIP/GZ). |
 | **Import Agate Sipline** | seulement là où il est configuré : paquets d'agate, voir [agate SIP](../admin/agate-sip.md). |
@@ -65,13 +65,17 @@ Les réglages sont consignés en clair, une ligne par réglage avec sa valeur et
 
 ## Déroulement (import de tableaux)
 
-1. **Prendre le modèle.** L'onglet « Documentation » propose le modèle, avec un commentaire par colonne, des listes de choix et une feuille « Guide », ainsi qu'un tableau d'exemple avec des lignes valides de votre archive. Seule la première feuille est lue ; le contrôle signale les autres feuilles comme non lues.
-2. **Téléverser les médias.** Si le tableau nomme des fichiers (colonne `media`), les téléverser d'abord dans l'onglet « Médias ». Un fichier manquant est une erreur du contrôle.
-3. **Téléverser le tableau** dans l'onglet « Métadonnées » (`.xlsx`, `.ods` ou `.csv` ; Anton ne lit pas les anciens fichiers `.xls`).
-4. **Contrôler.** L'icône en forme d'œil dans la liste ouvre le contrôle : colonnes reconnues et ignorées, erreurs, avertissements, ce qui serait créé et avec quels réglages (voir [aperçu](#apercu-ce-que-limport-creerait)).
+L'import de tableaux est un chemin en cinq étapes ; la barre d'étapes en haut montre où l'on en est et ramène à chaque étape déjà ouverte. La documentation et les listes de valeurs sont des liens à côté du titre.
+
+1. **Créer ou modifier.** La page de départ `/import/excel` demande ce qu'il faut faire : créer de nouvelles notices ou modifier des notices existantes (voir [plus bas](#mettre-a-jour-des-notices-existantes-mise-a-jour-via-le-navigateur)). On y trouve aussi le modèle, avec un commentaire par colonne, des listes de choix et une feuille « Guide », ainsi qu'un tableau d'exemple avec des lignes valides de votre archive. En dessous figurent les **imports commencés** : tableaux téléversés et pas encore importés, avec leur état (téléversé, contrôlé, import en cours, import échoué) ; un clic mène à l'étape ouverte. Un tableau modifié après son contrôle redevient « téléversé ».
+2. **Téléverser le tableau** (`.xlsx`, `.ods` ou `.csv` ; Anton ne lit pas les anciens fichiers `.xls`). Seule la première feuille est lue. Le tableau apparaît dans la liste ; un clic dessus mène plus loin.
+3. **Médias.** La page du tableau indique d'abord comment il a été lu : lignes, colonnes, colonnes inconnues avec une proposition, feuilles ignorées. Elle compare ensuite les fichiers que le tableau cite (colonnes `media` et `private_media`) avec ce qui est prêt : combien sont présents, lesquels **manquent**, et quels fichiers du dossier ne sont cités par aucune ligne. Les médias vont dans un **dossier de ce tableau**. L'import trouve toujours les médias de l'ancien dossier commun ; ils sont signalés comme tels. Si le tableau ne cite aucun média, on passe directement à la suite.
+4. **Contrôler :** colonnes reconnues et ignorées, erreurs, avertissements, ce qui serait créé et avec quels réglages (voir [aperçu](#apercu-ce-que-limport-creerait)).
 5. **Importer.** Une fois le contrôle réussi, « Importer » lance l'exécution en arrière-plan.
 
-Seul l'onglet « Update » modifie des unités existantes (voir [plus bas](#mettre-a-jour-des-notices-existantes-mise-a-jour-via-le-navigateur)), jamais un nouvel import : le contrôle refuse une ligne dont l'`id` existe déjà.
+**Rejeter** supprime le tableau avec son dossier de médias, de même que la suppression dans la liste. Après une exécution réussie, les médias sont dans Anton ; un dossier de médias vide est supprimé, les fichiers qu'aucune ligne ne citait restent.
+
+Seul « Modifier des notices existantes » modifie des unités existantes, jamais un nouvel import : le contrôle refuse une ligne dont l'`id` existe déjà.
 
 ## Langue de contenu de l'import
 
@@ -168,7 +172,7 @@ Le tableau est produit par Anton (`anton:import-columns`), à partir des règles
 | `detail_of_description` | Niveau de détail de la liste de valeurs : libellé, nom ou ID. | liste de valeurs | oui | oui | `detail_beschreibung` |
 | `vacat` | Vacat de la liste de valeurs : libellé ou ID ; 0 et 1 d'anciens tableaux sont encore compris. | liste de valeurs | oui | oui | `fehlt` |
 | `private` | 1 verrouille l'unité et tout ce qui est en dessous pour le public ; 0 ou vide non. | 0 ou 1 | oui | oui | `privat` |
-| `media` | Noms des fichiers, exactement comme téléversés dans l'onglet « Médias ». Un fichier manquant est une erreur du contrôle. | noms de fichiers (séparés par `::` `,` `;`) | oui | oui | `bilder` |
+| `media` | Noms des fichiers, exactement comme téléversés à l'étape « Médias » du tableau. Un fichier manquant est une erreur du contrôle. | noms de fichiers (séparés par `::` `,` `;`) | oui | oui | `bilder` |
 | `private_media` | Comme media, mais les médias ne sont visibles que pour les comptes connectés autorisés. | noms de fichiers (séparés par `::` `,` `;`) | oui | oui | `private_bilder` |
 | `loan` | Emprunteur·euse : « Nom, Prénom » ou ID d'utilisateur. | utilisateur·trice | oui | oui |  |
 
