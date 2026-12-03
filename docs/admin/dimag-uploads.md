@@ -30,11 +30,16 @@ So sieht man unmittelbar, dass etwas nicht in Ordnung ist.
 In der Datei-Liste eines Datensatzes (Tab „Dateien") und in der
 ausgeklappten Medien-Ansicht zeigt Anton pro Datei ein kleines Badge:
 
-| Badge | Status | Bedeutung |
-|---|---|---|
-| 🟢 **DIMAG** | ok | Datei erfolgreich im DIMAG angekommen |
-| 🟡 **wartet auf DIMAG** | pending | Übertragung läuft noch (Queue-Job aktiv) |
-| 🔴 **DIMAG-Fehler** | failed | Übertragung fehlgeschlagen — Tooltip zeigt Fehlermeldung |
+| Badge | Bedeutung |
+|---|---|
+| ⚪ **Noch nicht in DIMAG** | Die Datei ist noch nicht übergeben. |
+| 🟡 **In DIMAG, Prüfsumme offen** | DIMAG hat die Datei, ihre Prüfsumme ist noch nicht bestätigt. Der lokale Master bleibt so lange. |
+| 🟢 **In DIMAG** | DIMAG hat die Datei und hat ihre Prüfsumme bestätigt. |
+| 🔴 **Prüfsumme weicht ab** | DIMAG meldet eine andere Prüfsumme als die der Datei. Der lokale Master bleibt. |
+| 🔴 **Übergabe fehlgeschlagen** | Der letzte Versuch, die Datei zu übergeben, ist fehlgeschlagen. |
+| 🔴 **Fehlt in DIMAG** | Eine Prüfung hat die Datei in DIMAG nicht gefunden. |
+
+Der Tooltip nennt die letzte Meldung von Inge oder DIMAG mit Datum. Seit anton v0.133.0 leitet Anton den Zustand aus der Datei selbst ab (ist sie in DIMAG, ist die Prüfsumme bestätigt, ist der letzte Versuch fehlgeschlagen) und nicht mehr aus der jeweils letzten Meldung. Vorher konnte eine abweichende Prüfsumme wieder grün erscheinen, sobald die nächste Meldung kam.
 
 Das Badge ist nur für **eingeloggte Anton-Nutzer:innen** sichtbar,
 nicht für externe Katalog-Besucher:innen. Bewusst nicht in
@@ -91,19 +96,18 @@ Helper:
 
 ```php
 MediumEvent::record($medium, $type, $status, $category, $details);
-Media::ingestStatus(?string $category)  // → 'ok' | 'pending' | 'failed' | null
+Media::dimagState()  // → DimagState (sechs Zustände) | null ohne Inge
 Media::latestIngestEvent(?string $category)  // → MediumEvent | null
 ```
 
-`pending` wird nur für `category=dimag-ingest` zurückgegeben, wenn die
-Datei `original_location='inge'` hat aber noch keine Events.
+`dimagState()` liest `cloud_status`, die von DIMAG bestätigte Prüfsumme und die Ereignisse je Art (`copy-to-cloud`, `ingest-failed`, `md5sum-check`, `exists`), nicht nur das letzte Ereignis.
 
 ## Troubleshooting
 
 | Symptom | Ursache | Massnahme |
 |---|---|---|
 | Alle Uploads sind 🔴 mit „401 Unauthorized" | DIMAG-Passwort rotiert | Neues Passwort im `.env` setzen, Queue-Worker neu starten |
-| Uploads bleiben 🟡 „wartet auf DIMAG" | Queue-Worker steht | Supervisor checken: `supervisorctl status` |
+| Uploads bleiben ⚪ „Noch nicht in DIMAG" | Queue-Worker steht | Supervisor checken: `supervisorctl status` |
 | Dateien 🔴 nach einem Ausfall von Inge | Übergabe während des Ausfalls gescheitert; Master liegt lokal, Nutzungskopien sind da | Sobald Inge wieder antwortet: `inge:retry-handovers` (siehe [Wenn Inge nicht erreichbar ist](inge.md#inge-nicht-erreichbar)) |
 | Badge fehlt komplett | Tenant ist kein DIMAG-Tenant (`setting('cloud') !== 'inge'`) | Erwartungsgemäss — Badge erscheint nur bei inge-Cloud |
 | Mail-Storm bei wiederholten Fehlern | Rate-Limit-Bucket greift trotzdem nicht | Cache-Treiber prüfen — Rate-Limit braucht funktionierende Cache (Redis/DB, nicht `array`) |

@@ -29,11 +29,16 @@ This makes it immediately apparent that something is not right.
 In the file list of a record (the «Files» tab) and in the expanded media view,
 Anton shows a small badge per file:
 
-| Badge | Status | Meaning |
-|---|---|---|
-| 🟢 **DIMAG** | ok | File arrived successfully in DIMAG |
-| 🟡 **waiting for DIMAG** | pending | Transfer still running (queue job active) |
-| 🔴 **DIMAG error** | failed | Transfer failed — the tooltip shows the error message |
+| Badge | Meaning |
+|---|---|
+| ⚪ **Not in DIMAG yet** | The file has not been handed over yet. |
+| 🟡 **In DIMAG, checksum open** | DIMAG holds the file, its checksum is not confirmed yet. The local master stays until it is. |
+| 🟢 **In DIMAG** | DIMAG holds the file and has confirmed its checksum. |
+| 🔴 **Checksum differs** | DIMAG reports a checksum other than the file's. The local master stays. |
+| 🔴 **Hand-over failed** | The last attempt to hand the file over failed. |
+| 🔴 **Missing in DIMAG** | A check did not find the file in DIMAG. |
+
+The tooltip gives the last message from Inge or DIMAG with its date. Since anton v0.133.0 Anton derives the state from the file itself (is it in DIMAG, is its checksum confirmed, did the last attempt fail) rather than from whichever message came last. Before, a differing checksum could turn green again as soon as the next message came in.
 
 The badge is visible only to **logged-in Anton users**, not to external
 catalogue visitors. It is deliberately not built into gallery views (it would
@@ -88,19 +93,18 @@ Helpers:
 
 ```php
 MediumEvent::record($medium, $type, $status, $category, $details);
-Media::ingestStatus(?string $category)  // → 'ok' | 'pending' | 'failed' | null
+Media::dimagState()  // → DimagState (six states) | null without Inge
 Media::latestIngestEvent(?string $category)  // → MediumEvent | null
 ```
 
-`pending` is only returned for `category=dimag-ingest` if the file has
-`original_location='inge'` but no events yet.
+`dimagState()` reads `cloud_status`, the checksum DIMAG confirmed and the events by kind (`copy-to-cloud`, `ingest-failed`, `md5sum-check`, `exists`), not only the latest event.
 
 ## Troubleshooting
 
 | Symptom | Cause | Measure |
 |---|---|---|
 | All uploads are 🔴 with "401 Unauthorized" | DIMAG password rotated | Set the new password in the `.env`, restart the queue worker |
-| Uploads stay 🟡 "waiting for DIMAG" | Queue worker is down | Check the supervisor: `supervisorctl status` |
+| Uploads stay ⚪ "Not in DIMAG yet" | Queue worker is down | Check the supervisor: `supervisorctl status` |
 | Files 🔴 after an Inge outage | Hand-over failed during the outage; the master is local, the access copies are there | Once Inge answers again: `inge:retry-handovers` (see [When Inge cannot be reached](inge.md#inge-nicht-erreichbar)) |
 | Badge missing entirely | Tenant is not a DIMAG tenant (`setting('cloud') !== 'inge'`) | As expected — the badge only appears with the inge cloud |
 | Mail storm on repeated errors | The rate limit bucket does not take effect | Check the cache driver — the rate limit needs a working cache (Redis/DB, not `array`) |
