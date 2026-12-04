@@ -4956,7 +4956,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/lotte-anbindung/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-04</span>
     </div>
   
   
@@ -5025,7 +5025,7 @@
 <p>Wer ein Medium hochlädt, importiert oder über ein SIP einspielt, merkt zunächst keinen Unterschied. Im Hintergrund geht die Datei in zwei Schritten an Lotte:</p>
 <ol>
 <li>Anton beschreibt die Datei, lädt sie in Teilen hoch und lässt sie prüfen. Das Medium ist sofort am Datensatz, mit dem Zustand <strong>«Wird vom Digitalen Archiv geprüft»</strong>. Die gelieferte Datei wird danach auf dem Anton-Server gelöscht.</li>
-<li>Hat Lotte die Datei angenommen, schliesst ein Hintergrundauftrag die Übernahme ab: Das Medium bekommt die SHA-512, das Format und die Nummer des Objekts in Lotte und ist dann <strong>«Im Digitalen Archiv»</strong>. Erst jetzt entstehen die Nutzungskopien. Weist Lotte die Datei ab, etwa wegen eines Virenfunds, steht das Medium als <strong>«Vom Digitalen Archiv abgelehnt»</strong> mit dem Grund von Lotte da.</li>
+<li>Hat Lotte die Datei angenommen, schliesst ein Hintergrundauftrag die Übernahme ab: Das Medium bekommt die SHA-512, das Format und die Nummer des Objekts in Lotte und ist dann <strong>«Im Digitalen Archiv»</strong>. Erst jetzt entstehen die Nutzungskopien. Weist Lotte die Datei ab, etwa wegen eines Virenfunds, steht das Medium als <strong>«Vom Digitalen Archiv abgelehnt»</strong> mit dem Grund von Lotte da. Die Admins bekommen dazu eine Nachricht im Nachrichtencenter, mit Datensatz, Datei und Grund; die Prüfung läuft ja erst nach dem Hochladen, wenn niemand mehr hinschaut.</li>
 </ol>
 <p>Den Zustand zeigt die Medienkarte am Datensatz, Superuser sehen dort auch die Nummer des Objekts. Im <a href="../preservation-planning/">Preservation Planning</a> lassen sich die Medien nach diesem Zustand filtern, etwa um alle abgelehnten zu finden.</p>
 <p>Ist Lotte nicht erreichbar, legt Anton kein Medium an und meldet, dass das Digitale Archiv nicht erreichbar ist; das Hochladen lässt sich später wiederholen. Bricht ein Import ab und wird zurückgerollt, verwirft Anton auch das Paket in Lotte.</p>

@@ -789,6 +789,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reihenfolge-an-einer-verzeichnungseinheit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reihenfolge an einer Verzeichnungseinheit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geokoordinaten" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -816,6 +827,17 @@
     <span class="md-ellipsis">
       
         Von Hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kartengrundlage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kartengrundlage
       
     </span>
   </a>
@@ -4847,6 +4869,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reihenfolge-an-einer-verzeichnungseinheit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reihenfolge an einer Verzeichnungseinheit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geokoordinaten" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4874,6 +4907,17 @@
     <span class="md-ellipsis">
       
         Von Hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kartengrundlage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kartengrundlage
       
     </span>
   </a>
@@ -4924,7 +4968,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/places/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/places/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/places/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-08-24</span>
+        <span class="page-meta__date">Last updated: 2026-12-04</span>
     </div>
   
   
@@ -4954,6 +4998,9 @@ Stadt/Gemeinde, Bundesland/Kanton, Land, Adresse, Beschreibung, Quellen,
 Kommentar und die Koordinaten.</p>
 <p>Orte lassen sich auch direkt aus dem Objektformular über das <strong>+</strong> neben der
 Auswahlliste anlegen.</p>
+<h2 id="reihenfolge-an-einer-verzeichnungseinheit">Reihenfolge an einer Verzeichnungseinheit<a class="headerlink" href="#reihenfolge-an-einer-verzeichnungseinheit" title="Permanent link">&para;</a></h2>
+<p>Die Orte, die als Schlagwort an einer Verzeichnungseinheit hängen, haben eine feste Reihenfolge. Ein neu hinzugefügter Ort kommt ans Ende. Hängen zwei oder mehr Orte an der Einheit, steht in ihrer Bearbeitungsansicht unter der Auswahl die Liste <strong>Reihenfolge der Orte (zum Ändern verschieben)</strong>; ein Ort wird am Griff an seine Stelle gezogen. Die neue Reihenfolge gilt sofort, ohne Speichern. Verschieben dürfen Personen mit der Rolle <code>editor</code> oder <code>admin</code>.</p>
+<p>Detailansicht, Schnittstelle (API) und Exporte geben die Orte in dieser Reihenfolge aus. Ein <a href="../import/">Tabellen-Import</a> im Modus «ersetzen» übernimmt die Reihenfolge der Zelle. Beim Zusammenführen von Dubletten nimmt der verbleibende Ort die Stelle des aufgelösten ein. Orte, die schon verknüpft waren, bevor es die Reihenfolge gab, stehen in der Reihenfolge, in der sie verknüpft wurden.</p>
 <h2 id="geokoordinaten">Geokoordinaten<a class="headerlink" href="#geokoordinaten" title="Permanent link">&para;</a></h2>
 <p>Besitzt ein Ort Koordinaten, zeigt die Detailansicht eine Karte. In der
 Ortsliste lässt sich zudem über <strong>Karte anzeigen</strong> eine Übersichtskarte
@@ -4999,6 +5046,9 @@ zu beziehen.</p>
 Leerzeichen oder Komma und Dezimalstellen sind jeweils optional.</p>
 <p>Sind Koordinaten vorhanden, erscheint in der Bearbeitungsansicht zusätzlich eine
 Taste zum Löschen.</p>
+<h3 id="kartengrundlage">Kartengrundlage<a class="headerlink" href="#kartengrundlage" title="Permanent link">&para;</a></h3>
+<p>Die Übersichtskarte zeigt im Standard OpenStreetMap. Mit der Einstellung <code>map_tiles</code> = <code>swisstopo</code> legt Anton innerhalb der Schweiz die Landeskarte des Bundesamts für Landestopografie swisstopo darüber; ausserhalb bleibt OpenStreetMap. Der Quellenvermerk in der Karte nennt dann beide. Die Karte grenzt die Landeskarte mit einem Rechteck um die Schweiz ab, nicht mit der Landesgrenze; in Grenznähe erscheint sie deshalb auch etwas über die Grenze hinaus.</p>
+<p>Die Kartenkacheln lädt der Browser der Besucher:innen direkt bei swisstopo (<code>wmts.geo.admin.ch</code>). Ist die Option gesetzt, nennt die Datenschutzseite des Archivs deshalb auch swisstopo; sonst nicht. Die Einstellung ändern Admins unter <strong>Einstellungen</strong> (Bereich <code>theme</code>).</p>
 <h2 id="loschen">Löschen<a class="headerlink" href="#loschen" title="Permanent link">&para;</a></h2>
 <p>Ein Ort lässt sich nur löschen, solange er <strong>nicht verwendet</strong> wird. Anton
 verweigert das Löschen in beiden Fällen und meldet, welcher vorliegt:</p>

@@ -789,6 +789,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ordine-in-ununita-di-descrizione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordine in un'unità di descrizione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geocoordinate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -816,6 +827,17 @@
     <span class="md-ellipsis">
       
         A mano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kartengrundlage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mappa di base
       
     </span>
   </a>
@@ -2451,6 +2473,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ordine-in-ununita-di-descrizione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordine in un'unità di descrizione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geocoordinate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2478,6 +2511,17 @@
     <span class="md-ellipsis">
       
         A mano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kartengrundlage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mappa di base
       
     </span>
   </a>
@@ -2528,7 +2572,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/user/places/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/places/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/places/" hreflang="fr" lang="fr">Français</a><span class="page-meta__lang page-meta__lang--current" lang="it">Italiano</span></span>
-        <span class="page-meta__date">Last updated: 2026-08-24</span>
+        <span class="page-meta__date">Last updated: 2026-12-04</span>
     </div>
   
   
@@ -2559,6 +2603,9 @@ abbreviazioni, città/comune, cantone/regione, paese, indirizzo, descrizione,
 fonti, commento e le coordinate.</p>
 <p>I luoghi possono essere creati anche direttamente dal formulario dell'oggetto
 tramite il <strong>+</strong> accanto all'elenco di selezione.</p>
+<h2 id="ordine-in-ununita-di-descrizione">Ordine in un'unità di descrizione<a class="headerlink" href="#ordine-in-ununita-di-descrizione" title="Permanent link">&para;</a></h2>
+<p>I luoghi collegati come parole chiave a un'unità di descrizione hanno un ordine fisso. Un luogo aggiunto va in fondo. Se sono collegati due o più luoghi, la vista di modifica dell'unità mostra sotto la selezione l'elenco <strong>Ordine dei luoghi (trascinare per modificare)</strong>; un luogo si trascina per la maniglia al suo nuovo posto. Il nuovo ordine vale subito, senza salvare. Possono modificarlo le persone con il ruolo <code>editor</code> o <code>admin</code>.</p>
+<p>La vista di dettaglio, l'interfaccia (API) e le esportazioni riportano i luoghi in quest'ordine. Un'<a href="../import/">importazione da tabella</a> in modalità «sostituire» riprende l'ordine della cella. Quando si uniscono doppioni, il luogo che resta prende il posto di quello eliminato. I luoghi collegati prima dell'introduzione dell'ordine seguono l'ordine in cui sono stati collegati.</p>
 <h2 id="geocoordinate">Geocoordinate<a class="headerlink" href="#geocoordinate" title="Permanent link">&para;</a></h2>
 <p>Se un luogo possiede coordinate, la vista di dettaglio mostra una mappa.
 Nell'elenco dei luoghi è inoltre possibile visualizzare una mappa d'insieme con
@@ -2603,6 +2650,9 @@ tramite <strong>Modifica</strong> — oppure ricavarle subito da GeoNames.</p>
 o virgola e i decimali sono di volta in volta facoltativi.</p>
 <p>Se sono presenti coordinate, nella vista di modifica compare inoltre un pulsante
 per eliminarle.</p>
+<h3 id="kartengrundlage">Mappa di base<a class="headerlink" href="#kartengrundlage" title="Permanent link">&para;</a></h3>
+<p>La mappa d'insieme mostra di norma OpenStreetMap. Con l'impostazione <code>map_tiles</code> = <code>swisstopo</code>, Anton vi sovrappone, all'interno della Svizzera, la carta nazionale dell'Ufficio federale di topografia swisstopo; fuori resta OpenStreetMap. L'indicazione delle fonti nella mappa nomina allora entrambe. La carta nazionale è delimitata da un rettangolo attorno alla Svizzera, non dal confine; vicino al confine appare quindi anche un po' oltre.</p>
+<p>Il browser dei visitatori e delle visitatrici carica le tessere direttamente da swisstopo (<code>wmts.geo.admin.ch</code>). Se l'opzione è attiva, la pagina sulla protezione dei dati dell'archivio nomina quindi anche swisstopo; altrimenti no. Gli admin modificano l'impostazione sotto <strong>Impostazioni</strong> (ambito <code>theme</code>).</p>
 <h2 id="eliminare">Eliminare<a class="headerlink" href="#eliminare" title="Permanent link">&para;</a></h2>
 <p>Un luogo può essere eliminato solo finché <strong>non è utilizzato</strong>. Anton rifiuta
 l'eliminazione in entrambi i casi seguenti e segnala quale ricorre:</p>
