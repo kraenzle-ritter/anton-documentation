@@ -24,7 +24,7 @@ Medien, die vor dem Umstellen hinzugefügt wurden, bleiben auf dem Anton-Server,
 Wer ein Medium hochlädt, importiert oder über ein SIP einspielt, merkt zunächst keinen Unterschied. Im Hintergrund geht die Datei in zwei Schritten an Lotte:
 
 1. Anton beschreibt die Datei, lädt sie in Teilen hoch und lässt sie prüfen. Das Medium ist sofort am Datensatz, mit dem Zustand **«Wird vom Digitalen Archiv geprüft»**. Die gelieferte Datei wird danach auf dem Anton-Server gelöscht.
-2. Hat Lotte die Datei angenommen, schliesst ein Hintergrundauftrag die Übernahme ab: Das Medium bekommt die SHA-512, das Format und die Nummer des Objekts in Lotte und ist dann **«Im Digitalen Archiv»**. Erst jetzt entstehen die Nutzungskopien. Weist Lotte die Datei ab, etwa wegen eines Virenfunds, steht das Medium als **«Vom Digitalen Archiv abgelehnt»** mit dem Grund von Lotte da.
+2. Hat Lotte die Datei angenommen, schliesst ein Hintergrundauftrag die Übernahme ab: Das Medium bekommt die SHA-512, das Format und die Nummer des Objekts in Lotte und ist dann **«Im Digitalen Archiv»**. Erst jetzt entstehen die Nutzungskopien. Weist Lotte die Datei ab, etwa wegen eines Virenfunds, steht das Medium als **«Vom Digitalen Archiv abgelehnt»** mit dem Grund von Lotte da. Die Admins bekommen dazu eine Nachricht im Nachrichtencenter, mit Datensatz, Datei und Grund; die Prüfung läuft ja erst nach dem Hochladen, wenn niemand mehr hinschaut.
 
 Den Zustand zeigt die Medienkarte am Datensatz, Superuser sehen dort auch die Nummer des Objekts. Im [Preservation Planning](preservation-planning.md) lassen sich die Medien nach diesem Zustand filtern, etwa um alle abgelehnten zu finden.
 
