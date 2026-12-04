@@ -26,6 +26,12 @@ and the coordinates.
 Places can also be created directly from the object form via the **+** next to
 the selection list.
 
+## Order on a unit of description
+
+The places attached to a unit of description as keywords keep a fixed order. A newly added place goes to the end. When two or more places are attached, the edit view of the unit shows the list **Order of places (drag to change)** below the selection; a place is dragged by its handle to its new position. The new order applies at once, without saving. Persons with the role `editor` or `admin` may change it.
+
+The detail view, the interface (API) and the exports give the places in this order. A [table import](import.md) in "replace" mode takes the order of the cell. When duplicates are merged, the remaining place takes the position of the one that is dissolved. Places linked before the order was introduced stand in the order in which they were linked.
+
 ## Geocoordinates
 
 If a place has coordinates, the detail view shows a map. In the place list, an
@@ -60,6 +66,12 @@ decimal places are each optional.
 
 If coordinates are present, an additional button for deleting them appears in
 the edit view.
+
+### Base map {#kartengrundlage}
+
+The overview map shows OpenStreetMap by default. With the setting `map_tiles` = `swisstopo`, Anton lays the national map of the Federal Office of Topography swisstopo over it inside Switzerland; outside, OpenStreetMap remains. The attribution in the map then names both. The national map is bounded by a rectangle around Switzerland, not by the national border, so near the border it also shows a little beyond it.
+
+The visitors' browsers load the map tiles directly from swisstopo (`wmts.geo.admin.ch`). When the option is set, the archive's data protection page therefore names swisstopo as well; otherwise it does not. Admins change the setting under **Settings** (area `theme`).
 
 ## Deleting
 

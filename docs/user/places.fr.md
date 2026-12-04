@@ -26,6 +26,12 @@ description, les sources, un commentaire et les coordonnées.
 Les lieux peuvent aussi être créés directement depuis le formulaire de l'objet
 via le **+** situé à côté de la liste de sélection.
 
+## Ordre dans une unité de description
+
+Les lieux rattachés comme mots-clés à une unité de description ont un ordre fixe. Un lieu ajouté se place à la fin. Lorsque deux lieux ou plus sont rattachés, la vue d'édition de l'unité affiche sous la sélection la liste **Ordre des lieux (déplacer pour modifier)** ; on fait glisser un lieu par sa poignée à sa nouvelle place. Le nouvel ordre vaut immédiatement, sans enregistrer. Les personnes ayant le rôle `editor` ou `admin` peuvent le modifier.
+
+La vue de détail, l'interface (API) et les exports donnent les lieux dans cet ordre. Un [import de tableau](import.md) en mode « remplacer » reprend l'ordre de la cellule. Lors de la fusion de doublons, le lieu conservé prend la place de celui qui est supprimé. Les lieux rattachés avant l'introduction de l'ordre suivent l'ordre dans lequel ils ont été rattachés.
+
 ## Géocoordonnées
 
 Si un lieu possède des coordonnées, la vue de détail affiche une carte. Dans la
@@ -62,6 +68,12 @@ ou virgule et les décimales sont chacun facultatifs.
 
 Si des coordonnées sont présentes, un bouton de suppression apparaît en outre
 dans la vue de saisie.
+
+### Fond de carte {#kartengrundlage}
+
+La carte d'ensemble affiche par défaut OpenStreetMap. Avec le paramètre `map_tiles` = `swisstopo`, Anton y superpose, à l'intérieur de la Suisse, la carte nationale de l'Office fédéral de topographie swisstopo ; au-delà, OpenStreetMap demeure. La mention des sources dans la carte nomme alors les deux. La carte nationale est délimitée par un rectangle autour de la Suisse, et non par la frontière ; près de la frontière, elle déborde donc un peu au-delà.
+
+Le navigateur des visiteur·euse·s charge les tuiles directement chez swisstopo (`wmts.geo.admin.ch`). Si l'option est activée, la page de protection des données de l'archive nomme donc aussi swisstopo ; sinon, non. Les admins modifient le paramètre sous **Paramètres** (domaine `theme`).
 
 ## Supprimer
 

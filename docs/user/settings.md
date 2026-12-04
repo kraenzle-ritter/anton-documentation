@@ -35,6 +35,11 @@ body { font-family: 'Lora', Georgia, serif; }
 
 Die Schrift kommt dann vom eigenen Server; die Adressen der Besucher:innen
 gehen an niemanden sonst.
+
+### map_tiles
+
+Kartengrundlage der Übersichtskarte in der Ortsliste: `osm` (Standard) oder `swisstopo`, die Landeskarte innerhalb der Schweiz, siehe [Orte](places.md#kartengrundlage).
+
 ### theme
 
 ## Persönliche Einstellungen

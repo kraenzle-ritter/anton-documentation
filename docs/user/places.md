@@ -25,6 +25,12 @@ Kommentar und die Koordinaten.
 Orte lassen sich auch direkt aus dem Objektformular über das **+** neben der
 Auswahlliste anlegen.
 
+## Reihenfolge an einer Verzeichnungseinheit
+
+Die Orte, die als Schlagwort an einer Verzeichnungseinheit hängen, haben eine feste Reihenfolge. Ein neu hinzugefügter Ort kommt ans Ende. Hängen zwei oder mehr Orte an der Einheit, steht in ihrer Bearbeitungsansicht unter der Auswahl die Liste **Reihenfolge der Orte (zum Ändern verschieben)**; ein Ort wird am Griff an seine Stelle gezogen. Die neue Reihenfolge gilt sofort, ohne Speichern. Verschieben dürfen Personen mit der Rolle `editor` oder `admin`.
+
+Detailansicht, Schnittstelle (API) und Exporte geben die Orte in dieser Reihenfolge aus. Ein [Tabellen-Import](import.md) im Modus «ersetzen» übernimmt die Reihenfolge der Zelle. Beim Zusammenführen von Dubletten nimmt der verbleibende Ort die Stelle des aufgelösten ein. Orte, die schon verknüpft waren, bevor es die Reihenfolge gab,, stehen in der Reihenfolge, in der sie verknüpft wurden.
+
 ## Geokoordinaten
 
 Besitzt ein Ort Koordinaten, zeigt die Detailansicht eine Karte. In der
@@ -61,6 +67,12 @@ Leerzeichen oder Komma und Dezimalstellen sind jeweils optional.
 
 Sind Koordinaten vorhanden, erscheint in der Bearbeitungsansicht zusätzlich eine
 Taste zum Löschen.
+
+### Kartengrundlage {#kartengrundlage}
+
+Die Übersichtskarte zeigt im Standard OpenStreetMap. Mit der Einstellung `map_tiles` = `swisstopo` legt Anton innerhalb der Schweiz die Landeskarte des Bundesamts für Landestopografie swisstopo darüber; ausserhalb bleibt OpenStreetMap. Der Quellenvermerk in der Karte nennt dann beide. Die Karte grenzt die Landeskarte mit einem Rechteck um die Schweiz ab, nicht mit der Landesgrenze; in Grenznähe erscheint sie deshalb auch etwas über die Grenze hinaus.
+
+Die Kartenkacheln lädt der Browser der Besucher:innen direkt bei swisstopo (`wmts.geo.admin.ch`). Ist die Option gesetzt, nennt die Datenschutzseite des Archivs deshalb auch swisstopo; sonst nicht. Die Einstellung ändern Admins unter **Einstellungen** (Bereich `theme`).
 
 ## Löschen
 

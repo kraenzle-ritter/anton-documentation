@@ -26,6 +26,12 @@ fonti, commento e le coordinate.
 I luoghi possono essere creati anche direttamente dal formulario dell'oggetto
 tramite il **+** accanto all'elenco di selezione.
 
+## Ordine in un'unità di descrizione
+
+I luoghi collegati come parole chiave a un'unità di descrizione hanno un ordine fisso. Un luogo aggiunto va in fondo. Se sono collegati due o più luoghi, la vista di modifica dell'unità mostra sotto la selezione l'elenco **Ordine dei luoghi (trascinare per modificare)**; un luogo si trascina per la maniglia al suo nuovo posto. Il nuovo ordine vale subito, senza salvare. Possono modificarlo le persone con il ruolo `editor` o `admin`.
+
+La vista di dettaglio, l'interfaccia (API) e le esportazioni riportano i luoghi in quest'ordine. Un'[importazione da tabella](import.md) in modalità «sostituire» riprende l'ordine della cella. Quando si uniscono doppioni, il luogo che resta prende il posto di quello eliminato. I luoghi collegati prima dell'introduzione dell'ordine seguono l'ordine in cui sono stati collegati.
+
 ## Geocoordinate
 
 Se un luogo possiede coordinate, la vista di dettaglio mostra una mappa.
@@ -61,6 +67,12 @@ o virgola e i decimali sono di volta in volta facoltativi.
 
 Se sono presenti coordinate, nella vista di modifica compare inoltre un pulsante
 per eliminarle.
+
+### Mappa di base {#kartengrundlage}
+
+La mappa d'insieme mostra di norma OpenStreetMap. Con l'impostazione `map_tiles` = `swisstopo`, Anton vi sovrappone, all'interno della Svizzera, la carta nazionale dell'Ufficio federale di topografia swisstopo; fuori resta OpenStreetMap. L'indicazione delle fonti nella mappa nomina allora entrambe. La carta nazionale è delimitata da un rettangolo attorno alla Svizzera, non dal confine; vicino al confine appare quindi anche un po' oltre.
+
+Il browser dei visitatori e delle visitatrici carica le tessere direttamente da swisstopo (`wmts.geo.admin.ch`). Se l'opzione è attiva, la pagina sulla protezione dei dati dell'archivio nomina quindi anche swisstopo; altrimenti no. Gli admin modificano l'impostazione sotto **Impostazioni** (ambito `theme`).
 
 ## Eliminare
 

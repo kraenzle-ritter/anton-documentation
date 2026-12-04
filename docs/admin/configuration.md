@@ -58,6 +58,7 @@ Die meisten Einstellungen gehören zu einem Thema und sind dort beschrieben:
   [Gewichtete Suche](weighted-search.md)
 - [Suche über der Liste](../user/record-search.md) — Filter über den Listen
   und die Suche über der Verzeichnungstabelle
+- [Orte](../user/places.md#kartengrundlage) — die Kartengrundlage der Übersichtskarte (`map_tiles`: OpenStreetMap oder Landeskarte swisstopo)
 - [Mediengalerie](gallery.md), [Wasserzeichen](watermarks.md),
   [Dokumente](documents.md)
 - [Startseite und Navigation](home.md), [Logo und Favicons](logo.md)
