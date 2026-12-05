@@ -40,6 +40,8 @@ Plusieurs valeurs au sein d'une même facette agissent comme un
 «&nbsp;ou&nbsp;», des facettes différentes comme un «&nbsp;et&nbsp;».
 **Réinitialiser les filtres** vide la sélection.
 
+Si vous cochez plusieurs valeurs coup sur coup, une seule recherche est lancée&nbsp;: Anton attend un instant après le dernier clic, puis filtre avec toutes les valeurs choisies à la fois. Pendant ce temps, une petite roue tourne à côté de **Filtres** et la liste des résultats est grisée.
+
 !!! note "Seules les facettes utiles"
     Les facettes pour lesquelles un service ne tient aucune valeur (p. ex.
     aucun lieu) sont automatiquement masquées.

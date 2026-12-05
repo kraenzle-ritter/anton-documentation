@@ -39,6 +39,8 @@ dell'archivio sono disponibili:
 Più valori all'interno di una stessa faccetta agiscono come «o», faccette
 diverse come «e». **Azzera i filtri** svuota la selezione.
 
+Se si selezionano più valori in rapida successione, parte una sola ricerca: Anton attende un istante dopo l'ultimo clic e poi filtra con tutti i valori scelti insieme. Nel frattempo accanto a **Filtri** gira una piccola rotella e l'elenco dei risultati appare attenuato.
+
 !!! note "Solo le faccette utili"
     Le faccette per le quali un archivio non gestisce alcun valore (ad es.
     nessun luogo) vengono nascoste automaticamente.

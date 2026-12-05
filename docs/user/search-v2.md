@@ -39,6 +39,8 @@ verfügbar:
 Mehrere Werte innerhalb einer Facette wirken als „oder", verschiedene
 Facetten als „und". **Filter zurücksetzen** leert die Auswahl.
 
+Wer mehrere Werte kurz hintereinander anklickt, löst nur eine Suche aus: Anton wartet nach dem letzten Klick einen Augenblick und filtert dann mit allen gewählten Werten zugleich. Solange das läuft, dreht sich neben **Filter** ein kleines Rad, und die Trefferliste ist abgeblendet.
+
 !!! note "Nur sichtbare Facetten"
     Facetten, für die ein Archiv keine Werte führt (z. B. keine Orte),
     werden automatisch ausgeblendet.

@@ -38,6 +38,8 @@ are:
 Several values within one facet act as «or», different facets as «and».
 **Reset filters** clears the selection.
 
+Clicking several values in quick succession starts only one search: Anton waits a moment after the last click and then filters by all the chosen values at once. While it does, a small wheel turns next to **Filters** and the result list is dimmed.
+
 !!! note "Only visible facets"
     Facets for which an archive holds no values (no places, for example) are
     hidden automatically.
