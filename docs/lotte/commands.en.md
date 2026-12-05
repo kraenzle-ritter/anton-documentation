@@ -63,7 +63,7 @@ php artisan lotte:client:create [--abilities [ABILITIES]] [--description [DESCRI
 |---|---|---|
 | `<tenant>` |  |  |
 | `<name>` |  |  |
-| `--abilities=…` | comma-separated: read, ingest, jobs, withdraw, metadata | `read` |
+| `--abilities=…` | comma-separated: read, ingest, jobs, withdraw, metadata, settings | `read` |
 | `--description=…` |  |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
@@ -159,6 +159,23 @@ php artisan lotte:export [--object [OBJECT]] [--all] [--to [TO]] [--] <tenant>
 | `--object=…` | only these objects (UUID or urn:uuid:…) |  |
 | `--all` | every object of the customer |  |
 | `--to=…` | the target: empty, missing, or a storage root an earlier export made |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
+### `lotte:format-scope` {#lotte-format-scope}
+
+Show or set which formats a customer accepts and derives
+
+```bash
+php artisan lotte:format-scope [--accepted [ACCEPTED]] [--mode [MODE]] [--derived [DERIVED]] [--reset] [--] <tenant>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` |  |  |
+| `--accepted=…` | comma-separated PRONOM ids, MIME types or families (image/*) the customer accepts; empty: every format |  |
+| `--mode=…` | refuse or warn, for a format outside the accepted ones |  |
+| `--derived=…` | comma-separated formats that get derivatives; empty: every format |  |
+| `--reset` | accept and derive every format again |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:get` {#lotte-get}
