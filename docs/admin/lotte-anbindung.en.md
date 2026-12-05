@@ -61,6 +61,10 @@ The command reads the entries after the stored position (`lotte_feed_cursor`) in
 
 Operations run the command every minute, for each tenant on Lotte. Two runs for the same tenant never overlap; the second says so and ends. For a tenant without Lotte and without media in Lotte the command does nothing.
 
+## Format list and web version {#formate}
+
+Which formats the archive accepts and which get a web version is set in Anton: on the [Format list](formatliste.md) page the list and whether files outside it are refused or taken with a notice, on the Format Policy page the formats with a web version. Lotte gets a copy after each change and checks new files by it. `archive:push-format-scope` sends the copy by hand, for instance after the setup or after an update that changed the default format list.
+
 ## Metadata copy
 
 Every object in Lotte carries a copy of its record's description, as the native export writes it, with the path of the records above. An object can thus be placed even without Anton. When someone changes a record with media in Lotte, Anton sends a new copy a quarter of an hour later; all changes of that quarter-hour go with the one copy. Lotte adds a new version of the object for it.
@@ -103,7 +107,7 @@ Every run writes a protocol, one JSON line per medium, preceded by tenant, Lotte
 
 Operations set up the connection, per tenant:
 
-1. In Lotte, create a client for the tenant ([`lotte:client:create`](../lotte/commands.md#lotte-client-create)) with the abilities `read`, `ingest`, `withdraw` and `metadata`.
+1. In Lotte, create a client for the tenant ([`lotte:client:create`](../lotte/commands.md#lotte-client-create)) with the abilities `read`, `ingest`, `withdraw`, `metadata` and `settings`. Without `settings` Lotte does not get the format list.
 2. In the tenant's `.env`:
 
     | Variable | Meaning |
@@ -124,7 +128,8 @@ Operations set up the connection, per tenant:
     ```
 
 4. Set up `archive:pull-changes` as a cron job every minute.
-5. Check with `anton:doctor --archive`.
+5. Send the format list to Lotte: `php artisan archive:push-format-scope --env=<slug>`.
+6. Check with `anton:doctor --archive`.
 
 Lotte and a cloud connection (`cloud` = `inge` or `s3`) exclude each other: with both set, Anton refuses every new file rather than putting it in the wrong place. When `digital_archive` goes back to `local`, new files go to the Anton server again; the media in Lotte stay there, and `archive:pull-changes` keeps following them.
 
@@ -134,4 +139,4 @@ Lotte and a cloud connection (`cloud` = `inge` or `s3`) exclude each other: with
 php artisan anton:doctor --archive --env=<slug>
 ```
 
-The doctor reports as errors: settings that do not fit together (Lotte with a cloud, Lotte's derivatives with a watermark), missing configuration, a Lotte that does not answer, and a key that belongs to another tenant or lacks an ability. As warnings: an entry of the change feed that has waited more than an hour to be collected (is the cron job running?) and media waiting more than a day for the check (is the queue running?). It also says how many media are in Lotte and how many Lotte refused. `anton:doctor --all` includes this check.
+The doctor reports as errors: settings that do not fit together (Lotte with a cloud, Lotte's derivatives with a watermark), missing configuration, a Lotte that does not answer, and a key that belongs to another tenant or lacks an ability. As warnings: a format list in Lotte that no longer matches Anton's, or a key without `settings`; an entry of the change feed that has waited more than an hour to be collected (is the cron job running?) and media waiting more than a day for the check (is the queue running?). It also says how many media are in Lotte and how many Lotte refused. `anton:doctor --all` includes this check.

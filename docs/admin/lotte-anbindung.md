@@ -61,6 +61,10 @@ Der Befehl liest die Einträge nach dem gemerkten Stand (`lotte_feed_cursor`) in
 
 Der Betrieb lässt den Befehl jede Minute laufen, für jeden Mandanten an Lotte. Zwei Läufe für denselben Mandanten überschneiden sich nie; der zweite meldet das und endet. Bei einem Mandanten ohne Lotte und ohne Medien in Lotte tut der Befehl nichts.
 
+## Formatliste und Web-Fassung {#formate}
+
+Welche Formate das Archiv annimmt und welche eine Web-Fassung bekommen, stellt es in Anton ein: auf der Seite [Formatliste](formatliste.md) die Liste und ob Dateien ausserhalb davon abgewiesen oder mit einem Hinweis angenommen werden, auf der Seite Format-Policy die Formate mit Web-Fassung. Lotte bekommt nach jeder Änderung eine Kopie davon und prüft neue Dateien danach. Mit `archive:push-format-scope` lässt sich die Kopie auch von Hand schicken, etwa nach dem Einrichten oder nach einem Update, das die vorgegebene Formatliste geändert hat.
+
 ## Metadaten-Kopie
 
 Jedes Objekt in Lotte trägt eine Kopie der Erschliessung seines Datensatzes, so wie der native Export sie schreibt, mit dem Pfad der übergeordneten Datensätze. So lässt sich ein Objekt auch ohne Anton einordnen. Ändert jemand einen Datensatz mit Medien in Lotte, schickt Anton eine Viertelstunde später eine neue Kopie; alle Änderungen dieser Viertelstunde gehen mit der einen Kopie. Lotte legt dafür jeweils eine neue Version des Objekts an.
@@ -103,7 +107,7 @@ Jeder Lauf schreibt ein Protokoll, eine JSON-Zeile je Medium, davor Mandant, Lot
 
 Die Anbindung richtet der Betrieb ein, je Mandant:
 
-1. In Lotte einen Client für den Mandanten anlegen ([`lotte:client:create`](../lotte/commands.md#lotte-client-create)), mit den Befugnissen `read`, `ingest`, `withdraw` und `metadata`.
+1. In Lotte einen Client für den Mandanten anlegen ([`lotte:client:create`](../lotte/commands.md#lotte-client-create)), mit den Befugnissen `read`, `ingest`, `withdraw`, `metadata` und `settings`. Ohne `settings` bekommt Lotte die Formatliste nicht.
 2. In der `.env` des Mandanten:
 
     | Variable | Bedeutung |
@@ -124,7 +128,8 @@ Die Anbindung richtet der Betrieb ein, je Mandant:
     ```
 
 4. `archive:pull-changes` als Cronjob jede Minute einrichten.
-5. Mit `anton:doctor --archive` prüfen.
+5. Die Formatliste an Lotte schicken: `php artisan archive:push-format-scope --env=<slug>`.
+6. Mit `anton:doctor --archive` prüfen.
 
 Lotte und eine Cloud-Anbindung (`cloud` = `inge` oder `s3`) schliessen sich aus: Ist beides gesetzt, lehnt Anton jede neue Datei ab, statt sie an den falschen Ort zu legen. Wird `digital_archive` auf `local` zurückgestellt, gehen neue Dateien wieder auf den Anton-Server; die Medien in Lotte bleiben dort, und `archive:pull-changes` folgt ihnen weiter.
 
@@ -134,4 +139,4 @@ Lotte und eine Cloud-Anbindung (`cloud` = `inge` oder `s3`) schliessen sich aus:
 php artisan anton:doctor --archive --env=<slug>
 ```
 
-Der Doctor meldet als Fehler: Einstellungen, die nicht zusammenpassen (Lotte mit Cloud, Lotte-Ableitungen mit Wasserzeichen), eine fehlende Konfiguration, ein Lotte, das nicht antwortet, und einen Schlüssel, der für einen anderen Mandanten gilt oder dem eine Befugnis fehlt. Als Warnung: einen Eintrag im Änderungsfeed, der seit mehr als einer Stunde auf das Abholen wartet (läuft der Cronjob?), und Medien, die länger als einen Tag auf die Prüfung warten (läuft die Warteschlange?). Dazu nennt er, wie viele Medien in Lotte liegen und wie viele Lotte abgelehnt hat. `anton:doctor --all` enthält diese Prüfung.
+Der Doctor meldet als Fehler: Einstellungen, die nicht zusammenpassen (Lotte mit Cloud, Lotte-Ableitungen mit Wasserzeichen), eine fehlende Konfiguration, ein Lotte, das nicht antwortet, und einen Schlüssel, der für einen anderen Mandanten gilt oder dem eine Befugnis fehlt. Als Warnung: eine Formatliste in Lotte, die nicht mehr der in Anton entspricht, oder einen Schlüssel ohne `settings`; einen Eintrag im Änderungsfeed, der seit mehr als einer Stunde auf das Abholen wartet (läuft der Cronjob?), und Medien, die länger als einen Tag auf die Prüfung warten (läuft die Warteschlange?). Dazu nennt er, wie viele Medien in Lotte liegen und wie viele Lotte abgelehnt hat. `anton:doctor --all` enthält diese Prüfung.

@@ -331,6 +331,12 @@ For tenants connected to [Lotte](lotte-anbindung.md), or moving there:
 php artisan archive:pull-changes --env=besenval
 ```
 
+**`archive:push-format-scope`**{#archivepush-format-scope} sends Lotte the archive's format list: the accepted formats, whether files outside them are refused or taken with a notice, and the formats with a web version. It happens by itself after each change on the Format list and Format Policy pages; by hand after the setup, or when `anton:doctor --archive` reports the two apart. See [Format list and web version](lotte-anbindung.md#formate).
+
+```bash
+php artisan archive:push-format-scope --env=besenval
+```
+
 **`archive:move-to-lotte`**{#archivemove-to-lotte} moves the masters still on the Anton server to Lotte, each checked against Anton's SHA-512 before sending and after the commit, with a protocol per run. Without `--delete-local` the local master stays. Details in [Moving existing masters](lotte-anbindung.md#bestehende-master-umziehen).
 
 ```bash
@@ -597,12 +603,13 @@ up to date with every change to the commands.
 | `anton:update-release-year` | Materialize release_year_calculated (the single effective release year) for all objects (#256). |
 | `anton:upwd` | Set the password of an account; without the password argument it is asked for hidden. |
 
-### archive: (2)
+### archive: (3)
 
 | Command | Description |
 |---|---|
 | `archive:move-to-lotte` | Move the masters kept on this server to Lotte, each checked against Anton's SHA-512, with a pr… |
 | `archive:pull-changes` | Apply the entries of Lotte's change feed after the tenant's cursor (digital archive, #857) |
+| `archive:push-format-scope` | Hand the format scope (format list, refuse or warn, formats with an access copy) to Lotte (#881) |
 
 ### contract: (2)
 
