@@ -394,7 +394,7 @@ Zugang: Schlüssel mit Befugnis `ingest`
 
 #### `POST /t/{tenant}/packages/{package}/check` {#op-packages-check}
 
-**Have the files checked.** Queues the checks on the customer's queue: virus check, delivered checksum, format policy (preingest and normalisation by the customer's rules and the package's route), identification, format validation, consistency of extension, content and PRONOM ID, and characteristics. The package is `checking`, then `provisional` with a result per file (`accepted`, or `refused` with a reason). Asking again while it is checking or provisional changes nothing.
+**Have the files checked.** Queues the checks on the customer's queue: virus check, delivered checksum, format policy (preingest and normalisation by the customer's rules and the package's route), identification, the customer's format scope (a format outside the accepted ones is refused with the reason, or in mode `warn` accepted with a `warning`; a route kept as delivered is only warned), format validation, consistency of extension, content and PRONOM ID, and characteristics. The package is `checking`, then `provisional` with a result per file (`accepted`, or `refused` with a reason). Asking again while it is checking or provisional changes nothing.
 
 Zugang: Schlüssel mit Befugnis `ingest`
 
@@ -461,6 +461,57 @@ Zugang: Schlüssel mit Befugnis `ingest`
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
 | 409 | The request does not fit the package's state (e.g. a commit before the check, an upload after it, discarding a committed package) or the bytes received so far (a part not starting at `Upload-Offset`). | `application/json` [Error](#schema-error) |
+
+### Settings {#tag-settings}
+
+What the client sets for its customer while Lotte runs; the format scope.
+
+#### `GET /t/{tenant}/format-scope` {#op-format-scope-show}
+
+**The customer's format scope.** Which formats the customer accepts at ingest and which get derivatives (anton#881). An empty list means every format.
+
+Zugang: Schlüssel mit Befugnis `settings`
+
+**Parameter**
+
+| Name | Ort | Pflicht | Typ | Beschreibung |
+|---|---|---|---|---|
+| `tenant` | Pfad | ja | string | The customer's slug, as listed in the server's tenants file. An unknown slug answers 404. |
+
+**Antworten**
+
+| Status | Beschreibung | Inhalt |
+|---|---|---|
+| 200 | The scope. | `application/json` [FormatScope](#schema-formatscope) |
+| 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
+| 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
+| 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+
+#### `PUT /t/{tenant}/format-scope` {#op-format-scope-update}
+
+**Set the customer's format scope.** Replaces the scope as a whole; a list left out is empty (every format), a mode left out is `refuse`. It applies to packages checked from now on. Derivatives missing, queued or failed of formats no longer derived are forgotten: they count as neither missing nor failed, and the feed reports nothing for them. Derivatives already made are no longer served; the text stays.
+
+Zugang: Schlüssel mit Befugnis `settings`
+
+**Parameter**
+
+| Name | Ort | Pflicht | Typ | Beschreibung |
+|---|---|---|---|---|
+| `tenant` | Pfad | ja | string | The customer's slug, as listed in the server's tenants file. An unknown slug answers 404. |
+
+**Anfrage** (`application/json`): [FormatScope](#schema-formatscope)
+
+Formats by PRONOM ID (`fmt/95`), MIME type (`image/jpeg`) or MIME family (`image/*`), in any case; they are stored in lower case. A file whose format was not identified is outside every list that is not empty.
+
+**Antworten**
+
+| Status | Beschreibung | Inhalt |
+|---|---|---|
+| 200 | The scope as stored. | `application/json` [FormatScope](#schema-formatscope) |
+| 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
+| 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
+| 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+| 422 | The request is invalid. | `application/json` [ValidationError](#schema-validationerror) |
 
 ### Jobs {#tag-jobs}
 
@@ -700,10 +751,21 @@ string · Werte: `open`, `checking`, `provisional`, `committed`, `discarded`
 | `files[].received` | integer | Bytes received. |
 | `files[].status` | string | Werte: `pending`, `accepted`, `refused` |
 | `files[].reason` | string \| null | Why the file was refused. |
+| `files[].warning` | string \| null | Why an accepted file is outside the formats the customer accepts, where its format scope only warns. |
 | `files[].puid` | string \| null | The PRONOM ID found by the identification. |
 | `files[].mime_type` | string \| null |  |
 | `files[].normalized_name` | string \| null | The name after a format policy rule changed the file. |
 | `files[].object` | [ObjectId](#schema-objectid) \| null | The object written at commit. |
+
+#### FormatScope {#schema-formatscope}
+
+Formats by PRONOM ID (`fmt/95`), MIME type (`image/jpeg`) or MIME family (`image/*`), in any case; they are stored in lower case. A file whose format was not identified is outside every list that is not empty.
+
+| Feld | Typ | Beschreibung |
+|---|---|---|
+| `accepted` | Liste von string | The formats accepted at ingest; empty: every format. |
+| `mode` | string | What happens to a format outside the accepted ones. · Werte: `refuse`, `warn` |
+| `derived` | Liste von string | The formats that get a web version and a thumbnail; empty: every format. The text is not affected. |
 
 #### JobKind {#schema-jobkind}
 
