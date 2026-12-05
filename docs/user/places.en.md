@@ -28,7 +28,7 @@ the selection list.
 
 ## Order on a unit of description
 
-The places attached to a unit of description as keywords keep a fixed order. A newly added place goes to the end. When two or more places are attached, the edit view of the unit shows the list **Order of places (drag to change)** below the selection; a place is dragged by its handle to its new position. The new order applies at once, without saving. Persons with the role `editor` or `admin` may change it.
+The places attached to a unit of description as keywords keep a fixed order. A newly added place goes to the end. It can be changed only on a form that contains the field **Order of places**; admins add it under **Forms**. When two or more places are attached, the edit view of the unit then shows the list **Order of places (drag to change)** there; a place is dragged by its handle to its new position. The new order applies at once, without saving. Persons with the role `editor` or `admin` may change it.
 
 The detail view, the interface (API) and the exports give the places in this order. A [table import](import.md) in "replace" mode takes the order of the cell. When duplicates are merged, the remaining place takes the position of the one that is dissolved. Places linked before the order was introduced stand in the order in which they were linked.
 

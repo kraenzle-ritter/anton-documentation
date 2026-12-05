@@ -27,7 +27,7 @@ Auswahlliste anlegen.
 
 ## Reihenfolge an einer Verzeichnungseinheit
 
-Die Orte, die als Schlagwort an einer Verzeichnungseinheit hängen, haben eine feste Reihenfolge. Ein neu hinzugefügter Ort kommt ans Ende. Hängen zwei oder mehr Orte an der Einheit, steht in ihrer Bearbeitungsansicht unter der Auswahl die Liste **Reihenfolge der Orte (zum Ändern verschieben)**; ein Ort wird am Griff an seine Stelle gezogen. Die neue Reihenfolge gilt sofort, ohne Speichern. Verschieben dürfen Personen mit der Rolle `editor` oder `admin`.
+Die Orte, die als Schlagwort an einer Verzeichnungseinheit hängen, haben eine feste Reihenfolge. Ein neu hinzugefügter Ort kommt ans Ende. Ändern lässt sie sich nur in einem Formular, das das Feld **Reihenfolge der Orte** enthält; Admins nehmen es unter **Formulare** auf. Hängen dann zwei oder mehr Orte an der Einheit, zeigt ihre Bearbeitungsansicht dort die Liste **Reihenfolge der Orte (zum Ändern verschieben)**; ein Ort wird am Griff an seine Stelle gezogen. Die neue Reihenfolge gilt sofort, ohne Speichern. Verschieben dürfen Personen mit der Rolle `editor` oder `admin`.
 
 Detailansicht, Schnittstelle (API) und Exporte geben die Orte in dieser Reihenfolge aus. Ein [Tabellen-Import](import.md) im Modus «ersetzen» übernimmt die Reihenfolge der Zelle. Beim Zusammenführen von Dubletten nimmt der verbleibende Ort die Stelle des aufgelösten ein. Orte, die schon verknüpft waren, bevor es die Reihenfolge gab, stehen in der Reihenfolge, in der sie verknüpft wurden.
 

@@ -28,7 +28,7 @@ tramite il **+** accanto all'elenco di selezione.
 
 ## Ordine in un'unità di descrizione
 
-I luoghi collegati come parole chiave a un'unità di descrizione hanno un ordine fisso. Un luogo aggiunto va in fondo. Se sono collegati due o più luoghi, la vista di modifica dell'unità mostra sotto la selezione l'elenco **Ordine dei luoghi (trascinare per modificare)**; un luogo si trascina per la maniglia al suo nuovo posto. Il nuovo ordine vale subito, senza salvare. Possono modificarlo le persone con il ruolo `editor` o `admin`.
+I luoghi collegati come parole chiave a un'unità di descrizione hanno un ordine fisso. Un luogo aggiunto va in fondo. Si può modificare solo in un modulo che contiene il campo **Ordine dei luoghi**; gli admin lo aggiungono sotto **Moduli**. Se sono collegati due o più luoghi, la vista di modifica dell'unità mostra allora lì l'elenco **Ordine dei luoghi (trascinare per modificare)**; un luogo si trascina per la maniglia al suo nuovo posto. Il nuovo ordine vale subito, senza salvare. Possono modificarlo le persone con il ruolo `editor` o `admin`.
 
 La vista di dettaglio, l'interfaccia (API) e le esportazioni riportano i luoghi in quest'ordine. Un'[importazione da tabella](import.md) in modalità «sostituire» riprende l'ordine della cella. Quando si uniscono doppioni, il luogo che resta prende il posto di quello eliminato. I luoghi collegati prima dell'introduzione dell'ordine seguono l'ordine in cui sono stati collegati.
 

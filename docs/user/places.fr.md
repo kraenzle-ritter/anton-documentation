@@ -28,7 +28,7 @@ via le **+** situé à côté de la liste de sélection.
 
 ## Ordre dans une unité de description
 
-Les lieux rattachés comme mots-clés à une unité de description ont un ordre fixe. Un lieu ajouté se place à la fin. Lorsque deux lieux ou plus sont rattachés, la vue d'édition de l'unité affiche sous la sélection la liste **Ordre des lieux (déplacer pour modifier)** ; on fait glisser un lieu par sa poignée à sa nouvelle place. Le nouvel ordre vaut immédiatement, sans enregistrer. Les personnes ayant le rôle `editor` ou `admin` peuvent le modifier.
+Les lieux rattachés comme mots-clés à une unité de description ont un ordre fixe. Un lieu ajouté se place à la fin. On ne peut le modifier que dans un formulaire qui contient le champ **Ordre des lieux** ; les admins l'ajoutent sous **Formulaires**. Lorsque deux lieux ou plus sont rattachés, la vue d'édition de l'unité affiche alors à cet endroit la liste **Ordre des lieux (déplacer pour modifier)** ; on fait glisser un lieu par sa poignée à sa nouvelle place. Le nouvel ordre vaut immédiatement, sans enregistrer. Les personnes ayant le rôle `editor` ou `admin` peuvent le modifier.
 
 La vue de détail, l'interface (API) et les exports donnent les lieux dans cet ordre. Un [import de tableau](import.md) en mode « remplacer » reprend l'ordre de la cellule. Lors de la fusion de doublons, le lieu conservé prend la place de celui qui est supprimé. Les lieux rattachés avant l'introduction de l'ordre suivent l'ordre dans lequel ils ont été rattachés.
 
