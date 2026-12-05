@@ -107,6 +107,10 @@ why not, for instance «exempt for compression Deflate, predictor 2». It
 changes nothing. On request it computes the size after repacking, file by
 file.
 
+#### Formats with an access copy {#formate-mit-web-fassung}
+
+On the same page admins set which formats get an access copy and a thumbnail: one entry per line, as PRONOM id (`fmt/95`), MIME type (`image/jpeg`) or MIME family (`image/*`). An empty list gives every format an access copy. For a format outside the list Anton makes none; it does not count as missing, and the nightly backfill (`media:derivatives`) drops its open and failed entries. An access copy made before stays. The same holds when the program for an access copy is missing on the server, LibreOffice for instance; `anton:doctor --binaries` names such programs. Persons with the capability «Change digital preservation» may change the list; every change is in the security log. The list of formats an archive accepts at all follows.
+
 ### Storage {#speicherung}
 
 For every media file, Anton calculates an **MD5** and a **SHA-512 checksum** in

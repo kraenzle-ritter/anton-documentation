@@ -111,6 +111,10 @@ nennt ihre technischen Merkmale und sagt je Regel, ob sie greift oder warum
 nicht, etwa «ausgenommen bei Kompression Deflate, Predictor 2». Er verändert
 nichts. Die Grösse nach dem Umpacken rechnet er auf Wunsch je Datei aus.
 
+#### Formate mit Web-Fassung {#formate-mit-web-fassung}
+
+Auf derselben Seite legen Admins fest, welche Formate eine Web-Fassung und ein Vorschaubild bekommen: ein Eintrag pro Zeile, als PRONOM-ID (`fmt/95`), MIME-Typ (`image/jpeg`) oder MIME-Familie (`image/*`). Ist die Liste leer, bekommen alle Formate eine Web-Fassung. Für ein Format ausserhalb der Liste versucht Anton keine; sie gilt dann nicht als fehlend, und der nächtliche Nachtrag (`media:derivatives`) räumt ihre offenen und gescheiterten Einträge weg. Eine schon gemachte Web-Fassung bleibt. Dasselbe gilt, wenn auf dem Server das Programm für eine Web-Fassung fehlt, etwa LibreOffice; `anton:doctor --binaries` nennt solche Programme. Ändern dürfen Personen mit der Befugnis «Digitale Archivierung ändern»; jede Änderung steht im Sicherheitsprotokoll. Die Liste der Formate, die ein Archiv überhaupt annimmt, folgt.
+
 ### Speicherung
 
 Für jede Mediendatei berechnet Anton beim Upload eine **MD5-** und eine
