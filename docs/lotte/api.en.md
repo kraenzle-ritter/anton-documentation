@@ -766,6 +766,7 @@ Formats by PRONOM ID (`fmt/95`), MIME type (`image/jpeg`) or MIME family (`image
 | `accepted` | list of string | The formats accepted at ingest; empty: every format. |
 | `mode` | string | What happens to a format outside the accepted ones. · Values: `refuse`, `warn` |
 | `derived` | list of string | The formats that get a web version and a thumbnail; empty: every format. The text is not affected. |
+| `refuse_unidentified` | boolean | Whether a file whose format was not identified (no PRONOM id, or UNKNOWN) and that no MIME entry names is refused in mode refuse; false lets it in with a warning. Left out: true. |
 
 #### JobKind {#schema-jobkind}
 

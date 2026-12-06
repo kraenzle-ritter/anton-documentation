@@ -1044,6 +1044,7 @@ components:
         accepted: {type: array, items: {type: string}, description: 'The formats accepted at ingest; empty: every format.'}
         mode: {type: string, enum: [refuse, warn], description: 'What happens to a format outside the accepted ones.'}
         derived: {type: array, items: {type: string}, description: 'The formats that get a web version and a thumbnail; empty: every format. The text is not affected.'}
+        refuse_unidentified: {type: boolean, description: 'Whether a file whose format was not identified (no PRONOM id, or UNKNOWN) and that no MIME entry names is refused in mode refuse; false lets it in with a warning. Left out: true.'}
     JobKind:
       type: string
       enum: [derive, ocr, verify, migrate]
