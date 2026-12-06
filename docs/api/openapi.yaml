@@ -1110,6 +1110,8 @@ paths:
         id, MIME type or MIME family (`image/*`), empty for every format.
         agate checks a delivery against it before it builds the SIP. The
         archive sets it on its pages «Formatliste» and «Format-Policy».
+        `refuse_unidentified` says whether a file whose format could not be
+        identified is refused too; it is true only with `mode` = `refuse`.
         `policy_version` is the package version Anton runs. Tenant resolution
         is implicit from the hit domain + token.
       security:
@@ -1123,6 +1125,7 @@ paths:
                 accepted: [fmt/353, fmt/95, fmt/354]
                 mode: refuse
                 derived: [image/*, application/pdf]
+                refuse_unidentified: false
                 policy_version: v0.4.0
         401:
           description: invalid token
