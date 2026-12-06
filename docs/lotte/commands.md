@@ -166,7 +166,7 @@ php artisan lotte:export [--object [OBJECT]] [--all] [--to [TO]] [--] <tenant>
 Show or set which formats a customer accepts and derives
 
 ```bash
-php artisan lotte:format-scope [--accepted [ACCEPTED]] [--mode [MODE]] [--derived [DERIVED]] [--reset] [--] <tenant>
+php artisan lotte:format-scope [--accepted [ACCEPTED]] [--mode [MODE]] [--derived [DERIVED]] [--refuse-unidentified [REFUSE-UNIDENTIFIED]] [--reset] [--] <tenant>
 ```
 
 | Argument / Option | Beschreibung | Vorgabe |
@@ -175,6 +175,7 @@ php artisan lotte:format-scope [--accepted [ACCEPTED]] [--mode [MODE]] [--derive
 | `--accepted=…` | comma-separated PRONOM ids, MIME types or families (image/*) the customer accepts; empty: every format |  |
 | `--mode=…` | refuse or warn, for a format outside the accepted ones |  |
 | `--derived=…` | comma-separated formats that get derivatives; empty: every format |  |
+| `--refuse-unidentified=…` | yes or no: whether a file whose format was not identified is refused in mode refuse (no: warned) |  |
 | `--reset` | accept and derive every format again |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
