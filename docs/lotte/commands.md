@@ -51,6 +51,22 @@ php artisan lotte:changes [--since [SINCE]] [--limit [LIMIT]] [--] <tenant>
 | `--limit=…` | at most this many (1 to 1000) | `100` |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
+### `lotte:client:abilities` {#lotte-client-abilities}
+
+Show, add or remove abilities of the keys of a client of one customer
+
+```bash
+php artisan lotte:client:abilities [--add [ADD]] [--remove [REMOVE]] [--] <tenant> <name>
+```
+
+| Argument / Option | Beschreibung | Vorgabe |
+|---|---|---|
+| `<tenant>` |  |  |
+| `<name>` |  |  |
+| `--add=…` | comma-separated abilities to add |  |
+| `--remove=…` | comma-separated abilities to remove |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
 ### `lotte:client:create` {#lotte-client-create}
 
 Create a client with a key for one customer
