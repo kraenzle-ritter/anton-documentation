@@ -70,7 +70,7 @@ Taste zum Löschen.
 
 ### Kartengrundlage {#kartengrundlage}
 
-Die Übersichtskarte zeigt im Standard OpenStreetMap. Mit der Einstellung `map_tiles` = `swisstopo` legt Anton innerhalb der Schweiz die Landeskarte des Bundesamts für Landestopografie swisstopo darüber; ausserhalb bleibt OpenStreetMap. Der Quellenvermerk in der Karte nennt dann beide. Die Karte grenzt die Landeskarte mit einem Rechteck um die Schweiz ab, nicht mit der Landesgrenze; in Grenznähe erscheint sie deshalb auch etwas über die Grenze hinaus.
+Die Übersichtskarte und die Karte auf der Seite eines Orts zeigen im Standard OpenStreetMap. Mit der Einstellung `map_tiles` = `swisstopo` legt Anton innerhalb der Schweiz die Landeskarte des Bundesamts für Landestopografie swisstopo darüber; ausserhalb bleibt OpenStreetMap. Der Quellenvermerk in der Karte nennt dann beide. Die Karte grenzt die Landeskarte mit einem Rechteck um die Schweiz ab, nicht mit der Landesgrenze; in Grenznähe erscheint sie deshalb auch etwas über die Grenze hinaus.
 
 Die Kartenkacheln lädt der Browser der Besucher:innen direkt bei swisstopo (`wmts.geo.admin.ch`). Ist die Option gesetzt, nennt die Datenschutzseite des Archivs deshalb auch swisstopo; sonst nicht. Die Einstellung ändern Admins unter **Einstellungen** (Bereich `theme`).
 

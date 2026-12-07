@@ -69,7 +69,7 @@ the edit view.
 
 ### Base map {#kartengrundlage}
 
-The overview map shows OpenStreetMap by default. With the setting `map_tiles` = `swisstopo`, Anton lays the national map of the Federal Office of Topography swisstopo over it inside Switzerland; outside, OpenStreetMap remains. The attribution in the map then names both. The national map is bounded by a rectangle around Switzerland, not by the national border, so near the border it also shows a little beyond it.
+The overview map and the map on a place's page show OpenStreetMap by default. With the setting `map_tiles` = `swisstopo`, Anton lays the national map of the Federal Office of Topography swisstopo over it inside Switzerland; outside, OpenStreetMap remains. The attribution in the map then names both. The national map is bounded by a rectangle around Switzerland, not by the national border, so near the border it also shows a little beyond it.
 
 The visitors' browsers load the map tiles directly from swisstopo (`wmts.geo.admin.ch`). When the option is set, the archive's data protection page therefore names swisstopo as well; otherwise it does not. Admins change the setting under **Settings** (area `theme`).
 

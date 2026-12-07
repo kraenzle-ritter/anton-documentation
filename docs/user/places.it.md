@@ -70,7 +70,7 @@ per eliminarle.
 
 ### Mappa di base {#kartengrundlage}
 
-La mappa d'insieme mostra di norma OpenStreetMap. Con l'impostazione `map_tiles` = `swisstopo`, Anton vi sovrappone, all'interno della Svizzera, la carta nazionale dell'Ufficio federale di topografia swisstopo; fuori resta OpenStreetMap. L'indicazione delle fonti nella mappa nomina allora entrambe. La carta nazionale è delimitata da un rettangolo attorno alla Svizzera, non dal confine; vicino al confine appare quindi anche un po' oltre.
+La mappa d'insieme e la mappa nella pagina di un luogo mostrano di norma OpenStreetMap. Con l'impostazione `map_tiles` = `swisstopo`, Anton vi sovrappone, all'interno della Svizzera, la carta nazionale dell'Ufficio federale di topografia swisstopo; fuori resta OpenStreetMap. L'indicazione delle fonti nella mappa nomina allora entrambe. La carta nazionale è delimitata da un rettangolo attorno alla Svizzera, non dal confine; vicino al confine appare quindi anche un po' oltre.
 
 Il browser dei visitatori e delle visitatrici carica le tessere direttamente da swisstopo (`wmts.geo.admin.ch`). Se l'opzione è attiva, la pagina sulla protezione dei dati dell'archivio nomina quindi anche swisstopo; altrimenti no. Gli admin modificano l'impostazione sotto **Impostazioni** (ambito `theme`).
 

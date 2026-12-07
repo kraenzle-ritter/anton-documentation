@@ -38,7 +38,7 @@ gehen an niemanden sonst.
 
 ### map_tiles
 
-Kartengrundlage der Übersichtskarte in der Ortsliste: `osm` (Standard) oder `swisstopo`, die Landeskarte innerhalb der Schweiz, siehe [Orte](places.md#kartengrundlage).
+Kartengrundlage der Übersichtskarte in der Ortsliste und der Karte auf der Seite eines Orts: `osm` (Standard) oder `swisstopo`, die Landeskarte innerhalb der Schweiz, siehe [Orte](places.md#kartengrundlage).
 
 ### theme
 

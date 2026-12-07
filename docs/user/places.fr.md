@@ -71,7 +71,7 @@ dans la vue de saisie.
 
 ### Fond de carte {#kartengrundlage}
 
-La carte d'ensemble affiche par défaut OpenStreetMap. Avec le paramètre `map_tiles` = `swisstopo`, Anton y superpose, à l'intérieur de la Suisse, la carte nationale de l'Office fédéral de topographie swisstopo ; au-delà, OpenStreetMap demeure. La mention des sources dans la carte nomme alors les deux. La carte nationale est délimitée par un rectangle autour de la Suisse, et non par la frontière ; près de la frontière, elle déborde donc un peu au-delà.
+La carte d'ensemble et la carte sur la page d'un lieu affichent par défaut OpenStreetMap. Avec le paramètre `map_tiles` = `swisstopo`, Anton y superpose, à l'intérieur de la Suisse, la carte nationale de l'Office fédéral de topographie swisstopo ; au-delà, OpenStreetMap demeure. La mention des sources dans la carte nomme alors les deux. La carte nationale est délimitée par un rectangle autour de la Suisse, et non par la frontière ; près de la frontière, elle déborde donc un peu au-delà.
 
 Le navigateur des visiteur·euse·s charge les tuiles directement chez swisstopo (`wmts.geo.admin.ch`). Si l'option est activée, la page de protection des données de l'archive nomme donc aussi swisstopo ; sinon, non. Les admins modifient le paramètre sous **Paramètres** (domaine `theme`).
 

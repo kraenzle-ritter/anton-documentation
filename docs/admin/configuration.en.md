@@ -57,7 +57,7 @@ Most settings belong to a topic and are described there:
   [weighted search](weighted-search.md)
 - [Search above the list](../user/record-search.md): filters above the lists
   and the search above the record table
-- [Places](../user/places.md#kartengrundlage): the base map of the overview map (`map_tiles`: OpenStreetMap or the swisstopo national map)
+- [Places](../user/places.md#kartengrundlage): the base map of the place maps (`map_tiles`: OpenStreetMap or the swisstopo national map)
 - [Media gallery](gallery.md), [watermarks](watermarks.md),
   [documents](documents.md)
 - [Home page and navigation](home.md), [logo and favicons](logo.md)
