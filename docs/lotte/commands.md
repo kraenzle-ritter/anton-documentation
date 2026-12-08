@@ -303,6 +303,21 @@ php artisan lotte:ocr [--object [OBJECT]] [--package [PACKAGE]] [--queue] [--] <
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
+### `lotte:prune-changes` {#lotte-prune-changes}
+
+Remove old feed entries every reading client has read
+
+```bash
+php artisan lotte:prune-changes [--tenant [TENANT]] [--all] [--dry-run]
+```
+
+| Argument / Option | Beschreibung | Vorgabe |
+|---|---|---|
+| `--tenant=…` | only these customers |  |
+| `--all` | every customer |  |
+| `--dry-run` | say how many would go, remove nothing |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
 ### `lotte:prune-packages` {#lotte-prune-packages}
 
 Discard forgotten packages
