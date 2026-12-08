@@ -5134,7 +5134,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/preservation/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-05</span>
     </div>
   
   
@@ -5283,6 +5283,8 @@ names its technical characteristics and says per rule whether it applies or
 why not, for instance «exempt for compression Deflate, predictor 2». It
 changes nothing. On request it computes the size after repacking, file by
 file.</p>
+<h4 id="formate-mit-web-fassung">Formats with an access copy<a class="headerlink" href="#formate-mit-web-fassung" title="Permanent link">&para;</a></h4>
+<p>On the same page admins set which formats get an access copy and a thumbnail: one entry per line, as PRONOM id (<code>fmt/95</code>), MIME type (<code>image/jpeg</code>) or MIME family (<code>image/*</code>). An empty list gives every format an access copy. For a format outside the list Anton makes none; it does not count as missing, and the nightly backfill (<code>media:derivatives</code>) drops its open and failed entries. An access copy made before stays. The same holds when the program for an access copy is missing on the server, LibreOffice for instance; <code>anton:doctor --binaries</code> names such programs. Persons with the capability «Change digital preservation» may change the list; every change is in the security log. The list of formats an archive accepts at all follows.</p>
 <h3 id="speicherung">Storage<a class="headerlink" href="#speicherung" title="Permanent link">&para;</a></h3>
 <p>For every media file, Anton calculates an <strong>MD5</strong> and a <strong>SHA-512 checksum</strong> in
 a single read on upload and stores both in the database. SHA-512 is the

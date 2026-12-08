@@ -1096,6 +1096,40 @@ paths:
         401:
           description: invalid token
 
+  /format-scope:
+    get:
+      tags:
+        - format-policy
+      summary: Which formats this archive accepts and which get an access copy
+      description: >
+        The archive's format scope (anton#881), in the shape of `FormatScope`
+        of `kraenzle-ritter/format-policy`. `accepted` holds the PRONOM ids
+        the format list prefers or accepts; `mode` says whether a file outside
+        them is refused (`refuse`) or taken with a warning (`warn`); `derived`
+        holds the formats that get an access copy and a thumbnail, by PRONOM
+        id, MIME type or MIME family (`image/*`), empty for every format.
+        agate checks a delivery against it before it builds the SIP. The
+        archive sets it on its pages «Formatliste» and «Format-Policy».
+        `refuse_unidentified` says whether a file whose format could not be
+        identified is refused too; it is true only with `mode` = `refuse`.
+        `policy_version` is the package version Anton runs. Tenant resolution
+        is implicit from the hit domain + token.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              example:
+                accepted: [fmt/353, fmt/95, fmt/354]
+                mode: refuse
+                derived: [image/*, application/pdf]
+                refuse_unidentified: false
+                policy_version: v0.4.0
+        401:
+          description: invalid token
+
   /billing-address:
     get:
       tags:

@@ -2146,10 +2146,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#kraenzle-rittermarkdown-to-ead" class="md-nav__link">
+  <a href="#kraenzle-ritterformat-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        kraenzle-ritter/markdown-to-ead
+        kraenzle-ritter/format-validation
       
     </span>
   </a>
@@ -2157,10 +2157,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#kraenzle-rittermarkdown-to-tei" class="md-nav__link">
+  <a href="#kraenzle-rittermarkdown-to-xml" class="md-nav__link">
     <span class="md-ellipsis">
       
-        kraenzle-ritter/markdown-to-tei
+        kraenzle-ritter/markdown-to-xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kraenzle-rittermedia-conversions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kraenzle-ritter/media-conversions
       
     </span>
   </a>
@@ -2205,6 +2216,17 @@
     <span class="md-ellipsis">
       
         kraenzle-ritter/sipper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kraenzle-rittertext-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kraenzle-ritter/text-extraction
       
     </span>
   </a>
@@ -2616,10 +2638,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#kraenzle-rittermarkdown-to-ead" class="md-nav__link">
+  <a href="#kraenzle-ritterformat-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        kraenzle-ritter/markdown-to-ead
+        kraenzle-ritter/format-validation
       
     </span>
   </a>
@@ -2627,10 +2649,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#kraenzle-rittermarkdown-to-tei" class="md-nav__link">
+  <a href="#kraenzle-rittermarkdown-to-xml" class="md-nav__link">
     <span class="md-ellipsis">
       
-        kraenzle-ritter/markdown-to-tei
+        kraenzle-ritter/markdown-to-xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kraenzle-rittermedia-conversions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kraenzle-ritter/media-conversions
       
     </span>
   </a>
@@ -2675,6 +2708,17 @@
     <span class="md-ellipsis">
       
         kraenzle-ritter/sipper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kraenzle-rittertext-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kraenzle-ritter/text-extraction
       
     </span>
   </a>
@@ -2880,7 +2924,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/faq/open_source/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/faq/open_source/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/faq/open_source/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-08-18</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -2894,10 +2938,12 @@
 <h1 id="paquets-open-source-pour-anton">Paquets open source pour ANTON<a class="headerlink" href="#paquets-open-source-pour-anton" title="Permanent link">&para;</a></h1>
 <p>Nous développons en continu des paquets open source pour Anton et les publions sous une licence libre (le plus souvent MIT) :</p>
 <h2 id="paquets-kraenzle-ritter">Paquets kraenzle-ritter<a class="headerlink" href="#paquets-kraenzle-ritter" title="Permanent link">&para;</a></h2>
-<h3 id="kraenzle-rittermarkdown-to-ead"><a href="https://github.com/kraenzle-ritter/markdown-to-ead">kraenzle-ritter/markdown-to-ead</a><a class="headerlink" href="#kraenzle-rittermarkdown-to-ead" title="Permanent link">&para;</a></h3>
-<p>Convertit des documents Markdown au format XML EAD (Encoded Archival Description). Permet d'intégrer des fragments Markdown dans des instruments de recherche EAD.</p>
-<h3 id="kraenzle-rittermarkdown-to-tei"><a href="https://github.com/kraenzle-ritter/markdown-to-tei">kraenzle-ritter/markdown-to-tei</a><a class="headerlink" href="#kraenzle-rittermarkdown-to-tei" title="Permanent link">&para;</a></h3>
-<p>Convertit des fragments Markdown au format XML TEI (Text Encoding Initiative). Utile pour l'édition numérique de textes et les publications scientifiques.</p>
+<h3 id="kraenzle-ritterformat-validation"><a href="https://github.com/kraenzle-ritter/format-validation">kraenzle-ritter/format-validation</a><a class="headerlink" href="#kraenzle-ritterformat-validation" title="Permanent link">&para;</a></h3>
+<p>Vérifie si un fichier est bien ce qu'il prétend être et s'il est intact : PDF avec qpdf et veraPDF, TIFF et autres images, audio et vidéo avec ffprobe, texte, CSV, XML, JSON, fichiers Office et OpenDocument. Détermine aussi des caractéristiques comme l'encodage des textes ou la durée et les codecs de l'audio et de la vidéo. Anton et Lotte, l'archive numérique d'Anton, vérifient ainsi les fichiers de la même manière.</p>
+<h3 id="kraenzle-rittermarkdown-to-xml"><a href="https://github.com/kraenzle-ritter/markdown-to-xml">kraenzle-ritter/markdown-to-xml</a><a class="headerlink" href="#kraenzle-rittermarkdown-to-xml" title="Permanent link">&para;</a></h3>
+<p>Convertit du Markdown en XML pour les archives et les éditions : TEI, EAD 2002 et EAD3 à partir d'un seul analyseur, configurable par projet et extensible avec des notations propres. Anton l'utilise pour les notes et les transcriptions de ses exports TEI et EAD. Remplace markdown-to-tei et markdown-to-ead.</p>
+<h3 id="kraenzle-rittermedia-conversions"><a href="https://github.com/kraenzle-ritter/media-conversions">kraenzle-ritter/media-conversions</a><a class="headerlink" href="#kraenzle-rittermedia-conversions" title="Permanent link">&para;</a></h3>
+<p>Produit les copies de consultation et les vignettes à partir des masters : une table de conversions par groupe de formats (images, PDF, fichiers Office, vidéo, audio, texte), chaque exécution avec un délai maximal, le master seulement lu, le résultat vérifié avant de remplacer le précédent. Partagé par Anton et Lotte.</p>
 <h3 id="kraenzle-ritternara-risk"><a href="https://github.com/kraenzle-ritter/nara-risk">kraenzle-ritter/nara-risk</a><a class="headerlink" href="#kraenzle-ritternara-risk" title="Permanent link">&para;</a></h3>
 <p>Met en œuvre l'évaluation des risques de la NARA (US National Archives and Records Administration) pour les formats de fichiers numériques. Évalue les formats (identifiant PRONOM) selon leur pérennité et leur risque pour l'archivage à long terme.</p>
 <h3 id="kraenzle-ritterpuidentify"><a href="https://github.com/kraenzle-ritter/puidentify">kraenzle-ritter/puidentify</a><a class="headerlink" href="#kraenzle-ritterpuidentify" title="Permanent link">&para;</a></h3>
@@ -2906,6 +2952,8 @@
 <p>Paquet pour l'enregistrement et la gestion de liens vers des fichiers et bases de données d'autorité (GND, Geonames, Wikipedia, Metagrid, etc.).</p>
 <h3 id="kraenzle-rittersipper"><a href="https://github.com/kraenzle-ritter/sipper">kraenzle-ritter/sipper</a><a class="headerlink" href="#kraenzle-rittersipper" title="Permanent link">&para;</a></h3>
 <p>Analyseur de SIP (Submission Information Package) selon eCH-0160.</p>
+<h3 id="kraenzle-rittertext-extraction"><a href="https://github.com/kraenzle-ritter/text-extraction">kraenzle-ritter/text-extraction</a><a class="headerlink" href="#kraenzle-rittertext-extraction" title="Permanent link">&para;</a></h3>
+<p>Extrait le texte des masters, en UTF-8, pour la recherche plein texte : PDF par leur couche de texte (pdftotext), texte et CSV selon l'encodage enregistré, fichiers Office et OpenDocument par office2text, numérisations et images par OCR. Les mots coupés en fin de ligne sont recollés. Partagé par Anton et Lotte.</p>
 <h3 id="kraenzle-rittertimelogger"><a href="https://github.com/kraenzle-ritter/timelogger">kraenzle-ritter/timelogger</a><a class="headerlink" href="#kraenzle-rittertimelogger" title="Permanent link">&para;</a></h3>
 <p>Utilitaire de journalisation pour le monitoring des performances et la mesure des temps dans ANTON.</p>
 <h2 id="paquets-ottosmops">Paquets ottosmops<a class="headerlink" href="#paquets-ottosmops" title="Permanent link">&para;</a></h2>

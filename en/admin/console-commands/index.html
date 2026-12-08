@@ -4081,10 +4081,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#archive-2" class="md-nav__link">
+  <a href="#archive-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        archive: (2)
+        archive: (3)
       
     </span>
   </a>
@@ -5146,10 +5146,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#archive-2" class="md-nav__link">
+  <a href="#archive-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        archive: (2)
+        archive: (3)
       
     </span>
   </a>
@@ -5288,7 +5288,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-05</span>
     </div>
   
   
@@ -5583,6 +5583,9 @@ php<span class="w"> </span>artisan<span class="w"> </span>media:derivatives<span
 <p>For tenants connected to <a href="../lotte-anbindung/">Lotte</a>, or moving there:</p>
 <p><strong id="archivepull-changes"><code>archive:pull-changes</code></strong> applies the entries of Lotte's change feed since the last run: withdrawn objects, new versions, text for the search, the state of derivatives. Runs as a cron job every minute; two runs for the same tenant never overlap. <code>--limit</code> (default 500) and <code>--batches</code> (20) bound one run; the next one goes on.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:pull-changes<span class="w"> </span>--env<span class="o">=</span>besenval
+</code></pre></div>
+<p><strong id="archivepush-format-scope"><code>archive:push-format-scope</code></strong> sends Lotte the archive's format list: the accepted formats, whether files outside them are refused or taken with a notice, and the formats with a web version. It happens by itself after each change on the Format list and Format Policy pages; by hand after the setup, or when <code>anton:doctor --archive</code> reports the two apart. See <a href="../lotte-anbindung/#formate">Format list and web version</a>.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:push-format-scope<span class="w"> </span>--env<span class="o">=</span>besenval
 </code></pre></div>
 <p><strong id="archivemove-to-lotte"><code>archive:move-to-lotte</code></strong> moves the masters still on the Anton server to Lotte, each checked against Anton's SHA-512 before sending and after the commit, with a protocol per run. Without <code>--delete-local</code> the local master stays. Details in <a href="../lotte-anbindung/#bestehende-master-umziehen">Moving existing masters</a>.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--dry-run
@@ -6112,7 +6115,7 @@ up to date with every change to the commands.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="archive-2">archive: (2)<a class="headerlink" href="#archive-2" title="Permanent link">&para;</a></h3>
+<h3 id="archive-3">archive: (3)<a class="headerlink" href="#archive-3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6128,6 +6131,10 @@ up to date with every change to the commands.</p>
 <tr>
 <td><code>archive:pull-changes</code></td>
 <td>Apply the entries of Lotte's change feed after the tenant's cursor (digital archive, #857)</td>
+</tr>
+<tr>
+<td><code>archive:push-format-scope</code></td>
+<td>Hand the format scope (format list, refuse or warn, formats with an access copy) to Lotte (#881)</td>
 </tr>
 </tbody>
 </table>

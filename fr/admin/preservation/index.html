@@ -2495,7 +2495,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/preservation/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/preservation/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-05</span>
     </div>
   
   
@@ -2648,6 +2648,8 @@ Inspektion vor dem Import. Der <strong>Probelauf</strong> bestimmt jede verknüp
 nennt ihre technischen Merkmale und sagt je Regel, ob sie greift oder warum
 nicht, etwa «ausgenommen bei Kompression Deflate, Predictor 2». Er verändert
 nichts. Die Grösse nach dem Umpacken rechnet er auf Wunsch je Datei aus.</p>
+<h4 id="formate-mit-web-fassung">Formate mit Web-Fassung<a class="headerlink" href="#formate-mit-web-fassung" title="Permanent link">&para;</a></h4>
+<p>Auf derselben Seite legen Admins fest, welche Formate eine Web-Fassung und ein Vorschaubild bekommen: ein Eintrag pro Zeile, als PRONOM-ID (<code>fmt/95</code>), MIME-Typ (<code>image/jpeg</code>) oder MIME-Familie (<code>image/*</code>). Ist die Liste leer, bekommen alle Formate eine Web-Fassung. Für ein Format ausserhalb der Liste versucht Anton keine; sie gilt dann nicht als fehlend, und der nächtliche Nachtrag (<code>media:derivatives</code>) räumt ihre offenen und gescheiterten Einträge weg. Eine schon gemachte Web-Fassung bleibt. Dasselbe gilt, wenn auf dem Server das Programm für eine Web-Fassung fehlt, etwa LibreOffice; <code>anton:doctor --binaries</code> nennt solche Programme. Ändern dürfen Personen mit der Befugnis «Digitale Archivierung ändern»; jede Änderung steht im Sicherheitsprotokoll. Die Liste der Formate, die ein Archiv überhaupt annimmt, folgt.</p>
 <h3 id="speicherung">Speicherung<a class="headerlink" href="#speicherung" title="Permanent link">&para;</a></h3>
 <p>Für jede Mediendatei berechnet Anton beim Upload eine <strong>MD5-</strong> und eine
 <strong>SHA-512-Prüfsumme</strong> in einem Lesedurchgang und legt beide in der Datenbank ab.

@@ -4888,7 +4888,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/developer/extension-points/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-10-19</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -4950,8 +4950,10 @@ Zug — Archive entscheiden danach, was eine Sicherung ist. Die Regel steht
 auch in <code>CLAUDE.md</code>.</p>
 </div>
 <h2 id="medien-konversionen">Medien-Konversionen<a class="headerlink" href="#medien-konversionen" title="Permanent link">&para;</a></h2>
-<p>Die Standard-Konversionen (<code>web</code>, <code>thumb</code>, <code>poster</code>) stehen in
-<code>config/conversions.php</code>. Für Abweichendes lässt sich ein <strong>eigenes
+<p>Die Standard-Konversionen (<code>web</code>, <code>thumb</code>, <code>poster</code>) stehen in der Tabelle des
+Pakets <code>kraenzle-ritter/media-conversions</code>, das auch Lotte nutzt;
+<code>config/conversions.php</code> übernimmt sie. Eine Änderung an der Tabelle gehört ins
+Paket. Für Abweichendes lässt sich ein <strong>eigenes
 Konversionsskript</strong> hinterlegen: <code>media:conversions --conversion-script=…</code> liest
 es aus dem <code>scripts/</code>-Verzeichnis des Mandanten (<code>customers/{slug}/scripts/</code>).
 Damit kann ein Archiv etwa eine Normalisierung fahren, die der Kern nicht kennt.

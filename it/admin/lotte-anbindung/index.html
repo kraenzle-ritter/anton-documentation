@@ -2346,6 +2346,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#formate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatliste und Web-Fassung
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#metadaten-kopie" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2406,7 +2417,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/lotte-anbindung/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/lotte-anbindung/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-04</span>
+        <span class="page-meta__date">Last updated: 2026-12-05</span>
     </div>
   
   
@@ -2501,6 +2512,8 @@
 <li>Ein <strong>Paket wurde verworfen</strong>: Ein noch wartendes Medium gilt dann als abgelehnt.</li>
 </ul>
 <p>Der Betrieb lässt den Befehl jede Minute laufen, für jeden Mandanten an Lotte. Zwei Läufe für denselben Mandanten überschneiden sich nie; der zweite meldet das und endet. Bei einem Mandanten ohne Lotte und ohne Medien in Lotte tut der Befehl nichts.</p>
+<h2 id="formate">Formatliste und Web-Fassung<a class="headerlink" href="#formate" title="Permanent link">&para;</a></h2>
+<p>Welche Formate das Archiv annimmt und welche eine Web-Fassung bekommen, stellt es in Anton ein: auf der Seite <a href="../formatliste/">Formatliste</a> die Liste und ob Dateien ausserhalb davon abgewiesen oder mit einem Hinweis angenommen werden, auf der Seite Format-Policy die Formate mit Web-Fassung. Lotte bekommt nach jeder Änderung eine Kopie davon und prüft neue Dateien danach. Mit <code>archive:push-format-scope</code> lässt sich die Kopie auch von Hand schicken, etwa nach dem Einrichten oder nach einem Update, das die vorgegebene Formatliste geändert hat.</p>
 <h2 id="metadaten-kopie">Metadaten-Kopie<a class="headerlink" href="#metadaten-kopie" title="Permanent link">&para;</a></h2>
 <p>Jedes Objekt in Lotte trägt eine Kopie der Erschliessung seines Datensatzes, so wie der native Export sie schreibt, mit dem Pfad der übergeordneten Datensätze. So lässt sich ein Objekt auch ohne Anton einordnen. Ändert jemand einen Datensatz mit Medien in Lotte, schickt Anton eine Viertelstunde später eine neue Kopie; alle Änderungen dieser Viertelstunde gehen mit der einen Kopie. Lotte legt dafür jeweils eine neue Version des Objekts an.</p>
 <h2 id="bestehende-master-umziehen">Bestehende Master umziehen<a class="headerlink" href="#bestehende-master-umziehen" title="Permanent link">&para;</a></h2>
@@ -2562,7 +2575,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<
 <h2 id="einrichtung">Einrichtung<a class="headerlink" href="#einrichtung" title="Permanent link">&para;</a></h2>
 <p>Die Anbindung richtet der Betrieb ein, je Mandant:</p>
 <ol>
-<li>In Lotte einen Client für den Mandanten anlegen (<a href="../../lotte/commands/#lotte-client-create"><code>lotte:client:create</code></a>), mit den Befugnissen <code>read</code>, <code>ingest</code>, <code>withdraw</code> und <code>metadata</code>.</li>
+<li>In Lotte einen Client für den Mandanten anlegen (<a href="../../lotte/commands/#lotte-client-create"><code>lotte:client:create</code></a>), mit den Befugnissen <code>read</code>, <code>ingest</code>, <code>withdraw</code>, <code>metadata</code> und <code>settings</code>. Ohne <code>settings</code> bekommt Lotte die Formatliste nicht.</li>
 <li>
 <p>In der <code>.env</code> des Mandanten:</p>
 <table>
@@ -2617,13 +2630,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<
 <li>
 <p><code>archive:pull-changes</code> als Cronjob jede Minute einrichten.</p>
 </li>
+<li>Die Formatliste an Lotte schicken: <code>php artisan archive:push-format-scope --env=&lt;slug&gt;</code>.</li>
 <li>Mit <code>anton:doctor --archive</code> prüfen.</li>
 </ol>
 <p>Lotte und eine Cloud-Anbindung (<code>cloud</code> = <code>inge</code> oder <code>s3</code>) schliessen sich aus: Ist beides gesetzt, lehnt Anton jede neue Datei ab, statt sie an den falschen Ort zu legen. Wird <code>digital_archive</code> auf <code>local</code> zurückgestellt, gehen neue Dateien wieder auf den Anton-Server; die Medien in Lotte bleiben dort, und <code>archive:pull-changes</code> folgt ihnen weiter.</p>
 <h2 id="pruefen">Prüfen<a class="headerlink" href="#pruefen" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:doctor<span class="w"> </span>--archive<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;
 </code></pre></div>
-<p>Der Doctor meldet als Fehler: Einstellungen, die nicht zusammenpassen (Lotte mit Cloud, Lotte-Ableitungen mit Wasserzeichen), eine fehlende Konfiguration, ein Lotte, das nicht antwortet, und einen Schlüssel, der für einen anderen Mandanten gilt oder dem eine Befugnis fehlt. Als Warnung: einen Eintrag im Änderungsfeed, der seit mehr als einer Stunde auf das Abholen wartet (läuft der Cronjob?), und Medien, die länger als einen Tag auf die Prüfung warten (läuft die Warteschlange?). Dazu nennt er, wie viele Medien in Lotte liegen und wie viele Lotte abgelehnt hat. <code>anton:doctor --all</code> enthält diese Prüfung.</p>
+<p>Der Doctor meldet als Fehler: Einstellungen, die nicht zusammenpassen (Lotte mit Cloud, Lotte-Ableitungen mit Wasserzeichen), eine fehlende Konfiguration, ein Lotte, das nicht antwortet, und einen Schlüssel, der für einen anderen Mandanten gilt oder dem eine Befugnis fehlt. Als Warnung: eine Formatliste in Lotte, die nicht mehr der in Anton entspricht, oder einen Schlüssel ohne <code>settings</code>; einen Eintrag im Änderungsfeed, der seit mehr als einer Stunde auf das Abholen wartet (läuft der Cronjob?), und Medien, die länger als einen Tag auf die Prüfung warten (läuft die Warteschlange?). Dazu nennt er, wie viele Medien in Lotte liegen und wie viele Lotte abgelehnt hat. <code>anton:doctor --all</code> enthält diese Prüfung.</p>
 
 
 

@@ -3494,6 +3494,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#formate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format list and web version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#metadata-copy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4896,6 +4907,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#formate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format list and web version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#metadata-copy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4956,7 +4978,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/lotte-anbindung/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-05</span>
     </div>
   
   
@@ -5051,6 +5073,8 @@
 <li>A <strong>package was discarded</strong>: a medium still waiting then counts as refused.</li>
 </ul>
 <p>Operations run the command every minute, for each tenant on Lotte. Two runs for the same tenant never overlap; the second says so and ends. For a tenant without Lotte and without media in Lotte the command does nothing.</p>
+<h2 id="formate">Format list and web version<a class="headerlink" href="#formate" title="Permanent link">&para;</a></h2>
+<p>Which formats the archive accepts and which get a web version is set in Anton: on the <a href="../formatliste/">Format list</a> page the list and whether files outside it are refused or taken with a notice, on the Format Policy page the formats with a web version. Lotte gets a copy after each change and checks new files by it. <code>archive:push-format-scope</code> sends the copy by hand, for instance after the setup or after an update that changed the default format list.</p>
 <h2 id="metadata-copy">Metadata copy<a class="headerlink" href="#metadata-copy" title="Permanent link">&para;</a></h2>
 <p>Every object in Lotte carries a copy of its record's description, as the native export writes it, with the path of the records above. An object can thus be placed even without Anton. When someone changes a record with media in Lotte, Anton sends a new copy a quarter of an hour later; all changes of that quarter-hour go with the one copy. Lotte adds a new version of the object for it.</p>
 <h2 id="bestehende-master-umziehen">Moving existing masters<a class="headerlink" href="#bestehende-master-umziehen" title="Permanent link">&para;</a></h2>
@@ -5112,7 +5136,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<
 <h2 id="einrichtung">Setup<a class="headerlink" href="#einrichtung" title="Permanent link">&para;</a></h2>
 <p>Operations set up the connection, per tenant:</p>
 <ol>
-<li>In Lotte, create a client for the tenant (<a href="../../lotte/commands/#lotte-client-create"><code>lotte:client:create</code></a>) with the abilities <code>read</code>, <code>ingest</code>, <code>withdraw</code> and <code>metadata</code>.</li>
+<li>In Lotte, create a client for the tenant (<a href="../../lotte/commands/#lotte-client-create"><code>lotte:client:create</code></a>) with the abilities <code>read</code>, <code>ingest</code>, <code>withdraw</code>, <code>metadata</code> and <code>settings</code>. Without <code>settings</code> Lotte does not get the format list.</li>
 <li>
 <p>In the tenant's <code>.env</code>:</p>
 <table>
@@ -5167,13 +5191,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<
 <li>
 <p>Set up <code>archive:pull-changes</code> as a cron job every minute.</p>
 </li>
+<li>Send the format list to Lotte: <code>php artisan archive:push-format-scope --env=&lt;slug&gt;</code>.</li>
 <li>Check with <code>anton:doctor --archive</code>.</li>
 </ol>
 <p>Lotte and a cloud connection (<code>cloud</code> = <code>inge</code> or <code>s3</code>) exclude each other: with both set, Anton refuses every new file rather than putting it in the wrong place. When <code>digital_archive</code> goes back to <code>local</code>, new files go to the Anton server again; the media in Lotte stay there, and <code>archive:pull-changes</code> keeps following them.</p>
 <h2 id="pruefen">Checking<a class="headerlink" href="#pruefen" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:doctor<span class="w"> </span>--archive<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;
 </code></pre></div>
-<p>The doctor reports as errors: settings that do not fit together (Lotte with a cloud, Lotte's derivatives with a watermark), missing configuration, a Lotte that does not answer, and a key that belongs to another tenant or lacks an ability. As warnings: an entry of the change feed that has waited more than an hour to be collected (is the cron job running?) and media waiting more than a day for the check (is the queue running?). It also says how many media are in Lotte and how many Lotte refused. <code>anton:doctor --all</code> includes this check.</p>
+<p>The doctor reports as errors: settings that do not fit together (Lotte with a cloud, Lotte's derivatives with a watermark), missing configuration, a Lotte that does not answer, and a key that belongs to another tenant or lacks an ability. As warnings: a format list in Lotte that no longer matches Anton's, or a key without <code>settings</code>; an entry of the change feed that has waited more than an hour to be collected (is the cron job running?) and media waiting more than a day for the check (is the queue running?). It also says how many media are in Lotte and how many Lotte refused. <code>anton:doctor --all</code> includes this check.</p>
 
 
 

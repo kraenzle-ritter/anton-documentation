@@ -4337,6 +4337,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tag-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5011,6 +5022,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tag-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5076,7 +5098,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/lotte/api/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -6132,7 +6154,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tbody>
 </table>
 <h4 id="op-packages-check"><code>POST /t/{tenant}/packages/{package}/check</code><a class="headerlink" href="#op-packages-check" title="Permanent link">&para;</a></h4>
-<p><strong>Have the files checked.</strong> Queues the checks on the customer's queue: virus check, delivered checksum, format policy (preingest and normalisation by the customer's rules and the package's route), identification, format validation, consistency of extension, content and PRONOM ID, and characteristics. The package is <code>checking</code>, then <code>provisional</code> with a result per file (<code>accepted</code>, or <code>refused</code> with a reason). Asking again while it is checking or provisional changes nothing.</p>
+<p><strong>Have the files checked.</strong> Queues the checks on the customer's queue: virus check, delivered checksum, format policy (preingest and normalisation by the customer's rules and the package's route), identification, the customer's format scope (a format outside the accepted ones is refused with the reason, or in mode <code>warn</code> accepted with a <code>warning</code>; a route kept as delivered is only warned), format validation, consistency of extension, content and PRONOM ID, and characteristics. The package is <code>checking</code>, then <code>provisional</code> with a result per file (<code>accepted</code>, or <code>refused</code> with a reason). Asking again while it is checking or provisional changes nothing.</p>
 <p>Zugang: Schlüssel mit Befugnis <code>ingest</code></p>
 <p><strong>Parameter</strong></p>
 <table>
@@ -6342,6 +6364,127 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tr>
 </tbody>
 </table>
+<h3 id="tag-settings">Settings<a class="headerlink" href="#tag-settings" title="Permanent link">&para;</a></h3>
+<p>What the client sets for its customer while Lotte runs; the format scope.</p>
+<h4 id="op-format-scope-show"><code>GET /t/{tenant}/format-scope</code><a class="headerlink" href="#op-format-scope-show" title="Permanent link">&para;</a></h4>
+<p><strong>The customer's format scope.</strong> Which formats the customer accepts at ingest and which get derivatives (anton#881). An empty list means every format.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>settings</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The scope.</td>
+<td><code>application/json</code> <a href="#schema-formatscope">FormatScope</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-format-scope-update"><code>PUT /t/{tenant}/format-scope</code><a class="headerlink" href="#op-format-scope-update" title="Permanent link">&para;</a></h4>
+<p><strong>Set the customer's format scope.</strong> Replaces the scope as a whole; a list left out is empty (every format), a mode left out is <code>refuse</code>. It applies to packages checked from now on. Derivatives missing, queued or failed of formats no longer derived are forgotten: they count as neither missing nor failed, and the feed reports nothing for them. Derivatives already made are no longer served; the text stays.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>settings</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): <a href="#schema-formatscope">FormatScope</a></p>
+<p>Formats by PRONOM ID (<code>fmt/95</code>), MIME type (<code>image/jpeg</code>) or MIME family (<code>image/*</code>), in any case; they are stored in lower case. A file whose format was not identified is outside every list that is not empty.</p>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The scope as stored.</td>
+<td><code>application/json</code> <a href="#schema-formatscope">FormatScope</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The request is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="tag-jobs">Jobs<a class="headerlink" href="#tag-jobs" title="Permanent link">&para;</a></h3>
 <p>derive, ocr, verify and migrate over objects or a committed package, asynchronous, idempotent by key.</p>
 <h4 id="op-jobs-store"><code>POST /t/{tenant}/jobs</code><a class="headerlink" href="#op-jobs-store" title="Permanent link">&para;</a></h4>
@@ -6484,7 +6627,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <h3 id="tag-changes">Changes<a class="headerlink" href="#tag-changes" title="Permanent link">&para;</a></h3>
 <p>The change feed, append-only, in a monotonic sequence.</p>
 <h4 id="op-changes"><code>GET /t/{tenant}/changes</code><a class="headerlink" href="#op-changes" title="Permanent link">&para;</a></h4>
-<p><strong>The change feed after a cursor.</strong> The entries after <code>since</code>, in sequence order, and <code>next</code>: the last sequence returned, or <code>since</code> when there is nothing new. Each entry is written in the same database transaction as the change it reports; entries become visible in sequence order, so a cursor never skips one. No entry is ever changed or deleted. The feed is the customer's: every client with <code>read</code> sees all of it.</p>
+<p><strong>The change feed after a cursor.</strong> The entries after <code>since</code>, in sequence order, and <code>next</code>: the last sequence returned, or <code>since</code> when there is nothing new. Each entry is written in the same database transaction as the change it reports; entries become visible in sequence order, so a cursor never skips one. No entry is ever changed. The feed is the customer's: every client with <code>read</code> sees all of it. The cursor a client asks with is kept as how far it has read: an entry is removed only once it is a year old and every client with a <code>read</code> key has read past it. A cursor below the entries removed answers 410 with <code>trimmed_through</code>; the client resyncs its objects and goes on from there.</p>
 <p>Zugang: Schlüssel mit Befugnis <code>read</code></p>
 <p><strong>Parameter</strong></p>
 <table>
@@ -6550,6 +6693,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>404</td>
 <td>No such customer, or no such object, package or job of this customer (or client).</td>
 <td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>410</td>
+<td>The entries after this cursor were removed; resync, then ask from <code>trimmed_through</code>.</td>
+<td><code>application/json</code> object</td>
 </tr>
 <tr>
 <td>422</td>
@@ -7040,6 +7188,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>Why the file was refused.</td>
 </tr>
 <tr>
+<td><code>files[].warning</code></td>
+<td>string | null</td>
+<td>Why an accepted file is outside the formats the customer accepts, where its format scope only warns.</td>
+</tr>
+<tr>
 <td><code>files[].puid</code></td>
 <td>string | null</td>
 <td>The PRONOM ID found by the identification.</td>
@@ -7058,6 +7211,39 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>files[].object</code></td>
 <td><a href="#schema-objectid">ObjectId</a> | null</td>
 <td>The object written at commit.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="schema-formatscope">FormatScope<a class="headerlink" href="#schema-formatscope" title="Permanent link">&para;</a></h4>
+<p>Formats by PRONOM ID (<code>fmt/95</code>), MIME type (<code>image/jpeg</code>) or MIME family (<code>image/*</code>), in any case; they are stored in lower case. A file whose format was not identified is outside every list that is not empty.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accepted</code></td>
+<td>Liste von string</td>
+<td>The formats accepted at ingest; empty: every format.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>string</td>
+<td>What happens to a format outside the accepted ones. · Werte: <code>refuse</code>, <code>warn</code></td>
+</tr>
+<tr>
+<td><code>derived</code></td>
+<td>Liste von string</td>
+<td>The formats that get a web version and a thumbnail; empty: every format. The text is not affected.</td>
+</tr>
+<tr>
+<td><code>refuse_unidentified</code></td>
+<td>boolean</td>
+<td>Whether a file whose format was not identified (no PRONOM id, or UNKNOWN) and that no MIME entry names is refused in mode refuse; false lets it in with a warning. Left out: true.</td>
 </tr>
 </tbody>
 </table>

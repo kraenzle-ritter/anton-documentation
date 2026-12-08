@@ -4888,7 +4888,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/developer/extension-points/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-10-19</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -4948,8 +4948,10 @@ archives decide on that basis what counts as a backup. The rule is also in
 <code>CLAUDE.md</code>.</p>
 </div>
 <h2 id="media-conversions">Media conversions<a class="headerlink" href="#media-conversions" title="Permanent link">&para;</a></h2>
-<p>The standard conversions (<code>web</code>, <code>thumb</code>, <code>poster</code>) are in
-<code>config/conversions.php</code>. For anything different, a <strong>custom conversion script</strong>
+<p>The standard conversions (<code>web</code>, <code>thumb</code>, <code>poster</code>) are in the table of the
+package <code>kraenzle-ritter/media-conversions</code>, which Lotte uses too;
+<code>config/conversions.php</code> takes it over. A change to the table belongs in the
+package. For anything different, a <strong>custom conversion script</strong>
 can be stored: <code>media:conversions --conversion-script=…</code> reads it from the
 tenant's <code>scripts/</code> directory (<code>customers/{slug}/scripts/</code>). This allows an
 archive to run a normalisation that the core does not know about. The script

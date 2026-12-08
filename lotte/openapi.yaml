@@ -45,6 +45,8 @@ tags:
       have them checked, then commit (one OCFL object per accepted file) or
       discard. A package neither committed nor discarded is discarded after
       the retention time (default 7 days).
+  - name: Settings
+    description: What the client sets for its customer while Lotte runs; the format scope.
   - name: Jobs
     description: derive, ocr, verify and migrate over objects or a committed package, asynchronous, idempotent by key.
   - name: Changes
@@ -381,8 +383,12 @@ paths:
         sequence returned, or `since` when there is nothing new. Each entry is
         written in the same database transaction as the change it reports;
         entries become visible in sequence order, so a cursor never skips one.
-        No entry is ever changed or deleted. The feed is the customer's: every
-        client with `read` sees all of it.
+        No entry is ever changed. The feed is the customer's: every client with
+        `read` sees all of it. The cursor a client asks with is kept as how far
+        it has read: an entry is removed only once it is a year old and every
+        client with a `read` key has read past it. A cursor below the entries
+        removed answers 410 with `trimmed_through`; the client resyncs its
+        objects and goes on from there.
       security:
         - clientKey: [read]
       parameters:
@@ -404,6 +410,16 @@ paths:
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '410':
+          description: The entries after this cursor were removed; resync, then ask from `trimmed_through`.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, trimmed_through]
+                properties:
+                  message: {type: string}
+                  trimmed_through: {type: integer, description: The highest sequence removed.}
         '422': {$ref: '#/components/responses/Unprocessable'}
 
   /t/{tenant}/packages:
@@ -541,7 +557,10 @@ paths:
       description: >-
         Queues the checks on the customer's queue: virus check, delivered
         checksum, format policy (preingest and normalisation by the
-        customer's rules and the package's route), identification, format
+        customer's rules and the package's route), identification, the
+        customer's format scope (a format outside the accepted ones is
+        refused with the reason, or in mode `warn` accepted with a
+        `warning`; a route kept as delivered is only warned), format
         validation, consistency of extension, content and PRONOM ID, and
         characteristics. The package is `checking`, then `provisional` with
         a result per file (`accepted`, or `refused` with a reason). Asking
@@ -698,6 +717,56 @@ paths:
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
 
+  /t/{tenant}/format-scope:
+    parameters:
+      - $ref: '#/components/parameters/tenant'
+    get:
+      tags: [Settings]
+      operationId: format-scope.show
+      summary: The customer's format scope
+      description: >-
+        Which formats the customer accepts at ingest and which get
+        derivatives (anton#881). An empty list means every format.
+      security:
+        - clientKey: [settings]
+      responses:
+        '200':
+          description: The scope.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FormatScope'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Settings]
+      operationId: format-scope.update
+      summary: Set the customer's format scope
+      description: >-
+        Replaces the scope as a whole; a list left out is empty (every
+        format), a mode left out is `refuse`. It applies to packages checked
+        from now on. Derivatives missing, queued or failed of formats no
+        longer derived are forgotten: they count as neither missing nor
+        failed, and the feed reports nothing for them. Derivatives already
+        made are no longer served; the text stays.
+      security:
+        - clientKey: [settings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FormatScope'}
+      responses:
+        '200':
+          description: The scope as stored.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FormatScope'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+
 components:
   securitySchemes:
     clientKey:
@@ -708,7 +777,7 @@ components:
         (shown once) and valid for one customer only, as
         `Authorization: Bearer <key>`. The scopes named per operation are the
         abilities the key must carry: `read`, `ingest`, `jobs`, `withdraw`,
-        `metadata`.
+        `metadata`, `settings`.
 
   parameters:
     tenant:
@@ -973,10 +1042,23 @@ components:
               received: {type: integer, description: Bytes received.}
               status: {type: string, enum: [pending, accepted, refused]}
               reason: {type: [string, 'null'], description: Why the file was refused.}
+              warning: {type: [string, 'null'], description: 'Why an accepted file is outside the formats the customer accepts, where its format scope only warns.'}
               puid: {type: [string, 'null'], description: The PRONOM ID found by the identification.}
               mime_type: {type: [string, 'null']}
               normalized_name: {type: [string, 'null'], description: The name after a format policy rule changed the file.}
               object: {oneOf: [{$ref: '#/components/schemas/ObjectId'}, {type: 'null'}], description: The object written at commit.}
+    FormatScope:
+      type: object
+      description: >-
+        Formats by PRONOM ID (`fmt/95`), MIME type (`image/jpeg`) or MIME
+        family (`image/*`), in any case; they are stored in lower case. A file
+        whose format was not identified is outside every list that is not
+        empty.
+      properties:
+        accepted: {type: array, items: {type: string}, description: 'The formats accepted at ingest; empty: every format.'}
+        mode: {type: string, enum: [refuse, warn], description: 'What happens to a format outside the accepted ones.'}
+        derived: {type: array, items: {type: string}, description: 'The formats that get a web version and a thumbnail; empty: every format. The text is not affected.'}
+        refuse_unidentified: {type: boolean, description: 'Whether a file whose format was not identified (no PRONOM id, or UNKNOWN) and that no MIME entry names is refused in mode refuse; false lets it in with a warning. Left out: true.'}
     JobKind:
       type: string
       enum: [derive, ocr, verify, migrate]
