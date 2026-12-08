@@ -519,7 +519,7 @@ derive, ocr, verify and migrate over objects or a committed package, asynchronou
 
 #### `POST /t/{tenant}/jobs` {#op-jobs-store}
 
-**Create a job.** A job over objects or the objects of a committed package, run on the customer's queue in slices with progress and a result per object. `derive` makes missing derivatives and text (`options.conversion`, `options.retry_failed`); `ocr` makes text by OCR whether the customer has OCR on or not; `verify` checks fixity against the inventory and, with `options.ocfl`, validates each object with a second OCFL implementation — it adds no version, a finding is recorded as a failed fixity event; `migrate` applies one format policy rule (`options.rule`) and writes a new version only when the result passes the rule's verification, format validation and identification; `options.probe` only reports. Withdrawn objects are skipped. Every job ends with `job.finished` in the feed. The same `Idempotency-Key` again answers 200 with the job created the first time; a job that is over is never run again.
+**Create a job.** A job over objects or the objects of a committed package, run on the customer's queue in slices with progress and a result per object. `derive` makes missing derivatives and text (`options.conversion`, `options.retry_failed`); `ocr` makes text by OCR whether the customer has OCR on or not; `verify` checks fixity against the inventory and, with `options.ocfl`, validates each object with a second OCFL implementation — it adds no version, a finding is recorded as a failed fixity event; `migrate` applies one format policy rule (`options.rule`) and writes a new version only when the result passes the rule's verification, format validation and identification; `options.probe` only reports; `export` packs each object as a ZIP to fetch from `/jobs/{job}/exports/{object}` (`options.format`: `ocfl`, the object as it is, or `eark-aip`, an E-ARK AIP with one representation per master and the events as PREMIS). Withdrawn objects are skipped. Every job ends with `job.finished` in the feed. The same `Idempotency-Key` again answers 200 with the job created the first time; a job that is over is never run again.
 
 Access: key with ability `jobs`
 
@@ -541,7 +541,7 @@ Access: key with ability `jobs`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
-| 422 | The `Idempotency-Key` header is missing, or the request is invalid: an unknown kind, neither or both of objects and package, an object not of this customer, a package not committed by this client, an unknown rule or conversion. | `application/json` [ValidationError](#schema-validationerror) |
+| 422 | The `Idempotency-Key` header is missing, or the request is invalid: an unknown kind, neither or both of objects and package, an object not of this customer, a package not committed by this client, an unknown rule, conversion or format. | `application/json` [ValidationError](#schema-validationerror) |
 
 #### `GET /t/{tenant}/jobs/{job}` {#op-jobs-show}
 
@@ -561,6 +561,29 @@ Access: key with ability `jobs` or key with ability `read`
 | Status | Description | Body |
 |---|---|---|
 | 200 | The job. | `application/json` [Job](#schema-job) |
+| 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
+| 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
+| 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+
+#### `GET /t/{tenant}/jobs/{job}/exports/{object}` {#op-jobs-export}
+
+**The package of an object from an export job.** The ZIP the client's `export` job made of the object: the OCFL object as it is below a folder named by its UUID, or an E-ARK AIP below a folder named by its `OBJID` (`urn:uuid:…`). Its size and SHA-256 are in the job's result for the object. Kept for `export_retention_days` (7) after the job is over. Needs `jobs` or `read`; a client fetches from its own jobs only.
+
+Access: key with ability `jobs` or key with ability `read`
+
+**Parameters**
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| `tenant` | path | yes | string | The customer's slug, as listed in the server's tenants file. An unknown slug answers 404. |
+| `job` | path | yes | string (uuid) |  |
+| `object` | path | yes | string (uuid) |  |
+
+**Responses**
+
+| Status | Description | Body |
+|---|---|---|
+| 200 | The package. | `application/zip` |
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
@@ -771,7 +794,7 @@ Formats by PRONOM ID (`fmt/95`), MIME type (`image/jpeg`) or MIME family (`image
 
 #### JobKind {#schema-jobkind}
 
-string · Values: `derive`, `ocr`, `verify`, `migrate`
+string · Values: `derive`, `ocr`, `verify`, `migrate`, `export`
 
 #### JobState {#schema-jobstate}
 
@@ -791,6 +814,7 @@ string · Values: `queued`, `running`, `finished`, `failed`
 | `options.ocfl` | boolean | no | verify: also validate each object with a second OCFL implementation. |
 | `options.rule` | string | no | migrate: the format policy rule, e.g. `tiff_zip`. |
 | `options.probe` | boolean | no | migrate: run the rule on copies and report; change nothing. |
+| `options.format` | string | no | export: the OCFL object as it is (default) or an E-ARK AIP. · Values: `ocfl`, `eark-aip` |
 
 #### Job {#schema-job}
 

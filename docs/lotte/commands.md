@@ -303,6 +303,23 @@ php artisan lotte:ocr [--object [OBJECT]] [--package [PACKAGE]] [--queue] [--] <
 | `--queue` | hand the job to the customer's queue instead of running it here |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
+### `lotte:pack` {#lotte-pack}
+
+Pack objects for export, as OCFL objects or E-ARK AIPs
+
+```bash
+php artisan lotte:pack [--object [OBJECT]] [--package [PACKAGE]] [--format [FORMAT]] [--queue] [--] <tenant>
+```
+
+| Argument / Option | Beschreibung | Vorgabe |
+|---|---|---|
+| `<tenant>` |  |  |
+| `--object=…` | these objects (UUID or urn:uuid:…) |  |
+| `--package=…` | the committed objects of this package |  |
+| `--format=…` | ocfl or eark-aip | `ocfl` |
+| `--queue` | hand the job to the customer's queue instead of running it here |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
 ### `lotte:prune-changes` {#lotte-prune-changes}
 
 Remove old feed entries every reading client has read
@@ -316,6 +333,20 @@ php artisan lotte:prune-changes [--tenant [TENANT]] [--all] [--dry-run]
 | `--tenant=…` | only these customers |  |
 | `--all` | every customer |  |
 | `--dry-run` | say how many would go, remove nothing |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
+### `lotte:prune-exports` {#lotte-prune-exports}
+
+Remove the packages of old export jobs
+
+```bash
+php artisan lotte:prune-exports [--tenant [TENANT]] [--all]
+```
+
+| Argument / Option | Beschreibung | Vorgabe |
+|---|---|---|
+| `--tenant=…` | only these customers |  |
+| `--all` | every customer |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:prune-packages` {#lotte-prune-packages}
