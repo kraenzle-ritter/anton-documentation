@@ -319,10 +319,10 @@ php artisan lotte:prune-packages [--tenant [TENANT]] [--all]
 
 ### `lotte:purge` {#lotte-purge}
 
-Purge a withdrawn object's content for good (operator only; the rule when this is allowed is not decided yet)
+Purge a withdrawn object's content for good (operator only; 30 days after the withdrawal, on a ground with evidence)
 
 ```bash
-php artisan lotte:purge [--reason [REASON]] [--confirm] [--] <tenant> <object>
+php artisan lotte:purge [--reason [REASON]] [--ground [GROUND]] [--evidence [EVIDENCE]] [--now] [--confirm] [--] <tenant> <object>
 ```
 
 | Argument / option | Description | Default |
@@ -330,6 +330,9 @@ php artisan lotte:purge [--reason [REASON]] [--confirm] [--] <tenant> <object>
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `--reason=…` | why the content is purged (required) |  |
+| `--ground=…` | data-protection, court-order, misdelivery or retention-expired (required) |  |
+| `--evidence=…` | the written request or decision the purge rests on (required) |  |
+| `--now` | skip the 30 days after the withdrawal (data-protection and court-order only) |  |
 | `--confirm` | remove for real; without it only say what would be removed |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
@@ -388,6 +391,34 @@ php artisan lotte:tenant:init <tenant>
 | Argument / option | Description | Default |
 |---|---|---|
 | `<tenant>` | slug from the tenants file |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
+### `lotte:tenant:reset` {#lotte-tenant-reset}
+
+Bring a demo customer's database and folder back to its snapshot
+
+```bash
+php artisan lotte:tenant:reset [--from [FROM]] [--] <tenant>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` | a demo customer |  |
+| `--from=…` | the snapshot directory (required) |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
+### `lotte:tenant:snapshot` {#lotte-tenant-snapshot}
+
+Keep a demo customer's database and folder as its standard state
+
+```bash
+php artisan lotte:tenant:snapshot <tenant> <path>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` | a demo customer |  |
+| `<path>` | the snapshot directory; one there is replaced |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:verify` {#lotte-verify}
