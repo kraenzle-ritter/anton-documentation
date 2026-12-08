@@ -4,9 +4,17 @@ Nous développons en continu des paquets open source pour Anton et les publions 
 
 ## Paquets kraenzle-ritter
 
+### [kraenzle-ritter/format-validation](https://github.com/kraenzle-ritter/format-validation)
+
+Vérifie si un fichier est bien ce qu'il prétend être et s'il est intact : PDF avec qpdf et veraPDF, TIFF et autres images, audio et vidéo avec ffprobe, texte, CSV, XML, JSON, fichiers Office et OpenDocument. Détermine aussi des caractéristiques comme l'encodage des textes ou la durée et les codecs de l'audio et de la vidéo. Anton et Lotte, l'archive numérique d'Anton, vérifient ainsi les fichiers de la même manière.
+
 ### [kraenzle-ritter/markdown-to-xml](https://github.com/kraenzle-ritter/markdown-to-xml)
 
 Convertit du Markdown en XML pour les archives et les éditions : TEI, EAD 2002 et EAD3 à partir d'un seul analyseur, configurable par projet et extensible avec des notations propres. Anton l'utilise pour les notes et les transcriptions de ses exports TEI et EAD. Remplace markdown-to-tei et markdown-to-ead.
+
+### [kraenzle-ritter/media-conversions](https://github.com/kraenzle-ritter/media-conversions)
+
+Produit les copies de consultation et les vignettes à partir des masters : une table de conversions par groupe de formats (images, PDF, fichiers Office, vidéo, audio, texte), chaque exécution avec un délai maximal, le master seulement lu, le résultat vérifié avant de remplacer le précédent. Partagé par Anton et Lotte.
 
 ### [kraenzle-ritter/nara-risk](https://github.com/kraenzle-ritter/nara-risk)
 
@@ -23,6 +31,10 @@ Paquet pour l'enregistrement et la gestion de liens vers des fichiers et bases d
 ### [kraenzle-ritter/sipper](https://github.com/kraenzle-ritter/sipper)
 
 Analyseur de SIP (Submission Information Package) selon eCH-0160.
+
+### [kraenzle-ritter/text-extraction](https://github.com/kraenzle-ritter/text-extraction)
+
+Extrait le texte des masters, en UTF-8, pour la recherche plein texte : PDF par leur couche de texte (pdftotext), texte et CSV selon l'encodage enregistré, fichiers Office et OpenDocument par office2text, numérisations et images par OCR. Les mots coupés en fin de ligne sont recollés. Partagé par Anton et Lotte.
 
 ### [kraenzle-ritter/timelogger](https://github.com/kraenzle-ritter/timelogger)
 

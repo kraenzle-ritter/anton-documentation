@@ -4,9 +4,17 @@ Für Anton entwickeln wir kontinuierlich Open Source Pakete, die wir unter einer
 
 ## kraenzle-ritter Packages
 
+### [kraenzle-ritter/format-validation](https://github.com/kraenzle-ritter/format-validation)
+
+Prüft, ob eine Datei ist, was sie zu sein vorgibt, und ob sie unversehrt ist: PDF mit qpdf und veraPDF, TIFF und andere Bilder, Audio und Video mit ffprobe, Text, CSV, XML, JSON, Office- und OpenDocument-Dateien. Bestimmt dazu Merkmale wie Zeichenkodierung von Texten oder Dauer und Codecs von Audio und Video. Anton und Lotte, das Digitale Archiv zu Anton, prüfen damit gleich.
+
 ### [kraenzle-ritter/markdown-to-xml](https://github.com/kraenzle-ritter/markdown-to-xml)
 
 Konvertiert Markdown in XML für Archive und Editionen: TEI, EAD 2002 und EAD3 aus einem Parser, je Projekt einstellbar und um eigene Schreibweisen erweiterbar. Anton erzeugt damit die Notizen und Transkriptionen in seinen TEI- und EAD-Exporten. Ersetzt markdown-to-tei und markdown-to-ead.
+
+### [kraenzle-ritter/media-conversions](https://github.com/kraenzle-ritter/media-conversions)
+
+Erzeugt Nutzungskopien und Vorschaubilder aus den Mastern: eine Tabelle der Umwandlungen je Formatgruppe (Bilder, PDF, Office-Dateien, Video, Audio, Text), jeder Lauf mit Zeitgrenze, der Master wird nur gelesen, das Ergebnis vor dem Ersetzen geprüft. Gemeinsam genutzt von Anton und Lotte.
 
 ### [kraenzle-ritter/nara-risk](https://github.com/kraenzle-ritter/nara-risk)
 
@@ -23,6 +31,10 @@ Package für die Speicherung/Verwaltung von Links auf Authority Files/Databases 
 ### [kraenzle-ritter/sipper](https://github.com/kraenzle-ritter/sipper)
 
 SIP (Submission Information Package) Parser (eCH-0160).
+
+### [kraenzle-ritter/text-extraction](https://github.com/kraenzle-ritter/text-extraction)
+
+Holt den Text aus den Mastern, in UTF-8, für die Volltextsuche: PDF über die Textebene (pdftotext), Text und CSV nach der erfassten Kodierung, Office- und OpenDocument-Dateien über office2text, Scans und Bilder per OCR. Am Zeilenende getrennte Wörter werden wieder zusammengefügt. Gemeinsam genutzt von Anton und Lotte.
 
 ### [kraenzle-ritter/timelogger](https://github.com/kraenzle-ritter/timelogger)
 
