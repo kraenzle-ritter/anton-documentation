@@ -2417,7 +2417,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/lotte-anbindung/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/lotte-anbindung/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-05</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -2512,6 +2512,7 @@
 <li>Ein <strong>Paket wurde verworfen</strong>: Ein noch wartendes Medium gilt dann als abgelehnt.</li>
 </ul>
 <p>Der Betrieb lässt den Befehl jede Minute laufen, für jeden Mandanten an Lotte. Zwei Läufe für denselben Mandanten überschneiden sich nie; der zweite meldet das und endet. Bei einem Mandanten ohne Lotte und ohne Medien in Lotte tut der Befehl nichts.</p>
+<p>Lotte entfernt Einträge, die älter als ein Jahr sind und die alle Clients schon gelesen haben. Hat Anton so lange nicht gelesen, fehlen ihm Einträge: Lotte meldet das, statt sie stillschweigend zu überspringen. Anton gleicht dann jedes seiner Medien in Lotte mit dem Zustand dort ab (zurückgezogen, gelöscht, neue Version, Text, Ableitungen) und liest danach ab dem ersten noch vorhandenen Eintrag weiter. Der Abgleich läuft über die Queue, 200 Medien je Auftrag; das Anwendungsprotokoll hält fest, wann er angestossen wurde und was er bei welchem Medium geändert hat.</p>
 <h2 id="formate">Formatliste und Web-Fassung<a class="headerlink" href="#formate" title="Permanent link">&para;</a></h2>
 <p>Welche Formate das Archiv annimmt und welche eine Web-Fassung bekommen, stellt es in Anton ein: auf der Seite <a href="../formatliste/">Formatliste</a> die Liste und ob Dateien ausserhalb davon abgewiesen oder mit einem Hinweis angenommen werden, auf der Seite Format-Policy die Formate mit Web-Fassung. Lotte bekommt nach jeder Änderung eine Kopie davon und prüft neue Dateien danach. Mit <code>archive:push-format-scope</code> lässt sich die Kopie auch von Hand schicken, etwa nach dem Einrichten oder nach einem Update, das die vorgegebene Formatliste geändert hat.</p>
 <h2 id="metadaten-kopie">Metadaten-Kopie<a class="headerlink" href="#metadaten-kopie" title="Permanent link">&para;</a></h2>

@@ -29,7 +29,7 @@
     
     
       
-        <title>Testinstallation kr (Kränzle & Ritter Firmenarchiv) - Anton – Documentation</title>
+        <title>Installation kr (Kränzle & Ritter Firmenarchiv) - Anton – Documentation</title>
       
     
     
@@ -72,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#testinstallation-kr-kranzle-ritter-firmenarchiv" class="md-skip">
+        <a href="#installation-kr-kranzle-ritter-firmenarchiv" class="md-skip">
           Aller au contenu
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Testinstallation kr (Kränzle &amp; Ritter Firmenarchiv)
+              Installation kr (Kränzle &amp; Ritter Firmenarchiv)
             
           </span>
         </div>
@@ -2291,10 +2291,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#wiederherstellen-des-testarchivs" class="md-nav__link">
+  <a href="#wiederherstellen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wiederherstellen des Testarchivs
+        Wiederherstellen
       
     </span>
   </a>
@@ -2327,7 +2327,7 @@
                 
   
     <div class="page-meta">
-        <span class="page-meta__date">Last updated: 2026-07-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-08</span>
     </div>
   
   
@@ -2338,10 +2338,10 @@
   
 
 
-<h1 id="testinstallation-kr-kranzle-ritter-firmenarchiv">Testinstallation kr (Kränzle &amp; Ritter Firmenarchiv)<a class="headerlink" href="#testinstallation-kr-kranzle-ritter-firmenarchiv" title="Permanent link">&para;</a></h1>
-<p>Unter <a href="https://kr.anton.ch">https://kr.anton.ch</a> gibt es eine Testinstallation. Diese dient als Spielwiese. Die Daten der Testinstallation werden täglich zurückgesetzt.</p>
-<h2 id="wiederherstellen-des-testarchivs">Wiederherstellen des Testarchivs<a class="headerlink" href="#wiederherstellen-des-testarchivs" title="Permanent link">&para;</a></h2>
-<p>Das Testarchiv wird täglich mit <code>anton:reset</code> per cronjob wiederhergestellt.</p>
+<h1 id="installation-kr-kranzle-ritter-firmenarchiv">Installation kr (Kränzle &amp; Ritter Firmenarchiv)<a class="headerlink" href="#installation-kr-kranzle-ritter-firmenarchiv" title="Permanent link">&para;</a></h1>
+<p><a href="https://kr.anton.ch">https://kr.anton.ch</a> war früher das öffentliche Testarchiv von Anton. Heute ist das Demo-Archiv <a href="https://lemusa.anton.ch">https://lemusa.anton.ch</a>, die Zugänge dazu stehen auf <a href="https://www.anton.ch/#testing">anton.ch</a>. kr dient intern weiter als zweite Spielwiese; die Daten werden täglich zurückgesetzt. Die Demokonten <code>admin</code> und <code>editor</code> gibt es auf kr nicht mehr.</p>
+<h2 id="wiederherstellen">Wiederherstellen<a class="headerlink" href="#wiederherstellen" title="Permanent link">&para;</a></h2>
+<p>kr wird täglich mit <code>anton:reset</code> per cronjob wiederhergestellt.</p>
 <div class="highlight"><pre><span></span><code><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>path_to_anton<span class="p">;</span><span class="w"> </span><span class="se">\</span>
 php<span class="w"> </span>artisan<span class="w"> </span>anton:reset<span class="w"> </span>--env<span class="o">=</span><span class="s2">"kr"</span><span class="w"> </span><span class="se">\</span>
 --dump<span class="o">=</span><span class="s2">"{path_to_anton-customers}/kr/reset_db/reset.sql.gz"</span><span class="w"> </span><span class="se">\</span>

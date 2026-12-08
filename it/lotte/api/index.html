@@ -3868,7 +3868,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <h3 id="tag-jobs">Jobs<a class="headerlink" href="#tag-jobs" title="Permanent link">&para;</a></h3>
 <p>derive, ocr, verify and migrate over objects or a committed package, asynchronous, idempotent by key.</p>
 <h4 id="op-jobs-store"><code>POST /t/{tenant}/jobs</code><a class="headerlink" href="#op-jobs-store" title="Permanent link">&para;</a></h4>
-<p><strong>Create a job.</strong> A job over objects or the objects of a committed package, run on the customer's queue in slices with progress and a result per object. <code>derive</code> makes missing derivatives and text (<code>options.conversion</code>, <code>options.retry_failed</code>); <code>ocr</code> makes text by OCR whether the customer has OCR on or not; <code>verify</code> checks fixity against the inventory and, with <code>options.ocfl</code>, validates each object with a second OCFL implementation — it adds no version, a finding is recorded as a failed fixity event; <code>migrate</code> applies one format policy rule (<code>options.rule</code>) and writes a new version only when the result passes the rule's verification, format validation and identification; <code>options.probe</code> only reports. Withdrawn objects are skipped. Every job ends with <code>job.finished</code> in the feed. The same <code>Idempotency-Key</code> again answers 200 with the job created the first time; a job that is over is never run again.</p>
+<p><strong>Create a job.</strong> A job over objects or the objects of a committed package, run on the customer's queue in slices with progress and a result per object. <code>derive</code> makes missing derivatives and text (<code>options.conversion</code>, <code>options.retry_failed</code>); <code>ocr</code> makes text by OCR whether the customer has OCR on or not; <code>verify</code> checks fixity against the inventory and, with <code>options.ocfl</code>, validates each object with a second OCFL implementation — it adds no version, a finding is recorded as a failed fixity event; <code>migrate</code> applies one format policy rule (<code>options.rule</code>) and writes a new version only when the result passes the rule's verification, format validation and identification; <code>options.probe</code> only reports; <code>export</code> packs each object as a ZIP to fetch from <code>/jobs/{job}/exports/{object}</code> (<code>options.format</code>: <code>ocfl</code>, the object as it is, or <code>eark-aip</code>, an E-ARK AIP with one representation per master and the events as PREMIS). Withdrawn objects are skipped. Every job ends with <code>job.finished</code> in the feed. The same <code>Idempotency-Key</code> again answers 200 with the job created the first time; a job that is over is never run again.</p>
 <p>Zugang: Schlüssel mit Befugnis <code>jobs</code></p>
 <p><strong>Parameter</strong></p>
 <table>
@@ -3936,7 +3936,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tr>
 <tr>
 <td>422</td>
-<td>The <code>Idempotency-Key</code> header is missing, or the request is invalid: an unknown kind, neither or both of objects and package, an object not of this customer, a package not committed by this client, an unknown rule or conversion.</td>
+<td>The <code>Idempotency-Key</code> header is missing, or the request is invalid: an unknown kind, neither or both of objects and package, an object not of this customer, a package not committed by this client, an unknown rule, conversion or format.</td>
 <td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
 </tr>
 </tbody>
@@ -3986,6 +3986,76 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>200</td>
 <td>The job.</td>
 <td><code>application/json</code> <a href="#schema-job">Job</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-jobs-export"><code>GET /t/{tenant}/jobs/{job}/exports/{object}</code><a class="headerlink" href="#op-jobs-export" title="Permanent link">&para;</a></h4>
+<p><strong>The package of an object from an export job.</strong> The ZIP the client's <code>export</code> job made of the object: the OCFL object as it is below a folder named by its UUID, or an E-ARK AIP below a folder named by its <code>OBJID</code> (<code>urn:uuid:…</code>). Its size and SHA-256 are in the job's result for the object. Kept for <code>export_retention_days</code> (7) after the job is over. Needs <code>jobs</code> or <code>read</code>; a client fetches from its own jobs only.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>jobs</code> oder Schlüssel mit Befugnis <code>read</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The package.</td>
+<td><code>application/zip</code></td>
 </tr>
 <tr>
 <td>401</td>
@@ -4628,7 +4698,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tbody>
 </table>
 <h4 id="schema-jobkind">JobKind<a class="headerlink" href="#schema-jobkind" title="Permanent link">&para;</a></h4>
-<p>string · Werte: <code>derive</code>, <code>ocr</code>, <code>verify</code>, <code>migrate</code></p>
+<p>string · Werte: <code>derive</code>, <code>ocr</code>, <code>verify</code>, <code>migrate</code>, <code>export</code></p>
 <h4 id="schema-jobstate">JobState<a class="headerlink" href="#schema-jobstate" title="Permanent link">&para;</a></h4>
 <p>string · Werte: <code>queued</code>, <code>running</code>, <code>finished</code>, <code>failed</code></p>
 <h4 id="schema-jobrequest">JobRequest<a class="headerlink" href="#schema-jobrequest" title="Permanent link">&para;</a></h4>
@@ -4701,6 +4771,12 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>boolean</td>
 <td>nein</td>
 <td>migrate: run the rule on copies and report; change nothing.</td>
+</tr>
+<tr>
+<td><code>options.format</code></td>
+<td>string</td>
+<td>nein</td>
+<td>export: the OCFL object as it is (default) or an E-ARK AIP. · Werte: <code>ocfl</code>, <code>eark-aip</code></td>
 </tr>
 </tbody>
 </table>

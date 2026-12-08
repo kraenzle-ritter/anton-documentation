@@ -655,7 +655,11 @@ paths:
         fixity event; `migrate` applies one format policy rule
         (`options.rule`) and writes a new version only when the result passes
         the rule's verification, format validation and identification;
-        `options.probe` only reports. Withdrawn objects are skipped. Every job
+        `options.probe` only reports; `export` packs each object as a ZIP to
+        fetch from `/jobs/{job}/exports/{object}` (`options.format`: `ocfl`,
+        the object as it is, or `eark-aip`, an E-ARK AIP with one
+        representation per master and the events as PREMIS). Withdrawn
+        objects are skipped. Every job
         ends with `job.finished` in the feed. The same `Idempotency-Key` again
         answers 200 with the job created the first time; a job that is over is
         never run again.
@@ -687,7 +691,7 @@ paths:
             The `Idempotency-Key` header is missing, or the request is invalid:
             an unknown kind, neither or both of objects and package, an object
             not of this customer, a package not committed by this client, an
-            unknown rule or conversion.
+            unknown rule, conversion or format.
           content:
             application/json:
               schema: {$ref: '#/components/schemas/ValidationError'}
@@ -713,6 +717,41 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Job'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+  /t/{tenant}/jobs/{job}/exports/{object}:
+    parameters:
+      - $ref: '#/components/parameters/tenant'
+      - name: job
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: object
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      tags: [Jobs]
+      operationId: jobs.export
+      summary: The package of an object from an export job
+      description: >-
+        The ZIP the client's `export` job made of the object: the OCFL object
+        as it is below a folder named by its UUID, or an E-ARK AIP below a
+        folder named by its `OBJID` (`urn:uuid:…`). Its size and SHA-256 are
+        in the job's result for the object. Kept for
+        `export_retention_days` (7) after the job is over. Needs `jobs` or
+        `read`; a client fetches from its own jobs only.
+      security:
+        - clientKey: [jobs]
+        - clientKey: [read]
+      responses:
+        '200':
+          description: The package.
+          content:
+            application/zip:
+              schema: {type: string, format: binary}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
@@ -1061,7 +1100,7 @@ components:
         refuse_unidentified: {type: boolean, description: 'Whether a file whose format was not identified (no PRONOM id, or UNKNOWN) and that no MIME entry names is refused in mode refuse; false lets it in with a warning. Left out: true.'}
     JobKind:
       type: string
-      enum: [derive, ocr, verify, migrate]
+      enum: [derive, ocr, verify, migrate, export]
     JobState:
       type: string
       enum: [queued, running, finished, failed]
@@ -1087,6 +1126,7 @@ components:
             ocfl: {type: boolean, description: 'verify: also validate each object with a second OCFL implementation.'}
             rule: {type: string, description: 'migrate: the format policy rule, e.g. `tiff_zip`.'}
             probe: {type: boolean, description: 'migrate: run the rule on copies and report; change nothing.'}
+            format: {type: string, enum: [ocfl, eark-aip], description: 'export: the OCFL object as it is (default) or an E-ARK AIP.'}
     Job:
       type: object
       properties:

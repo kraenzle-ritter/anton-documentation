@@ -2501,10 +2501,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#lotte-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lotte:pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lotte-prune-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
         lotte:prune-changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lotte-prune-exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lotte:prune-exports
       
     </span>
   </a>
@@ -3385,6 +3407,51 @@
 </tr>
 </tbody>
 </table>
+<h3 id="lotte-pack"><code>lotte:pack</code><a class="headerlink" href="#lotte-pack" title="Permanent link">&para;</a></h3>
+<p>Pack objects for export, as OCFL objects or E-ARK AIPs</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:pack<span class="w"> </span><span class="o">[</span>--object<span class="w"> </span><span class="o">[</span>OBJECT<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--package<span class="w"> </span><span class="o">[</span>PACKAGE<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--format<span class="w"> </span><span class="o">[</span>FORMAT<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--queue<span class="o">]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span>&lt;tenant&gt;
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument / Option</th>
+<th>Beschreibung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;tenant&gt;</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--object=…</code></td>
+<td>these objects (UUID or urn:uuid:…)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--package=…</code></td>
+<td>the committed objects of this package</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--format=…</code></td>
+<td>ocfl or eark-aip</td>
+<td><code>ocfl</code></td>
+</tr>
+<tr>
+<td><code>--queue</code></td>
+<td>hand the job to the customer's queue instead of running it here</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--operator=…</code></td>
+<td>Who runs the command (else SUDO_USER, else the Unix user)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="lotte-prune-changes"><code>lotte:prune-changes</code><a class="headerlink" href="#lotte-prune-changes" title="Permanent link">&para;</a></h3>
 <p>Remove old feed entries every reading client has read</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:prune-changes<span class="w"> </span><span class="o">[</span>--tenant<span class="w"> </span><span class="o">[</span>TENANT<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--all<span class="o">]</span><span class="w"> </span><span class="o">[</span>--dry-run<span class="o">]</span>
@@ -3411,6 +3478,36 @@
 <tr>
 <td><code>--dry-run</code></td>
 <td>say how many would go, remove nothing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--operator=…</code></td>
+<td>Who runs the command (else SUDO_USER, else the Unix user)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lotte-prune-exports"><code>lotte:prune-exports</code><a class="headerlink" href="#lotte-prune-exports" title="Permanent link">&para;</a></h3>
+<p>Remove the packages of old export jobs</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:prune-exports<span class="w"> </span><span class="o">[</span>--tenant<span class="w"> </span><span class="o">[</span>TENANT<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--all<span class="o">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument / Option</th>
+<th>Beschreibung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--tenant=…</code></td>
+<td>only these customers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>every customer</td>
 <td></td>
 </tr>
 <tr>
