@@ -60,8 +60,10 @@ ohne den Standard anzufassen.
 
 ## Medien-Konversionen
 
-Die Standard-Konversionen (`web`, `thumb`, `poster`) stehen in
-`config/conversions.php`. Für Abweichendes lässt sich ein **eigenes
+Die Standard-Konversionen (`web`, `thumb`, `poster`) stehen in der Tabelle des
+Pakets `kraenzle-ritter/media-conversions`, das auch Lotte nutzt;
+`config/conversions.php` übernimmt sie. Eine Änderung an der Tabelle gehört ins
+Paket. Für Abweichendes lässt sich ein **eigenes
 Konversionsskript** hinterlegen: `media:conversions --conversion-script=…` liest
 es aus dem `scripts/`-Verzeichnis des Mandanten (`customers/{slug}/scripts/`).
 Damit kann ein Archiv etwa eine Normalisierung fahren, die der Kern nicht kennt.

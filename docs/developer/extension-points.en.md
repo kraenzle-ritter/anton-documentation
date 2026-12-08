@@ -58,8 +58,10 @@ inherit from the standard, override what differs.
 
 ## Media conversions
 
-The standard conversions (`web`, `thumb`, `poster`) are in
-`config/conversions.php`. For anything different, a **custom conversion script**
+The standard conversions (`web`, `thumb`, `poster`) are in the table of the
+package `kraenzle-ritter/media-conversions`, which Lotte uses too;
+`config/conversions.php` takes it over. A change to the table belongs in the
+package. For anything different, a **custom conversion script**
 can be stored: `media:conversions --conversion-script=…` reads it from the
 tenant's `scripts/` directory (`customers/{slug}/scripts/`). This allows an
 archive to run a normalisation that the core does not know about. The script
