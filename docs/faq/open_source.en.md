@@ -4,13 +4,9 @@ We continuously develop open source packages for Anton and publish them under an
 
 ## kraenzle-ritter packages
 
-### [kraenzle-ritter/markdown-to-ead](https://github.com/kraenzle-ritter/markdown-to-ead)
+### [kraenzle-ritter/markdown-to-xml](https://github.com/kraenzle-ritter/markdown-to-xml)
 
-Converts Markdown documents into the EAD (Encoded Archival Description) XML format. Allows Markdown fragments to be integrated into EAD finding aids.
-
-### [kraenzle-ritter/markdown-to-tei](https://github.com/kraenzle-ritter/markdown-to-tei)
-
-Converts Markdown fragments into the TEI (Text Encoding Initiative) XML format. Useful for digital scholarly editions and academic publications.
+Converts Markdown into XML for archives and editions: TEI, EAD 2002 and EAD3 from one parser, configurable per project and extensible with project-specific syntax. Anton uses it for the notes and transcriptions in its TEI and EAD exports. Replaces markdown-to-tei and markdown-to-ead.
 
 ### [kraenzle-ritter/nara-risk](https://github.com/kraenzle-ritter/nara-risk)
 
