@@ -383,8 +383,12 @@ paths:
         sequence returned, or `since` when there is nothing new. Each entry is
         written in the same database transaction as the change it reports;
         entries become visible in sequence order, so a cursor never skips one.
-        No entry is ever changed or deleted. The feed is the customer's: every
-        client with `read` sees all of it.
+        No entry is ever changed. The feed is the customer's: every client with
+        `read` sees all of it. The cursor a client asks with is kept as how far
+        it has read: an entry is removed only once it is a year old and every
+        client with a `read` key has read past it. A cursor below the entries
+        removed answers 410 with `trimmed_through`; the client resyncs its
+        objects and goes on from there.
       security:
         - clientKey: [read]
       parameters:
@@ -406,6 +410,16 @@ paths:
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '410':
+          description: The entries after this cursor were removed; resync, then ask from `trimmed_through`.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, trimmed_through]
+                properties:
+                  message: {type: string}
+                  trimmed_through: {type: integer, description: The highest sequence removed.}
         '422': {$ref: '#/components/responses/Unprocessable'}
 
   /t/{tenant}/packages:

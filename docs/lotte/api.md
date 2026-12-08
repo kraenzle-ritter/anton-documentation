@@ -571,7 +571,7 @@ The change feed, append-only, in a monotonic sequence.
 
 #### `GET /t/{tenant}/changes` {#op-changes}
 
-**The change feed after a cursor.** The entries after `since`, in sequence order, and `next`: the last sequence returned, or `since` when there is nothing new. Each entry is written in the same database transaction as the change it reports; entries become visible in sequence order, so a cursor never skips one. No entry is ever changed or deleted. The feed is the customer's: every client with `read` sees all of it.
+**The change feed after a cursor.** The entries after `since`, in sequence order, and `next`: the last sequence returned, or `since` when there is nothing new. Each entry is written in the same database transaction as the change it reports; entries become visible in sequence order, so a cursor never skips one. No entry is ever changed. The feed is the customer's: every client with `read` sees all of it. The cursor a client asks with is kept as how far it has read: an entry is removed only once it is a year old and every client with a `read` key has read past it. A cursor below the entries removed answers 410 with `trimmed_through`; the client resyncs its objects and goes on from there.
 
 Zugang: Schlüssel mit Befugnis `read`
 
@@ -591,6 +591,7 @@ Zugang: Schlüssel mit Befugnis `read`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+| 410 | The entries after this cursor were removed; resync, then ask from `trimmed_through`. | `application/json` object |
 | 422 | The request is invalid. | `application/json` [ValidationError](#schema-validationerror) |
 
 ### Monitoring {#tag-monitoring}
