@@ -5,7 +5,7 @@ Anton est une base de données archivistique en ligne, multilingue et conforme a
 ## Liens
 
 - Site du produit : [https://www.anton.ch](https://www.anton.ch)
-- Archives de test : [https://kr.anton.ch](https://kr.anton.ch) — un bac à sable pour essayer Anton ; les données sont réinitialisées chaque jour.
+- Archives de démonstration : [https://lemusa.anton.ch](https://lemusa.anton.ch) — les Archives nationales de Lemusa, archives nationales d’une île fictive, pour essayer Anton ; les données sont réinitialisées chaque jour. Les accès figurent sur [anton.ch](https://www.anton.ch/#testing).
 - Éditeur : [https://www.k-r.ch](https://www.k-r.ch)
 - Actualités : [https://kr.anton.ch/news](https://kr.anton.ch/news)
 - Blog : [https://www.k-r.ch/beitraege/](https://www.k-r.ch/beitraege/)

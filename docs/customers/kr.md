@@ -1,10 +1,10 @@
-# Testinstallation kr (Kränzle & Ritter Firmenarchiv)
+# Installation kr (Kränzle & Ritter Firmenarchiv)
 
-Unter [https://kr.anton.ch](https://kr.anton.ch) gibt es eine Testinstallation. Diese dient als Spielwiese. Die Daten der Testinstallation werden täglich zurückgesetzt.
+[https://kr.anton.ch](https://kr.anton.ch) war früher das öffentliche Testarchiv von Anton. Heute ist das Demo-Archiv [https://lemusa.anton.ch](https://lemusa.anton.ch), die Zugänge dazu stehen auf [anton.ch](https://www.anton.ch/#testing). kr dient intern weiter als zweite Spielwiese; die Daten werden täglich zurückgesetzt. Die Demokonten `admin` und `editor` gibt es auf kr nicht mehr.
 
-## Wiederherstellen des Testarchivs
+## Wiederherstellen
 
-Das Testarchiv wird täglich mit `anton:reset` per cronjob wiederhergestellt.
+kr wird täglich mit `anton:reset` per cronjob wiederhergestellt.
 
 ```bash
 1 2 * * * cd path_to_anton; \

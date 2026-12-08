@@ -5,7 +5,7 @@ Anton is a web-based, multilingual and standards-oriented archival database. Ant
 ## Links
 
 - Product website: [https://www.anton.ch](https://www.anton.ch)
-- Test archive: [https://kr.anton.ch](https://kr.anton.ch) — a sandbox for experimenting; the data is reset daily.
+- Demo archive: [https://lemusa.anton.ch](https://lemusa.anton.ch) — the Archives nationales de Lemusa, the national archive of a fictional island, for trying Anton out; the data is reset daily. The logins are on [anton.ch](https://www.anton.ch/#testing).
 - Vendor: [https://www.k-r.ch](https://www.k-r.ch)
 - News: [https://kr.anton.ch/news](https://kr.anton.ch/news)
 - Blog: [https://www.k-r.ch/beitraege/](https://www.k-r.ch/beitraege/)
