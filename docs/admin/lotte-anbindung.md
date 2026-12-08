@@ -61,6 +61,8 @@ Der Befehl liest die Einträge nach dem gemerkten Stand (`lotte_feed_cursor`) in
 
 Der Betrieb lässt den Befehl jede Minute laufen, für jeden Mandanten an Lotte. Zwei Läufe für denselben Mandanten überschneiden sich nie; der zweite meldet das und endet. Bei einem Mandanten ohne Lotte und ohne Medien in Lotte tut der Befehl nichts.
 
+Lotte entfernt Einträge, die älter als ein Jahr sind und die alle Clients schon gelesen haben. Hat Anton so lange nicht gelesen, fehlen ihm Einträge: Lotte meldet das, statt sie stillschweigend zu überspringen. Anton gleicht dann jedes seiner Medien in Lotte mit dem Zustand dort ab (zurückgezogen, gelöscht, neue Version, Text, Ableitungen) und liest danach ab dem ersten noch vorhandenen Eintrag weiter. Der Abgleich läuft über die Queue, 200 Medien je Auftrag; das Anwendungsprotokoll hält fest, wann er angestossen wurde und was er bei welchem Medium geändert hat.
+
 ## Formatliste und Web-Fassung {#formate}
 
 Welche Formate das Archiv annimmt und welche eine Web-Fassung bekommen, stellt es in Anton ein: auf der Seite [Formatliste](formatliste.md) die Liste und ob Dateien ausserhalb davon abgewiesen oder mit einem Hinweis angenommen werden, auf der Seite Format-Policy die Formate mit Web-Fassung. Lotte bekommt nach jeder Änderung eine Kopie davon und prüft neue Dateien danach. Mit `archive:push-format-scope` lässt sich die Kopie auch von Hand schicken, etwa nach dem Einrichten oder nach einem Update, das die vorgegebene Formatliste geändert hat.
