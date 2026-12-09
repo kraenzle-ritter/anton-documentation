@@ -8,7 +8,7 @@ ein. Die Kurzfassung: **Nativer Round-Trip und SQL-Dump sind Sicherungen, alles
 andere sind Publikations- und Austauschsichten.**
 
 !!! info "Stand"
-    Diese Matrix bildet den Stand vom **3. Dezember 2026** ab. Sie wird
+    Diese Matrix bildet den Stand vom **9. Dezember 2026** ab. Sie wird
     zusammen mit den Exportern gepflegt.
 
 ## Verfügbare Formate
@@ -211,6 +211,8 @@ geschrieben, und Umräumen im Magazin ist einer der häufigsten Gründe für ein
 Massen-Update. Die Update-Tabelle führt ihn als ID, der volle Export seit Version 0.123.0 als Pfad im Magazin («Raum 1 › Regal 3 › Fach 4»), bei flachen Standorten wie bisher als Name (anton#832). Wer die schmalere Datei
 nimmt, verliert also keine Information versehentlich, sondern begrenzt absichtlich
 den Wirkungsbereich; im Download-Dialog lässt sich das noch weiter einschränken.
+
+Die Ereignis-Spalten des vollen Exports führen Akteur:innen und Ort als ID (`creation_actors`, `creation_place` …). Seit Version 0.139.0 steht neben jeder dieser Spalten eine mit den Namen (`creation_actors_label`, `creation_place_label` …), in der Sprache der Oberfläche, mehrere durch «|» getrennt in der Reihenfolge der IDs (anton#908). Der Import übergeht die Namensspalten mit einem Hinweis.
 
 Die Update-Tabelle eines **mehrsprachigen** Archivs führt den Titel
 in je einer Spalte pro Inhaltssprache (`title_de`, `title_fr` …) statt in einer
