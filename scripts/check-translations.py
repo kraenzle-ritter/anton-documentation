@@ -57,7 +57,6 @@ LANGS = ("en", "fr", "it")
 # «43 %», obwohl der vorgesehene Umfang zu 95 % erfuellt ist. Eine Kennzahl, der
 # niemand glaubt, ist so gut wie keine.
 SCOPE = (
-    ("customers/", ()),                 # kundenspezifisch, nur Deutsch
     ("admin/", ("en",)),                # Technikpersonal
     ("developer/", ("en",)),
     ("api/", ("en",)),

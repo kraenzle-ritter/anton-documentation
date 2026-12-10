@@ -31,10 +31,9 @@ Bilder, Diagramme und andere Assets werden geteilt — die Pfade in den
 | `docs/faq/` | de, en, fr, it | Erste Anlaufstelle für Interessierte |
 | `docs/user/` | de, en, fr, it | Archivmitarbeitende in der Romandie und im Tessin |
 | `docs/admin/`, `docs/developer/`, `docs/api/`, `docs/lotte/` | de, en | Technikpersonal |
-| `docs/customers/` | de | Kundenspezifisch, nicht in der Navigation |
 
-Stand: der vorgesehene Umfang ist **vollständig** erfüllt — alles ausser
-`docs/customers/` liegt auf Deutsch und Englisch vor, Startseite, FAQ und
+Stand: der vorgesehene Umfang ist **vollständig** erfüllt — alles liegt auf
+Deutsch und Englisch vor, Startseite, FAQ und
 `docs/user/` zusätzlich auf Französisch und Italienisch. Nicht übersetzt sind
 `docs/user/settings.md` und `docs/user/uploads.md` — unfertige Stubs, die nicht
 in der Navigation stehen und darum auch nicht mitgezählt werden.
