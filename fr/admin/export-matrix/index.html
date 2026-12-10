@@ -2439,7 +2439,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/export-matrix/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/export-matrix/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-03</span>
+        <span class="page-meta__date">Last updated: 2026-12-09</span>
     </div>
   
   
@@ -2458,7 +2458,7 @@ ein. Die Kurzfassung: <strong>Nativer Round-Trip und SQL-Dump sind Sicherungen, 
 andere sind Publikations- und Austauschsichten.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Stand</p>
-<p>Diese Matrix bildet den Stand vom <strong>3. Dezember 2026</strong> ab. Sie wird
+<p>Diese Matrix bildet den Stand vom <strong>9. Dezember 2026</strong> ab. Sie wird
 zusammen mit den Exportern gepflegt.</p>
 </div>
 <h2 id="verfugbare-formate">Verfügbare Formate<a class="headerlink" href="#verfugbare-formate" title="Permanent link">&para;</a></h2>
@@ -3122,6 +3122,7 @@ geschrieben, und Umräumen im Magazin ist einer der häufigsten Gründe für ein
 Massen-Update. Die Update-Tabelle führt ihn als ID, der volle Export seit Version 0.123.0 als Pfad im Magazin («Raum 1 › Regal 3 › Fach 4»), bei flachen Standorten wie bisher als Name (anton#832). Wer die schmalere Datei
 nimmt, verliert also keine Information versehentlich, sondern begrenzt absichtlich
 den Wirkungsbereich; im Download-Dialog lässt sich das noch weiter einschränken.</p>
+<p>Die Ereignis-Spalten des vollen Exports führen Akteur:innen und Ort als ID (<code>creation_actors</code>, <code>creation_place</code> …). Seit Version 0.139.0 steht neben jeder dieser Spalten eine mit den Namen (<code>creation_actors_label</code>, <code>creation_place_label</code> …), in der Sprache der Oberfläche, mehrere durch «|» getrennt in der Reihenfolge der IDs (anton#908). Der Import übergeht die Namensspalten mit einem Hinweis.</p>
 <p>Die Update-Tabelle eines <strong>mehrsprachigen</strong> Archivs führt den Titel
 in je einer Spalte pro Inhaltssprache (<code>title_de</code>, <code>title_fr</code> …) statt in einer
 einzigen. Damit ist der Round-Trip auch mehrsprachig verlustfrei: Mit einer
