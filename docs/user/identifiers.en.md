@@ -67,6 +67,17 @@ code** field is an ordinary input field.
 When a record is [moved](hierarchy.md), the reference code remains unchanged. It
 has to be adjusted manually afterwards where necessary.
 
+### File names of the media
+
+Anton names the files of a record after its reference code and an image number, for example `kra_22_1_5-0001.tif`. When the reference code changes, Anton renames the files in the background; the image number stays. The events of the medium then show both the old and the new name.
+
+These stay unchanged:
+
+- files not named after the previous reference code
+- all files, if the archive keeps original names (setting `keep_original_filenames`)
+- masters in the digital archive or in the cloud (DIMAG, S3)
+- files that differ from their checksum or whose new name is already taken; the events give the reason
+
 ## Former reference code
 
 A separate **former reference code** field is available for superseded

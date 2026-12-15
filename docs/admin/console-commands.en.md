@@ -214,6 +214,15 @@ when a file is too large for the browser upload:
 php artisan media:add file.jpg --env=besenval --id=123
 ```
 
+**`media:check-names`**{#mediacheck-names} lists media whose file is not named after the reference code of their record. When someone changes a reference code, Anton renames the files itself; the command finds older deviations. `--fix` renames them after a confirmation and keeps the image numbers. Look through the list first and agree it with the archive: some names may come from an earlier rule for file names. Masters in the cloud or the digital archive are listed but not renamed.
+
+```bash
+php artisan media:check-names --env=besenval
+php artisan media:check-names --env=besenval --fix
+```
+
+**`media:rename`**{#mediarename} renames all media of an archive: after the reference code with `--to-identifier`, after the original file name with `--to-original`. `--dry-run` only shows the names. A full run with `--to-original` turns `keep_original_filenames` on, so that new media keep their names too.
+
 **`storage:audit`** checks local master files and SIP directories;
 `--clean-sips` and `--clean-masters` tidy up.
 
@@ -640,13 +649,14 @@ up to date with every change to the commands.
 |---|---|
 | `matomo` | Register this tenant with Matomo (site, user, token) and store analytics_id. Needs MATOMO_ADMI… |
 
-### media: (23)
+### media: (24)
 
 | Command | Description |
 |---|---|
 | `media:add` | Add a media file to an AntonObject |
 | `media:audit-orphan-folders` | Report (and optionally remove) media folders that no media row owns (#648). |
 | `media:check` | Check Media. level 1: Mediacount. Count media in Database and Filesystem. level 2: Media from … |
+| `media:check-names` | List media whose file name does not match the identifier of their record, and rename them with… |
 | `media:checksum` | Compute SHA-512 for media without one, verifying each file against its stored MD5 (#574) |
 | `media:conversions` | Create media conversions. The select options are exclusive. If you do not specify a conversion… |
 | `media:count-pdf-pages` | Count PDF pages per fonds using pdfinfo. Shows page count statistics grouped by fonds (Bestand). |

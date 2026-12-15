@@ -67,6 +67,17 @@ champ de saisie ordinaire.
 Lors du [déplacement](hierarchy.md) d'une notice, la cote reste inchangée. Elle
 doit le cas échéant être adaptée manuellement par la suite.
 
+### Noms des fichiers médias
+
+Anton nomme les fichiers d'une notice d'après sa cote et un numéro d'image, par exemple `kra_22_1_5-0001.tif`. Quand la cote change, Anton renomme les fichiers en arrière-plan ; le numéro d'image reste. Les événements du média indiquent ensuite l'ancien et le nouveau nom.
+
+Restent inchangés :
+
+- les fichiers qui ne sont pas nommés d'après la cote précédente
+- tous les fichiers, si l'archive conserve les noms d'origine (paramètre `keep_original_filenames`)
+- les masters dans les archives numériques ou dans le cloud (DIMAG, S3)
+- les fichiers qui diffèrent de leur somme de contrôle ou dont le nouveau nom est déjà pris ; les événements en donnent la raison
+
 ## Ancienne cote
 
 Pour les cotes et références de dossier abandonnées, un champ propre

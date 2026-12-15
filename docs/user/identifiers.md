@@ -65,6 +65,17 @@ Die automatisch vergebene Signatur lässt sich überschreiben — das Feld
 Beim [Verschieben](hierarchy.md) eines Datensatzes bleibt die Signatur
 unverändert. Sie ist danach gegebenenfalls von Hand anzupassen.
 
+### Dateinamen der Medien
+
+Anton benennt die Dateien eines Datensatzes nach seiner Signatur und einer Bildnummer, etwa `kra_22_1_5-0001.tif`. Ändert sich die Signatur, benennt Anton die Dateien im Hintergrund um; die Bildnummer bleibt. Die Ereignisse des Mediums nennen danach den alten und den neuen Namen.
+
+Unverändert bleiben:
+
+- Dateien, die nicht nach der bisherigen Signatur heissen
+- alle Dateien, wenn das Archiv Originalnamen behält (Einstellung `keep_original_filenames`)
+- Master im Digitalen Archiv oder in der Cloud (DIMAG, S3)
+- Dateien, die von ihrer Prüfsumme abweichen oder deren neuer Name schon vergeben ist; der Grund steht in den Ereignissen
+
 ## Altsignatur
 
 Für abgelöste Signaturen und Aktenzeichen steht das eigene Feld

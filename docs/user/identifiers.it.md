@@ -67,6 +67,17 @@ La segnatura attribuita automaticamente può essere sovrascritta — il campo
 Con lo [spostamento](hierarchy.md) di una scheda la segnatura resta invariata.
 Se necessario va adattata manualmente in seguito.
 
+### Nomi dei file multimediali
+
+Anton nomina i file di una scheda in base alla segnatura e a un numero d'immagine, per esempio `kra_22_1_5-0001.tif`. Se la segnatura cambia, Anton rinomina i file in background; il numero d'immagine resta. Gli eventi del medium indicano poi il vecchio e il nuovo nome.
+
+Restano invariati:
+
+- i file che non portano il nome della segnatura precedente
+- tutti i file, se l'archivio conserva i nomi originali (impostazione `keep_original_filenames`)
+- i master nell'archivio digitale o nel cloud (DIMAG, S3)
+- i file che differiscono dalla loro somma di controllo o il cui nuovo nome è già occupato; gli eventi ne indicano il motivo
+
 ## Vecchia segnatura
 
 Per le segnature e i numeri di protocollo superati è disponibile il campo
