@@ -619,6 +619,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Modifier une cote à la main">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#noms-des-fichiers-medias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noms des fichiers médias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2454,6 +2471,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Modifier une cote à la main">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#noms-des-fichiers-medias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noms des fichiers médias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2484,7 +2518,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/identifiers/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/identifiers/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/identifiers/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-09-21</span>
+        <span class="page-meta__date">Last updated: 2026-12-15</span>
     </div>
   
   
@@ -2614,6 +2648,15 @@ n'est délibérément pas bloquant, car les doublons existent dans la pratique.<
 </div>
 <p>Lors du <a href="../hierarchy/">déplacement</a> d'une notice, la cote reste inchangée. Elle
 doit le cas échéant être adaptée manuellement par la suite.</p>
+<h3 id="noms-des-fichiers-medias">Noms des fichiers médias<a class="headerlink" href="#noms-des-fichiers-medias" title="Permanent link">&para;</a></h3>
+<p>Anton nomme les fichiers d'une notice d'après sa cote et un numéro d'image, par exemple <code>kra_22_1_5-0001.tif</code>. Quand la cote change, Anton renomme les fichiers en arrière-plan ; le numéro d'image reste. Les événements du média indiquent ensuite l'ancien et le nouveau nom.</p>
+<p>Restent inchangés :</p>
+<ul>
+<li>les fichiers qui ne sont pas nommés d'après la cote précédente</li>
+<li>tous les fichiers, si l'archive conserve les noms d'origine (paramètre <code>keep_original_filenames</code>)</li>
+<li>les masters dans les archives numériques ou dans le cloud (DIMAG, S3)</li>
+<li>les fichiers qui diffèrent de leur somme de contrôle ou dont le nouveau nom est déjà pris ; les événements en donnent la raison</li>
+</ul>
 <h2 id="ancienne-cote">Ancienne cote<a class="headerlink" href="#ancienne-cote" title="Permanent link">&para;</a></h2>
 <p>Pour les cotes et références de dossier abandonnées, un champ propre
 <strong>ancienne cote</strong> est disponible. Il est pris en compte par la

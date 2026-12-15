@@ -2485,10 +2485,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-23" class="md-nav__link">
+  <a href="#media-24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (23)
+        media: (24)
       
     </span>
   </a>
@@ -2572,7 +2572,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-05</span>
+        <span class="page-meta__date">Last updated: 2026-12-15</span>
     </div>
   
   
@@ -2780,6 +2780,11 @@ mehr antwortet.</p>
 nützlich, wenn eine Datei zu gross für den Browser-Upload ist:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:add<span class="w"> </span>file.jpg<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--id<span class="o">=</span><span class="m">123</span>
 </code></pre></div>
+<p><strong id="mediacheck-names"><code>media:check-names</code></strong> listet Medien, deren Datei nicht nach der Signatur ihres Datensatzes heisst. Ändert jemand eine Signatur, benennt Anton die Dateien selbst um; der Befehl findet ältere Abweichungen. <code>--fix</code> benennt sie nach einer Rückfrage um und behält die Bildnummern. Vorher die Liste durchsehen und mit dem Archiv absprechen: Ein Teil kann aus einer früheren Schreibregel für Dateinamen stammen. Master in der Cloud oder im Digitalen Archiv werden gelistet, aber nicht umbenannt.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval
+php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--fix
+</code></pre></div>
+<p><strong id="mediarename"><code>media:rename</code></strong> benennt alle Medien eines Archivs um: mit <code>--to-identifier</code> nach der Signatur, mit <code>--to-original</code> nach dem ursprünglichen Dateinamen. <code>--dry-run</code> zeigt die Namen nur an. Ein voller Lauf mit <code>--to-original</code> schaltet <code>keep_original_filenames</code> ein, damit auch neue Medien ihren Namen behalten.</p>
 <p><strong><code>storage:audit</code></strong> prüft lokale Masterdateien und SIP-Verzeichnisse;
 <code>--clean-sips</code> und <code>--clean-masters</code> räumen auf.</p>
 <p><strong id="format-policylist"><code>format-policy:list</code></strong> zeigt die Format-Regeln, die Anton
@@ -3510,7 +3515,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
-<h3 id="media-23">media: (23)<a class="headerlink" href="#media-23" title="Permanent link">&para;</a></h3>
+<h3 id="media-24">media: (24)<a class="headerlink" href="#media-24" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3530,6 +3535,10 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>media:check</code></td>
 <td>Check Media. level 1: Mediacount. Count media in Database and Filesystem. level 2: Media from …</td>
+</tr>
+<tr>
+<td><code>media:check-names</code></td>
+<td>List media whose file name does not match the identifier of their record, and rename them with…</td>
 </tr>
 <tr>
 <td><code>media:checksum</code></td>

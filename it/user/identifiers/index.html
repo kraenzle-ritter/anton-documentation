@@ -619,6 +619,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Modificare le segnature a mano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nomi-dei-file-multimediali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nomi dei file multimediali
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2454,6 +2471,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Modificare le segnature a mano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nomi-dei-file-multimediali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nomi dei file multimediali
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2484,7 +2518,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/user/identifiers/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/identifiers/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/identifiers/" hreflang="fr" lang="fr">Français</a><span class="page-meta__lang page-meta__lang--current" lang="it">Italiano</span></span>
-        <span class="page-meta__date">Last updated: 2026-09-21</span>
+        <span class="page-meta__date">Last updated: 2026-12-15</span>
     </div>
   
   
@@ -2614,6 +2648,15 @@ deliberatamente bloccante, poiché nella pratica i doppioni esistono.</p>
 </div>
 <p>Con lo <a href="../hierarchy/">spostamento</a> di una scheda la segnatura resta invariata.
 Se necessario va adattata manualmente in seguito.</p>
+<h3 id="nomi-dei-file-multimediali">Nomi dei file multimediali<a class="headerlink" href="#nomi-dei-file-multimediali" title="Permanent link">&para;</a></h3>
+<p>Anton nomina i file di una scheda in base alla segnatura e a un numero d'immagine, per esempio <code>kra_22_1_5-0001.tif</code>. Se la segnatura cambia, Anton rinomina i file in background; il numero d'immagine resta. Gli eventi del medium indicano poi il vecchio e il nuovo nome.</p>
+<p>Restano invariati:</p>
+<ul>
+<li>i file che non portano il nome della segnatura precedente</li>
+<li>tutti i file, se l'archivio conserva i nomi originali (impostazione <code>keep_original_filenames</code>)</li>
+<li>i master nell'archivio digitale o nel cloud (DIMAG, S3)</li>
+<li>i file che differiscono dalla loro somma di controllo o il cui nuovo nome è già occupato; gli eventi ne indicano il motivo</li>
+</ul>
 <h2 id="vecchia-segnatura">Vecchia segnatura<a class="headerlink" href="#vecchia-segnatura" title="Permanent link">&para;</a></h2>
 <p>Per le segnature e i numeri di protocollo superati è disponibile il campo
 apposito <strong>vecchia segnatura</strong>. Viene incluso nella

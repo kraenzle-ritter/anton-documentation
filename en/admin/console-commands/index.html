@@ -4136,10 +4136,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-23" class="md-nav__link">
+  <a href="#media-24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (23)
+        media: (24)
       
     </span>
   </a>
@@ -5201,10 +5201,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-23" class="md-nav__link">
+  <a href="#media-24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (23)
+        media: (24)
       
     </span>
   </a>
@@ -5288,7 +5288,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-05</span>
+        <span class="page-meta__date">Last updated: 2026-12-15</span>
     </div>
   
   
@@ -5493,6 +5493,11 @@ answers.</p>
 when a file is too large for the browser upload:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:add<span class="w"> </span>file.jpg<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--id<span class="o">=</span><span class="m">123</span>
 </code></pre></div>
+<p><strong id="mediacheck-names"><code>media:check-names</code></strong> lists media whose file is not named after the reference code of their record. When someone changes a reference code, Anton renames the files itself; the command finds older deviations. <code>--fix</code> renames them after a confirmation and keeps the image numbers. Look through the list first and agree it with the archive: some names may come from an earlier rule for file names. Masters in the cloud or the digital archive are listed but not renamed.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval
+php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--fix
+</code></pre></div>
+<p><strong id="mediarename"><code>media:rename</code></strong> renames all media of an archive: after the reference code with <code>--to-identifier</code>, after the original file name with <code>--to-original</code>. <code>--dry-run</code> only shows the names. A full run with <code>--to-original</code> turns <code>keep_original_filenames</code> on, so that new media keep their names too.</p>
 <p><strong><code>storage:audit</code></strong> checks local master files and SIP directories;
 <code>--clean-sips</code> and <code>--clean-masters</code> tidy up.</p>
 <p><strong id="format-policylist"><code>format-policy:list</code></strong> shows the format rules Anton
@@ -6218,7 +6223,7 @@ up to date with every change to the commands.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="media-23">media: (23)<a class="headerlink" href="#media-23" title="Permanent link">&para;</a></h3>
+<h3 id="media-24">media: (24)<a class="headerlink" href="#media-24" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6238,6 +6243,10 @@ up to date with every change to the commands.</p>
 <tr>
 <td><code>media:check</code></td>
 <td>Check Media. level 1: Mediacount. Count media in Database and Filesystem. level 2: Media from …</td>
+</tr>
+<tr>
+<td><code>media:check-names</code></td>
+<td>List media whose file name does not match the identifier of their record, and rename them with…</td>
 </tr>
 <tr>
 <td><code>media:checksum</code></td>

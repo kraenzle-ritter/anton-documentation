@@ -619,6 +619,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Changing reference codes by hand">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-names-of-the-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names of the media
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4850,6 +4867,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Changing reference codes by hand">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-names-of-the-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names of the media
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4880,7 +4914,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/identifiers/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/identifiers/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/identifiers/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-09-21</span>
+        <span class="page-meta__date">Last updated: 2026-12-15</span>
     </div>
   
   
@@ -5010,6 +5044,15 @@ notice is deliberately non-blocking, because duplicates do occur in practice.</p
 </div>
 <p>When a record is <a href="../hierarchy/">moved</a>, the reference code remains unchanged. It
 has to be adjusted manually afterwards where necessary.</p>
+<h3 id="file-names-of-the-media">File names of the media<a class="headerlink" href="#file-names-of-the-media" title="Permanent link">&para;</a></h3>
+<p>Anton names the files of a record after its reference code and an image number, for example <code>kra_22_1_5-0001.tif</code>. When the reference code changes, Anton renames the files in the background; the image number stays. The events of the medium then show both the old and the new name.</p>
+<p>These stay unchanged:</p>
+<ul>
+<li>files not named after the previous reference code</li>
+<li>all files, if the archive keeps original names (setting <code>keep_original_filenames</code>)</li>
+<li>masters in the digital archive or in the cloud (DIMAG, S3)</li>
+<li>files that differ from their checksum or whose new name is already taken; the events give the reason</li>
+</ul>
 <h2 id="former-reference-code">Former reference code<a class="headerlink" href="#former-reference-code" title="Permanent link">&para;</a></h2>
 <p>A separate <strong>former reference code</strong> field is available for superseded
 reference codes and file numbers. It is included in the
