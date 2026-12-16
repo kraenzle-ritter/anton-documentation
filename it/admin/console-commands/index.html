@@ -2485,10 +2485,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-24" class="md-nav__link">
+  <a href="#media-25" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (24)
+        media: (25)
       
     </span>
   </a>
@@ -2572,7 +2572,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-15</span>
+        <span class="page-meta__date">Last updated: 2026-12-16</span>
     </div>
   
   
@@ -2812,7 +2812,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>media:migrate<span cla
     --ids=               Nur diese Medien
     --collection=        Nur Medien dieser Sammlung
     --filename-pattern=  Nur Dateinamen wie dieses Muster, z. B. %.tif
-    --limit=             Höchstens so viele Medien
+    --limit=             Höchstens so viele Medien, auf die die Regel zutrifft
     --discard-original   Original verwerfen statt behalten (nur Regeln, die es
                          ersetzen dürfen, z. B. tiff_zip)
     --probe              Die Regel an Kopien der Master ausprobieren, je Medium
@@ -2857,6 +2857,27 @@ Zeilen als CSV ab.</p>
 <li>Bis zum nächsten Sicherungslauf passt kein Sicherungsstand zur neuen
   Prüfsumme; <code>media:repair</code> hätte für diese Medien bis dahin keinen Ersatz.</li>
 </ul>
+<p><strong id="mediareplace"><code>media:replace</code></strong> tauscht Master gegen Dateien, die ausserhalb von Anton entstanden sind: neu gepackte TIFF, berichtigte Metadaten, eine gedrehte Seite. Das Medium behält ID, Namen und Datensatz; Grösse, Prüfsummen und technische Merkmale führt Anton nach.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:replace<span class="w"> </span>--env<span class="o">=</span>gosteli<span class="w"> </span>--list<span class="o">=</span>/pfad/liste.csv<span class="w"> </span>--reason<span class="o">=</span><span class="s2">"Rechtevermerk berichtigt"</span><span class="w"> </span>--report<span class="o">=</span>/tmp/bericht.csv
+php<span class="w"> </span>artisan<span class="w"> </span>media:replace<span class="w"> </span>--env<span class="o">=</span>gosteli<span class="w"> </span>--list<span class="o">=</span>/pfad/liste.csv<span class="w"> </span>--reason<span class="o">=</span><span class="s2">"Rechtevermerk berichtigt"</span><span class="w"> </span>--agreement<span class="o">=</span><span class="s2">"Mail vom 02.11.2026"</span><span class="w"> </span>--by<span class="o">=</span><span class="s2">"Name der Person"</span><span class="w"> </span>--write
+</code></pre></div>
+<p>Die Liste ist eine CSV-Datei mit Kopfzeile. <code>master_checksum</code> ist die Prüfsumme (MD5 oder SHA-512) des Masters, aus dem die neue Datei entstanden ist:</p>
+<div class="highlight"><pre><span></span><code>media_id,file,master_checksum
+7630,neu/agof_110-fs-1346-0001.tif,9e107d9d372bb6826bd81d3542a419d6
+</code></pre></div>
+<p>Ohne <code>--write</code> prüft der Befehl nur. Er lehnt eine Datei ab, wenn sie aus einem anderen Master entstanden ist, ein anderes Format hat, die Viren- oder Formatprüfung nicht besteht oder andere Pixel zeigt (bei Ton und Video: andere Spuren). Auch ein Master, der nicht zu seiner Prüfsumme passt, bleibt unberührt. Der Bericht nennt je Medium, welche eingebetteten Metadaten dazukommen, wegfallen oder anders lauten.</p>
+<div class="highlight"><pre><span></span><code>    --list=              Die Liste (Pflicht)
+    --reason=            Grund des Austauschs (Pflicht); steht in jedem Ereignis
+    --pixels-changed     Das Bild soll anders aussehen, etwa nach dem Drehen;
+                         die Ansichtsbilder entstehen neu
+    --discard-original   Den alten Master verwerfen statt behalten; nicht
+                         zusammen mit --pixels-changed
+    --report=            Bericht als CSV schreiben
+    --agreement=         Mit --write: wo die Vereinbarung festgehalten ist
+    --by=                Mit --write: wer den Lauf auslöst
+    --write              Austauschen (ohne: nur prüfen)
+</code></pre></div>
+<p><code>--write</code> verlangt wie <a href="#mediamigrate"><code>media:migrate</code></a> eine Grundlage: den Erhaltungsauftrag oder eine Vereinbarung. Der alte Master bleibt als <a href="../preservation/#behaltene-originale">behaltene Fassung</a>. Am Medium steht danach das Ereignis «Datei ausgetauscht» mit Grund, Person, beiden Prüfsummen und den geänderten Metadaten, auch im PREMIS-Export. Ein abgebrochener Lauf lässt sich mit derselben Liste wiederholen. Master in DIMAG, S3 oder im Digitalen Archiv tauscht der Befehl nicht aus.</p>
 <p><strong id="mediaregister-originals"><code>media:register-originals</code></strong> trägt Originale nach,
 die schon vor Version 0.105 in den Ordnern <code>original/</code> lagen, und führt sie als
 <a href="../preservation/#behaltene-originale">behaltene Originale</a>. Ohne <code>--write</code> nennt
@@ -3515,7 +3536,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
-<h3 id="media-24">media: (24)<a class="headerlink" href="#media-24" title="Permanent link">&para;</a></h3>
+<h3 id="media-25">media: (25)<a class="headerlink" href="#media-25" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3587,6 +3608,10 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>media:repair</code></td>
 <td>Replace media that failed the integrity check with a verified copy from the local backup (#590)</td>
+</tr>
+<tr>
+<td><code>media:replace</code></td>
+<td>Replace masters by files made outside Anton, after a list, keeping references and evidence (#5…</td>
 </tr>
 <tr>
 <td><code>media:set-to-private</code></td>

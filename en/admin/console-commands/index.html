@@ -4136,10 +4136,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-24" class="md-nav__link">
+  <a href="#media-25" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (24)
+        media: (25)
       
     </span>
   </a>
@@ -5201,10 +5201,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#media-24" class="md-nav__link">
+  <a href="#media-25" class="md-nav__link">
     <span class="md-ellipsis">
       
-        media: (24)
+        media: (25)
       
     </span>
   </a>
@@ -5288,7 +5288,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-15</span>
+        <span class="page-meta__date">Last updated: 2026-12-16</span>
     </div>
   
   
@@ -5525,7 +5525,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>media:migrate<span cla
     --ids=               Only these media
     --collection=        Only media of this collection
     --filename-pattern=  Only file names like this pattern, e.g. %.tif
-    --limit=             At most this many media
+    --limit=             At most this many media the rule applies to
     --discard-original   Discard the original instead of keeping it (only rules
                          that may replace it, e.g. tiff_zip)
     --probe              Try the rule on copies of the masters, report per
@@ -5568,6 +5568,27 @@ unchanged. <code>--report=&lt;file&gt;</code> stores the same lines as CSV.</p>
 <li>Until the next backup run, no backup snapshot matches the new checksum;
   <code>media:repair</code> would have no replacement for these media until then.</li>
 </ul>
+<p><strong id="mediareplace"><code>media:replace</code></strong> replaces masters by files made outside Anton: repacked TIFFs, corrected metadata, a page turned. The medium keeps its ID, name and record; Anton updates size, checksums and technical characteristics.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:replace<span class="w"> </span>--env<span class="o">=</span>gosteli<span class="w"> </span>--list<span class="o">=</span>/path/list.csv<span class="w"> </span>--reason<span class="o">=</span><span class="s2">"Copyright note corrected"</span><span class="w"> </span>--report<span class="o">=</span>/tmp/report.csv
+php<span class="w"> </span>artisan<span class="w"> </span>media:replace<span class="w"> </span>--env<span class="o">=</span>gosteli<span class="w"> </span>--list<span class="o">=</span>/path/list.csv<span class="w"> </span>--reason<span class="o">=</span><span class="s2">"Copyright note corrected"</span><span class="w"> </span>--agreement<span class="o">=</span><span class="s2">"Mail of 02.11.2026"</span><span class="w"> </span>--by<span class="o">=</span><span class="s2">"Name of the person"</span><span class="w"> </span>--write
+</code></pre></div>
+<p>The list is a CSV file with a header. <code>master_checksum</code> is the checksum (MD5 or SHA-512) of the master the new file was made from:</p>
+<div class="highlight"><pre><span></span><code>media_id,file,master_checksum
+7630,new/agof_110-fs-1346-0001.tif,9e107d9d372bb6826bd81d3542a419d6
+</code></pre></div>
+<p>Without <code>--write</code> the command only checks. It refuses a file that was made from another master, has another format, fails the virus or format check, or shows other pixels (audio and video: other streams). A master that does not match its own checksum is left alone as well. The report names, per medium, which embedded metadata are added, removed or read differently.</p>
+<div class="highlight"><pre><span></span><code>    --list=              The list (required)
+    --reason=            Why the files are replaced (required); stands in every event
+    --pixels-changed     The picture is meant to look different, e.g. turned;
+                         the access copies are made anew
+    --discard-original   Discard the old master instead of keeping it; not
+                         together with --pixels-changed
+    --report=            Write the report as CSV
+    --agreement=         With --write: where the agreement is recorded
+    --by=                With --write: who sets the run off
+    --write              Replace (without: only check)
+</code></pre></div>
+<p><code>--write</code> needs a ground, as <a href="#mediamigrate"><code>media:migrate</code></a> does: the preservation mandate or an agreement. The old master stays as a <a href="../preservation/#behaltene-originale">kept version</a>. The medium then shows the event «File replaced» with reason, person, both checksums and the changed metadata, also in the PREMIS export. A run that broke off can be repeated with the same list. Masters in DIMAG, S3 or the Digital Archive are not replaced.</p>
 <p><strong id="mediaregister-originals"><code>media:register-originals</code></strong> registers originals
 that already lay in <code>original/</code> folders before version 0.105, as
 <a href="../preservation/#behaltene-originale">kept originals</a>. Without <code>--write</code> it only
@@ -6223,7 +6244,7 @@ up to date with every change to the commands.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="media-24">media: (24)<a class="headerlink" href="#media-24" title="Permanent link">&para;</a></h3>
+<h3 id="media-25">media: (25)<a class="headerlink" href="#media-25" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6295,6 +6316,10 @@ up to date with every change to the commands.</p>
 <tr>
 <td><code>media:repair</code></td>
 <td>Replace media that failed the integrity check with a verified copy from the local backup (#590)</td>
+</tr>
+<tr>
+<td><code>media:replace</code></td>
+<td>Replace masters by files made outside Anton, after a list, keeping references and evidence (#5…</td>
 </tr>
 <tr>
 <td><code>media:set-to-private</code></td>
