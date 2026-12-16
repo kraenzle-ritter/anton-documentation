@@ -92,6 +92,7 @@ Only what the PDF says about itself changes:
 
 - The PDF/X claim (`GTS_PDFXVersion`, `GTS_PDFXConformance`) goes, in the document information and in XMP. Siegfried identifies a file that claims both PDF/X and PDF/A as PDF/X, and NARA's advice would stay.
 - XMP gets the PDF/A-2b identification and the declarations PDF/A wants for fields it does not know; a PDF without XMP gets it from the document information.
+- XMP on single objects, such as a page or a placed picture, loses the PDF/X claim as well and gets the declarations. Since version 0.139.7 the metadata of placed pictures stay this way: photographer, date taken, contact, camera and settings. Only nested editing data go, such as brush strokes from Camera Raw, and in the history the note of which part a save changed. The XMP InDesign puts on the document's structure element goes; the kept PDF/X still has it.
 - The PDF/X printing profile serves as PDF/A's output profile as well.
 - Incomplete character set entries of the fonts (`CharSet`, `CIDSet`) go; PDF/A-2 does not ask for them.
 - Images are no longer drawn smoothed (`Interpolate`).
