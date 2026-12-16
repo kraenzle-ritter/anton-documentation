@@ -259,7 +259,7 @@ php artisan media:migrate --env=gosteli --rule=tiff_zip --collection=image --wri
     --ids=               Only these media
     --collection=        Only media of this collection
     --filename-pattern=  Only file names like this pattern, e.g. %.tif
-    --limit=             At most this many media
+    --limit=             At most this many media the rule applies to
     --discard-original   Discard the original instead of keeping it (only rules
                          that may replace it, e.g. tiff_zip)
     --probe              Try the rule on copies of the masters, report per
@@ -306,6 +306,37 @@ Consequences worth knowing:
   CHANGED; the event on the medium records why.
 - Until the next backup run, no backup snapshot matches the new checksum;
   `media:repair` would have no replacement for these media until then.
+
+**`media:replace`**{#mediareplace} replaces masters by files made outside Anton: repacked TIFFs, corrected metadata, a page turned. The medium keeps its ID, name and record; Anton updates size, checksums and technical characteristics.
+
+```bash
+php artisan media:replace --env=gosteli --list=/path/list.csv --reason="Copyright note corrected" --report=/tmp/report.csv
+php artisan media:replace --env=gosteli --list=/path/list.csv --reason="Copyright note corrected" --agreement="Mail of 02.11.2026" --by="Name of the person" --write
+```
+
+The list is a CSV file with a header. `master_checksum` is the checksum (MD5 or SHA-512) of the master the new file was made from:
+
+```
+media_id,file,master_checksum
+7630,new/agof_110-fs-1346-0001.tif,9e107d9d372bb6826bd81d3542a419d6
+```
+
+Without `--write` the command only checks. It refuses a file that was made from another master, has another format, fails the virus or format check, or shows other pixels (audio and video: other streams). A master that does not match its own checksum is left alone as well. The report names, per medium, which embedded metadata are added, removed or read differently.
+
+```
+    --list=              The list (required)
+    --reason=            Why the files are replaced (required); stands in every event
+    --pixels-changed     The picture is meant to look different, e.g. turned;
+                         the access copies are made anew
+    --discard-original   Discard the old master instead of keeping it; not
+                         together with --pixels-changed
+    --report=            Write the report as CSV
+    --agreement=         With --write: where the agreement is recorded
+    --by=                With --write: who sets the run off
+    --write              Replace (without: only check)
+```
+
+`--write` needs a ground, as [`media:migrate`](#mediamigrate) does: the preservation mandate or an agreement. The old master stays as a [kept version](preservation.md#behaltene-originale). The medium then shows the event «File replaced» with reason, person, both checksums and the changed metadata, also in the PREMIS export. A run that broke off can be repeated with the same list. Masters in DIMAG, S3 or the Digital Archive are not replaced.
 
 **`media:register-originals`**{#mediaregister-originals} registers originals
 that already lay in `original/` folders before version 0.105, as
@@ -649,7 +680,7 @@ up to date with every change to the commands.
 |---|---|
 | `matomo` | Register this tenant with Matomo (site, user, token) and store analytics_id. Needs MATOMO_ADMI… |
 
-### media: (24)
+### media: (25)
 
 | Command | Description |
 |---|---|
@@ -669,6 +700,7 @@ up to date with every change to the commands.
 | `media:register-originals` | Register the copies in the media folders' original/ as kept versions (#565). |
 | `media:rename` | Rename media to original name or vice versa |
 | `media:repair` | Replace media that failed the integrity check with a verified copy from the local backup (#590) |
+| `media:replace` | Replace masters by files made outside Anton, after a list, keeping references and evidence (#5… |
 | `media:set-to-private` | Set media to private |
 | `media:size` | Get the size of media and save it into the media table. |
 | `media:snapshot` | Reference checksum lists of all media (git), and the integrity check of all or the N least rec… |

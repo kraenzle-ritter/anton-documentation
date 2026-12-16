@@ -262,7 +262,7 @@ php artisan media:migrate --env=gosteli --rule=tiff_zip --collection=image --wri
     --ids=               Nur diese Medien
     --collection=        Nur Medien dieser Sammlung
     --filename-pattern=  Nur Dateinamen wie dieses Muster, z. B. %.tif
-    --limit=             Höchstens so viele Medien
+    --limit=             Höchstens so viele Medien, auf die die Regel zutrifft
     --discard-original   Original verwerfen statt behalten (nur Regeln, die es
                          ersetzen dürfen, z. B. tiff_zip)
     --probe              Die Regel an Kopien der Master ausprobieren, je Medium
@@ -311,6 +311,37 @@ Folgen, die man kennen sollte:
   als CHANGED; das Ereignis am Medium belegt den Grund.
 - Bis zum nächsten Sicherungslauf passt kein Sicherungsstand zur neuen
   Prüfsumme; `media:repair` hätte für diese Medien bis dahin keinen Ersatz.
+
+**`media:replace`**{#mediareplace} tauscht Master gegen Dateien, die ausserhalb von Anton entstanden sind: neu gepackte TIFF, berichtigte Metadaten, eine gedrehte Seite. Das Medium behält ID, Namen und Datensatz; Grösse, Prüfsummen und technische Merkmale führt Anton nach.
+
+```bash
+php artisan media:replace --env=gosteli --list=/pfad/liste.csv --reason="Rechtevermerk berichtigt" --report=/tmp/bericht.csv
+php artisan media:replace --env=gosteli --list=/pfad/liste.csv --reason="Rechtevermerk berichtigt" --agreement="Mail vom 02.11.2026" --by="Name der Person" --write
+```
+
+Die Liste ist eine CSV-Datei mit Kopfzeile. `master_checksum` ist die Prüfsumme (MD5 oder SHA-512) des Masters, aus dem die neue Datei entstanden ist:
+
+```
+media_id,file,master_checksum
+7630,neu/agof_110-fs-1346-0001.tif,9e107d9d372bb6826bd81d3542a419d6
+```
+
+Ohne `--write` prüft der Befehl nur. Er lehnt eine Datei ab, wenn sie aus einem anderen Master entstanden ist, ein anderes Format hat, die Viren- oder Formatprüfung nicht besteht oder andere Pixel zeigt (bei Ton und Video: andere Spuren). Auch ein Master, der nicht zu seiner Prüfsumme passt, bleibt unberührt. Der Bericht nennt je Medium, welche eingebetteten Metadaten dazukommen, wegfallen oder anders lauten.
+
+```
+    --list=              Die Liste (Pflicht)
+    --reason=            Grund des Austauschs (Pflicht); steht in jedem Ereignis
+    --pixels-changed     Das Bild soll anders aussehen, etwa nach dem Drehen;
+                         die Ansichtsbilder entstehen neu
+    --discard-original   Den alten Master verwerfen statt behalten; nicht
+                         zusammen mit --pixels-changed
+    --report=            Bericht als CSV schreiben
+    --agreement=         Mit --write: wo die Vereinbarung festgehalten ist
+    --by=                Mit --write: wer den Lauf auslöst
+    --write              Austauschen (ohne: nur prüfen)
+```
+
+`--write` verlangt wie [`media:migrate`](#mediamigrate) eine Grundlage: den Erhaltungsauftrag oder eine Vereinbarung. Der alte Master bleibt als [behaltene Fassung](preservation.md#behaltene-originale). Am Medium steht danach das Ereignis «Datei ausgetauscht» mit Grund, Person, beiden Prüfsummen und den geänderten Metadaten, auch im PREMIS-Export. Ein abgebrochener Lauf lässt sich mit derselben Liste wiederholen. Master in DIMAG, S3 oder im Digitalen Archiv tauscht der Befehl nicht aus.
 
 **`media:register-originals`**{#mediaregister-originals} trägt Originale nach,
 die schon vor Version 0.105 in den Ordnern `original/` lagen, und führt sie als
@@ -656,7 +687,7 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 |---|---|
 | `matomo` | Register this tenant with Matomo (site, user, token) and store analytics_id. Needs MATOMO_ADMI… |
 
-### media: (24)
+### media: (25)
 
 | Befehl | Beschreibung |
 |---|---|
@@ -676,6 +707,7 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `media:register-originals` | Register the copies in the media folders' original/ as kept versions (#565). |
 | `media:rename` | Rename media to original name or vice versa |
 | `media:repair` | Replace media that failed the integrity check with a verified copy from the local backup (#590) |
+| `media:replace` | Replace masters by files made outside Anton, after a list, keeping references and evidence (#5… |
 | `media:set-to-private` | Set media to private |
 | `media:size` | Get the size of media and save it into the media table. |
 | `media:snapshot` | Reference checksum lists of all media (git), and the integrity check of all or the N least rec… |
