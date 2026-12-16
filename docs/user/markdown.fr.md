@@ -11,6 +11,8 @@ Les principales possibilités de mise en forme dans Anton :
 
 Les nouvelles lignes s'obtiennent avec deux espaces en fin de ligne.
 
+Le paramètre `markdown_line_breaks` détermine, pour toute l'installation, si un simple retour à la ligne s'affiche lui aussi comme une nouvelle ligne. S'il est désactivé, ces lignes forment un seul paragraphe. Il vaut pour les notes, les champs et les textes des pages, y compris dans les exports Word, TEI et EAD. Il est activé pour les nouvelles installations et désactivé pour les installations existantes.
+
 Les nouveaux paragraphes au moyen d'une ligne vide.
 
 ### Titres

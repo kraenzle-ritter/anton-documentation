@@ -11,6 +11,8 @@ Le principali possibilità di formattazione in Anton:
 
 Le nuove righe si ottengono con due spazi alla fine di una riga.
 
+L'impostazione `markdown_line_breaks` stabilisce, per l'intera installazione, se anche un semplice a capo appare come nuova riga. Se è disattivata, queste righe confluiscono in un unico paragrafo. Vale per le note, i campi e i testi delle pagine, anche nelle esportazioni Word, TEI ed EAD. È attiva nelle nuove installazioni e disattivata in quelle esistenti.
+
 I nuovi paragrafi mediante una riga vuota.
 
 ### Titoli

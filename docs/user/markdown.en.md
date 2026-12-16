@@ -11,6 +11,8 @@ The most important formatting options in Anton:
 
 New lines are produced with two spaces at the end of a line.
 
+Whether a single line break shows as a new line as well is set for the whole installation with `markdown_line_breaks`. When it is off, such lines run together into one paragraph. It applies to notes, fields and page texts, also in the Word, TEI and EAD exports. It is on for new installations and off for existing ones.
+
 New paragraphs by means of an empty line.
 
 ### Headings

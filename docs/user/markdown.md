@@ -9,7 +9,9 @@ Die wichtigsten Formatierungsmöglichkeiten in Anton:
 
 ### Neue Zeilen, neue Absätze
 
-Neue Zeilen werden mit zwei Leerzeichen am Ende einer Linie angezeigt. 
+Neue Zeilen werden mit zwei Leerzeichen am Ende einer Linie angezeigt.
+
+Ob auch ein einfacher Zeilenumbruch als neue Zeile erscheint, legt die Einstellung `markdown_line_breaks` für die ganze Installation fest. Ist sie aus, laufen solche Zeilen zu einem Absatz zusammen. Sie gilt für Notizen, Felder und Seitentexte, auch in den Exporten nach Word, TEI und EAD. Bei neuen Installationen ist sie an, bei bestehenden aus.
 
 Neue Absätze durch eine Leerzeile.
 
