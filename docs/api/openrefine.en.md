@@ -23,11 +23,26 @@ For each row Anton proposes records with a score from 0 to 100. Only an unambigu
 
 Compared are the label in all languages, alternative names, variants and abbreviations, and the form in which Anton shows the record, for places for instance «Bahnhof / Zürich (ZH)». Case, accents and the order of the words do not count.
 
+## Using further columns
+
+Where several records have the same name, another column of the table decides. Enter it in the dialog on the right under **As property**: type the beginning of the property and choose it from the list.
+
+| Property | Register | Comparison |
+|---|---|---|
+| `gnd`, `wikidata`, `geonames` and other authority files the archive uses | all | number or web address |
+| `date_start`, `date_end` (from, to) | actors | the year; where the record says «circa», ten years either way are allowed |
+| `state` (canton) and `country` | places | name or abbreviation as Anton has it |
+
+- The same identifier puts the record first, even under another name. It is matched automatically only if the name is similar.
+- Another identifier or another year takes 20 points off. Such a record is never matched automatically.
+- If the table or Anton lacks the information, the name alone counts.
+
+To look for a match by hand, use **Search for match** in OpenRefine; Anton suggests records while you type.
+
 ## Limits
 
 - At most 50 queries per request and 25 hits per query, 5 if not specified.
-- The service compares the name only: other columns such as life dates or a GND number are not used.
-- Fetching data from Anton into the table (Data Extension) and suggestions while typing (Suggest) do not exist.
+- Fetching data from Anton into the table (Data Extension) is not possible.
 
 ## Querying directly
 

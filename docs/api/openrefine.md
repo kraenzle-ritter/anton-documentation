@@ -23,11 +23,26 @@ Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automat
 
 Verglichen werden die Bezeichnung in allen Sprachen, alternative Namen, Varianten und Abkürzungen sowie die Form, in der Anton den Eintrag anzeigt, bei Orten etwa «Bahnhof / Zürich (ZH)». Gross- und Kleinschreibung, Akzente und die Reihenfolge der Wörter zählen nicht.
 
+## Weitere Spalten einbeziehen
+
+Heissen mehrere Einträge gleich, entscheidet eine weitere Spalte der Tabelle. Man trägt sie im Dialog rechts unter **As property** ein: den Anfang der Eigenschaft tippen und sie aus der Liste wählen.
+
+| Eigenschaft | Register | Vergleich |
+|---|---|---|
+| `gnd`, `wikidata`, `geonames` und andere Normdateien, die im Archiv vorkommen | alle | Nummer oder Webadresse |
+| `date_start`, `date_end` (Von, Bis) | Akteur:innen | das Jahr; bei «ca.» im Eintrag sind zehn Jahre Abstand erlaubt |
+| `state` (Kanton) und `country` (Land) | Orte | Name oder Kürzel, wie es in Anton steht |
+
+- Dieselbe Kennung stellt den Eintrag an die erste Stelle, auch wenn er anders heisst. Automatisch zugeordnet wird er nur, wenn der Name ähnlich ist.
+- Eine andere Kennung oder ein anderes Jahr zieht 20 Punkte ab. Ein solcher Eintrag wird nie automatisch zugeordnet.
+- Fehlt die Angabe in der Tabelle oder in Anton, zählt der Name allein.
+
+Einen Treffer von Hand sucht man in OpenRefine mit **Search for match**; Anton schlägt beim Tippen Einträge vor.
+
 ## Grenzen
 
 - Höchstens 50 Abfragen je Anfrage und 25 Treffer je Abfrage, ohne Angabe 5.
-- Der Dienst vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.
-- Daten aus Anton in die Tabelle nachladen (Data Extension) und Vorschläge beim Tippen (Suggest) gibt es nicht.
+- Daten aus Anton in die Tabelle nachladen (Data Extension) geht nicht.
 
 ## Direkt abfragen
 
