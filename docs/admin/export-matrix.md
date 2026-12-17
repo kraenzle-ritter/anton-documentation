@@ -8,7 +8,7 @@ ein. Die Kurzfassung: **Nativer Round-Trip und SQL-Dump sind Sicherungen, alles
 andere sind Publikations- und Austauschsichten.**
 
 !!! info "Stand"
-    Diese Matrix bildet den Stand vom **9. Dezember 2026** ab. Sie wird
+    Diese Matrix bildet den Stand vom **17. Dezember 2026** ab. Sie wird
     zusammen mit den Exportern gepflegt.
 
 ## Verfügbare Formate
@@ -249,6 +249,13 @@ Re-Import verankert sie daran, statt gleichnamige Normdatensätze zu verschmelze
 Seit anton#706 kommen die Normdatensätze vollständig zurück: weitere Namen, Varianten und Abkürzungen, Typ und Untertyp, die verknüpften Normdaten (GND, Wikidata …), die Begriffsschemata mit URI und Notation, das Merkmal «vorläufig», bei Akteur:innen «privat» und die Datumsart, bei Orten Land und Koordinaten. Dazu die Beziehungen zwischen ihnen und zu Datensätzen. Vorher fehlten diese Felder, und **private Akteur:innen** gingen beim Export ganz verloren, aus Ereignissen wie aus den Deskriptoren, weil der Export auf der Konsole ohne Anmeldung läuft. Sicherungen, die vor v0.124.0 mit `anton:export-native` geschrieben wurden, haben diese Lücke.
 
 Die Master nimmt der native Export mit, wo sie auch liegen: auf dem Anton-Server, in DIMAG oder S3, oder in [Lotte](lotte-anbindung.md). Was nicht auf der Platte liegt, holt er als Kopie, prüft sie gegen die gespeicherte Prüfsumme und bricht ab, wenn sie nicht passt. Fehlt einem Medium in Lotte die MD5 (nach einer neuen Version in Lotte), rechnet er sie aus dem Master nach. OCFL und der vollständige E-ARK DIP verfahren ebenso. Bis zur nächsten Version nannte der native Export einen Master aus DIMAG oder S3 zwar im ZIP, aber nicht im Eintrag des Mediums, und `anton:import-native` hängte ihn nicht wieder an; solche Sicherungen lassen sich nur mit den Dateien aus dem ZIP von Hand vervollständigen.
+
+Seit anton#298 wird der Weg in eine fremde Installation mit einem ganzen Archiv automatisch geprüft. Dabei zeigten sich Lücken, die behoben sind: Das Paket hält jetzt fest, welche Medien **gesperrt** und welche in der Galerie ausgeblendet sind, dazu Reihenfolge, UUID und ursprünglichen Dateinamen der Medien sowie Links von Normdaten ohne Kennung.
+
+!!! danger "Ältere Pakete: gesperrte Medien kommen offen an"
+    Pakete, die mit v0.139.10 oder früher geschrieben wurden, sagen nicht, welche Medien gesperrt waren. Nach dem Import sind alle Medien offen. `anton:import-native` weist darauf hin; die Sperren sind vor der Veröffentlichung von Hand zu setzen. Wer noch solche Pakete als Sicherung aufbewahrt, schreibt sie besser neu.
+
+Nicht im Paket sind Akteur:innen, Orte und Schlagwörter, die weder ein Datensatz noch eine Beziehung verwendet. Wer sie mitnehmen muss, braucht den SQL-Dump.
 
 !!! warning "Kommentare gehen beim Round-Trip verloren"
     «Verlustfrei» bezieht sich auf die Erschliessung. Interne
