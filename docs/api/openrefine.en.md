@@ -39,10 +39,20 @@ Where several records have the same name, another column of the table decides. E
 
 To look for a match by hand, use **Search for match** in OpenRefine; Anton suggests records while you type.
 
+## Fetching data from Anton into the table
+
+After matching, details of the matched records can be fetched as new columns: in the matched column choose **Edit column → Add columns from reconciled values** and click the properties you want. Rows without a matched record stay empty.
+
+- All registers: name, further names, type, description, permanent link and the identifiers of the authority files, such as the GND number.
+- Actors: start and end date, and the gender where the archive shows it in public.
+- Places: municipality, canton, country, address and coordinates.
+
+Anton gives only what the public interface shows as well. Internal comments and locked actors are not included. Where a record has several values, OpenRefine adds further rows for them.
+
 ## Limits
 
 - At most 50 queries per request and 25 hits per query, 5 if not specified.
-- Fetching data from Anton into the table (Data Extension) is not possible.
+- At most 100 records and 50 properties per request when fetching data.
 
 ## Querying directly
 

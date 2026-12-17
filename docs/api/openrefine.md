@@ -39,10 +39,20 @@ Heissen mehrere Einträge gleich, entscheidet eine weitere Spalte der Tabelle. M
 
 Einen Treffer von Hand sucht man in OpenRefine mit **Search for match**; Anton schlägt beim Tippen Einträge vor.
 
+## Daten aus Anton in die Tabelle holen
+
+Nach dem Abgleich lassen sich Angaben der zugeordneten Einträge als neue Spalten holen: in der abgeglichenen Spalte **Edit column → Add columns from reconciled values** wählen und die gewünschten Eigenschaften anklicken. Leer bleiben Zeilen ohne zugeordneten Eintrag.
+
+- Alle Register: Name, weitere Namen, Typ, Beschreibung, dauerhafter Link und die Kennungen der Normdateien, etwa die GND-Nummer.
+- Akteur:innen: Anfangs- und Enddatum, dazu das Geschlecht, sofern das Archiv es öffentlich zeigt.
+- Orte: Gemeinde, Kanton, Land, Adresse und Koordinaten.
+
+Anton gibt nur aus, was auch die öffentliche Schnittstelle zeigt. Interne Kommentare und gesperrte Akteur:innen sind nicht dabei. Hat ein Eintrag mehrere Werte, legt OpenRefine dafür weitere Zeilen an.
+
 ## Grenzen
 
 - Höchstens 50 Abfragen je Anfrage und 25 Treffer je Abfrage, ohne Angabe 5.
-- Daten aus Anton in die Tabelle nachladen (Data Extension) geht nicht.
+- Höchstens 100 Einträge und 50 Eigenschaften je Anfrage beim Holen von Daten.
 
 ## Direkt abfragen
 
