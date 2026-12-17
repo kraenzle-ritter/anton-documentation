@@ -1,29 +1,32 @@
 # Namen abgleichen mit OpenRefine
 
-Anton bietet für Akteur:innen einen Abgleichdienst nach der [Reconciliation-API](https://reconciliation-api.github.io/specs/latest/). So lassen sich Namen aus einer Tabelle in [OpenRefine](https://openrefine.org/) den Einträgen eines Archivs zuordnen.
+Anton bietet für Akteur:innen, Orte und Schlagwörter je einen Abgleichdienst nach der [Reconciliation-API](https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/) (Version 0.2). So lassen sich Namen aus einer Tabelle in [OpenRefine](https://openrefine.org/) den Einträgen eines Archivs zuordnen.
 
 ## Einrichten
 
 1. In OpenRefine in der Spalte mit den Namen **Reconcile → Start reconciling** wählen.
-2. **Add Standard Service** wählen und die Adresse des Archivs eintragen:
+2. **Add standard service** wählen und die Adresse für das gewünschte Register eintragen:
 
-    ```
-    https://<archiv>/api/actors/reconcile.json
-    ```
+    | Register | Adresse |
+    |---|---|
+    | Akteur:innen | `https://<archiv>/api/actors/reconcile` |
+    | Orte | `https://<archiv>/api/places/reconcile` |
+    | Schlagwörter | `https://<archiv>/api/keywords/reconcile` |
 
-3. Unter den Typen zum Beispiel **Person** oder **Körperschaft** wählen, oder ohne Typ abgleichen, und **Start Reconciling** drücken.
+3. Den Typ wählen und **Start reconciling** drücken. Der allgemeine Typ (**Akteur:in**, **Ort**, **Schlagwort**) sucht im ganzen Register. Ein engerer wie **Person** lässt alle anderen Einträge weg, auch solche ohne Typ.
 
-Gesucht wird nur in den Akteur:innen dieses Archivs. Bei einem öffentlichen Archiv braucht es keine Anmeldung; ist es nicht öffentlich, antwortet der Dienst mit 401.
+Gesucht wird nur in den Einträgen dieses Archivs. Bei einem öffentlichen Archiv braucht es keine Anmeldung; ist es nicht öffentlich, antwortet der Dienst mit 401.
 
 ## Ergebnis
 
-Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automatisch zugeordnet wird nur ein eindeutiger, exakter bester Treffer, alle anderen Zeilen entscheidet man in OpenRefine. Der Name eines Vorschlags führt zur Seite des Eintrags.
+Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automatisch zugeordnet wird nur ein eindeutiger, exakter bester Treffer, alle anderen Zeilen entscheidet man in OpenRefine. Gibt es zwei Einträge mit demselben Namen, ordnet Anton keinen davon zu. Der Name eines Vorschlags führt zur Seite des Eintrags.
+
+Verglichen werden die Bezeichnung in allen Sprachen, alternative Namen, Varianten und Abkürzungen sowie die Form, in der Anton den Eintrag anzeigt, bei Orten etwa «Bahnhof / Zürich (ZH)». Gross- und Kleinschreibung, Akzente und die Reihenfolge der Wörter zählen nicht.
 
 ## Grenzen
 
 - Höchstens 50 Abfragen je Anfrage und 25 Treffer je Abfrage, ohne Angabe 5.
-- Der Dienst deckt nur Akteur:innen ab, nicht Orte und Schlagworte.
-- Er vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.
+- Der Dienst vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.
 - Daten aus Anton in die Tabelle nachladen (Data Extension) und Vorschläge beim Tippen (Suggest) gibt es nicht.
 
 ## Direkt abfragen
@@ -32,3 +35,5 @@ Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automat
 curl -X POST https://<archiv>/api/actors/reconcile \
   --data-urlencode 'queries={"q0":{"query":"Muster, Anna","type":"person","limit":3}}'
 ```
+
+Die Antwort steht unter dem Schlüssel der Abfrage: `{"q0":{"result":[…]}}`. Ohne `queries` liefert dieselbe Adresse die Beschreibung des Dienstes.
