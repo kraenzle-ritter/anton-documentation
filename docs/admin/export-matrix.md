@@ -25,7 +25,7 @@ andere sind Publikations- und Austauschsichten.**
 | RDF RiC | reines RiC-O 1.1 (JSON-LD) | Objekt-Baum | Admin → Export |
 | RDF Memobase | RiC-O-Subset (JSON-LD) | Objekt-Baum (verlustbehaftet) | Admin → Export |
 | RDF «A+» Bundle | CIDOC CRM + RiC-O **+ Mediendateien** als ZIP | Objekt-Baum, offline anzeigbar ohne Anton; mit `--include-protected --include-originals` ein **Migrationspaket** (siehe unten) | Admin → Export, `anton:export-rdf --profile=a-plus-bundle` |
-| **Nativer Round-Trip** | `anton-import-format` v0.11 (JSON) **+ Master-Medien** als ZIP | Objekt-Baum, **verlustfrei re-importierbar** | `anton:export-native` / `anton:import-native` |
+| **Nativer Round-Trip** | `anton-import-format` v0.13 (JSON) **+ Master-Medien** als ZIP | Objekt-Baum, **verlustfrei re-importierbar** | `anton:export-native` / `anton:import-native` |
 | Dublin Core | OAI-DC | pro Objekt (nur eingebettet) | Baustein in DIP / OCFL |
 | DIP | BagIt | Paket: Medien + Metadaten (Teilbaum) | Taste «DIP» am Datensatz |
 | E-ARK DIP | E-ARK DIP 2.2.0 (CSIP) | Paket ab Datensatz samt Teilbaum: *Zugang* = öffentliche Sicht mit Nutzungskopien, *vollständig* = alles mit Mastern und Originalen | Taste «E-ARK DIP» am Datensatz (Zugang), `anton:export-dip --format=eark [--full]` |
@@ -255,7 +255,7 @@ Seit anton#298 wird der Weg in eine fremde Installation mit einem ganzen Archiv 
 !!! danger "Ältere Pakete: gesperrte Medien kommen offen an"
     Pakete, die mit v0.139.10 oder früher geschrieben wurden, sagen nicht, welche Medien gesperrt waren. Nach dem Import sind alle Medien offen. `anton:import-native` weist darauf hin; die Sperren sind vor der Veröffentlichung von Hand zu setzen. Wer noch solche Pakete als Sicherung aufbewahrt, schreibt sie besser neu.
 
-Nicht im Paket sind Akteur:innen, Orte und Schlagwörter, die weder ein Datensatz noch eine Beziehung verwendet. Wer sie mitnehmen muss, braucht den SQL-Dump.
+Der Export des ganzen Archivs (ohne `--root`) nimmt seit anton#932 auch Akteur:innen, Orte und Schlagwörter mit, die kein Datensatz und keine Beziehung verwendet. Beim Export eines Teilbaums fehlen sie. Zwei Einträge mit derselben Kennung, etwa derselben GND-Nummer, bleiben zwei. Ein Paket aus dieser Version nimmt eine ältere Anton-Installation nicht an.
 
 !!! warning "Kommentare gehen beim Round-Trip verloren"
     «Verlustfrei» bezieht sich auf die Erschliessung. Interne

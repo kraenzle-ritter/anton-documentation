@@ -26,7 +26,7 @@ or exchange view.**
 | RDF RiC | pure RiC-O 1.1 (JSON-LD) | Object tree | Admin → Export |
 | RDF Memobase | RiC-O subset (JSON-LD) | Object tree (lossy) | Admin → Export |
 | RDF «A+» bundle | CIDOC CRM + RiC-O **+ media files** as a ZIP | Object tree, viewable offline without Anton; with `--include-protected --include-originals` a **migration package** (see below) | Admin → Export, `anton:export-rdf --profile=a-plus-bundle` |
-| **Native round trip** | `anton-import-format` v0.11 (JSON) **+ master media** as a ZIP | Object tree, **losslessly re-importable** | `anton:export-native` / `anton:import-native` |
+| **Native round trip** | `anton-import-format` v0.13 (JSON) **+ master media** as a ZIP | Object tree, **losslessly re-importable** | `anton:export-native` / `anton:import-native` |
 | Dublin Core | OAI-DC | per object (embedded only) | Building block in DIP / OCFL |
 | DIP | BagIt | Package: media + metadata (subtree) | «DIP» button on the record |
 | E-ARK DIP | E-ARK DIP 2.2.0 (CSIP) | Package of a record and its subtree: *access* = public view with access copies, *full* = everything with masters and originals | «E-ARK DIP» button on the record (access), `anton:export-dip --format=eark [--full]` |
@@ -249,7 +249,7 @@ Since anton#298 the way into another installation is tested automatically with a
 !!! danger "Older packages: locked media arrive open"
     Packages written with v0.139.10 or earlier do not say which media were locked. After the import all media are open. `anton:import-native` points this out; set the locks by hand before publishing. If you keep such packages as a backup, write them anew.
 
-Actors, places and keywords that neither a record nor a relation uses are not in the package. If you need them, use the SQL dump.
+Since anton#932 the export of the whole archive (without `--root`) also carries actors, places and keywords that no record and no relation uses. The export of a subtree leaves them out. Two records with the same identifier, such as the same GND number, stay two. An older Anton installation does not accept a package of this version.
 
 !!! warning "Comments are lost in the round trip"
     «Lossless» refers to the description. Internal
