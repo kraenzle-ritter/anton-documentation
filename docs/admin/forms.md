@@ -137,9 +137,11 @@ wie bei jedem anderen Formular ändern. Blosses Ansehen ändert nichts — erst
 
 ## Beziehungen zwischen Datensätzen {#beziehungen-zwischen-datensaetzen}
 
-Ein Datensatz kann in einen anderen **eingebunden** sein, etwa ein Blatt in ein gebundenes Exemplar. Im Archivbaum bleibt das Blatt, wo es ist; das Exemplar führt im Modul **Beziehungen** unter **enthält** alle eingebundenen Blätter auf, mit Signatur, Titel (ohne eigenen Titel der des übergeordneten Datensatzes) und alter Signatur, nach der alten Signatur geordnet. Das Blatt nennt unter **eingebunden in** das Exemplar. Datensätze, die jemand nicht sehen darf, fehlen in seiner Liste. Das gilt auch für Besucherinnen und Besucher ohne Konto: Sie sehen einen verknüpften Datensatz, wenn er öffentlich ist, etwa das Original zu einer Kopie (anton#868).
+Ein Datensatz kann in einem anderen **enthalten** sein, etwa ein Blatt in einem gebundenen Exemplar, eingebunden oder lose eingelegt. Im Archivbaum bleibt das Blatt, wo es ist; das Exemplar führt im Modul **Beziehungen** unter **enthält** alle diese Blätter auf, mit Signatur, Titel (ohne eigenen Titel der des übergeordneten Datensatzes) und alter Signatur. Das Blatt nennt unter **enthalten in** das Exemplar. Datensätze, die jemand nicht sehen darf, fehlen in seiner Liste. Das gilt auch für Besucherinnen und Besucher ohne Konto: Sie sehen einen verknüpften Datensatz, wenn er öffentlich ist, etwa das Original zu einer Kopie (anton#868).
 
 Dafür muss die Einstellung `object_relations` unter **Admin → Einstellungen** eingeschaltet sein (Vorgabe: aus) und das Modul **Beziehungen** in der Detailansicht der betreffenden Formulare stehen. Anton setzt es in kein Objektformular von selbst; man fügt es im Formular-Editor hinzu. Die Beziehungen selbst werden heute über Importe und Befehle gesetzt, nicht im Formular (anton#706), etwa mit `anton:bind-sheets-to-copies` oder `anton:relate-by-identifier` (siehe [Konsolenbefehle](console-commands.md)).
+
+Die Reihenfolge in dieser Liste bestimmt die Einstellung `object_relations_order` (anton#930): `identifier_old` ordnet nach der alten Signatur (Vorgabe), `identifier` nach der Signatur. Mit `identifier` stehen die Blätter eines Exemplars in der Reihenfolge ihrer Platten, wenn ihre Signaturen von der Platte abgeleitet sind. Zahlen zählen dabei als Zahlen, 2 kommt also vor 10. Datensätze ohne die gewählte Signatur stehen am Schluss.
 
 ## Standard-Sortierung
 
