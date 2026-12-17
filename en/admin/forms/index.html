@@ -5022,7 +5022,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/forms/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-23</span>
+        <span class="page-meta__date">Last updated: 2026-12-17</span>
     </div>
   
   
@@ -5183,8 +5183,9 @@ column editor. From then on, columns and labels can be changed as in any other
 form. Merely looking changes nothing — only <strong>Configure</strong> creates the editable
 form.</p>
 <h2 id="beziehungen-zwischen-datensaetzen">Relations between records<a class="headerlink" href="#beziehungen-zwischen-datensaetzen" title="Permanent link">&para;</a></h2>
-<p>A record can be <strong>bound into</strong> another one, a print into a bound copy for instance. The print stays where it is in the archive tree; the copy lists every print bound into it in the module <strong>Relations</strong> under <strong>contains</strong>, with identifier, title (the parent's where the print has none) and old identifier, ordered by the old identifier. The print names the copy under <strong>bound in</strong>. Records a person may not see are left out of their list. This holds for visitors without an account too: they see a related record where it is public, the original of a copy for instance (anton#868).</p>
+<p>A record can be <strong>contained in</strong> another one, a print in a bound copy for instance, bound in or laid in loosely. The print stays where it is in the archive tree; the copy lists every such print in the module <strong>Relations</strong> under <strong>contains</strong>, with identifier, title (the parent's where the print has none) and old identifier. The print names the copy under <strong>contained in</strong>. Records a person may not see are left out of their list. This holds for visitors without an account too: they see a related record where it is public, the original of a copy for instance (anton#868).</p>
 <p>This needs the setting <code>object_relations</code> under <strong>Admin → Settings</strong> switched on (default: off) and the module <strong>Relations</strong> in the detail view of the forms concerned. Anton places it in no record form by itself; add it in the form editor. The relations themselves come from imports and commands for now, not from the form (anton#706), for instance <code>anton:bind-sheets-to-copies</code> or <code>anton:relate-by-identifier</code> (see <a href="../console-commands/">console commands</a>).</p>
+<p>The setting <code>object_relations_order</code> gives the order of this list (anton#930): <code>identifier_old</code> sorts by the old identifier (default), <code>identifier</code> by the identifier. With <code>identifier</code> the prints of a copy come in the order of their plates where their identifiers are derived from the plate. Numbers count as numbers, so 2 comes before 10. Records without the chosen identifier come last.</p>
 <h2 id="standard-sortierung">Default sort<a class="headerlink" href="#standard-sortierung" title="Permanent link">&para;</a></h2>
 <p>In list forms — the object lists and the embedded tables — the column editor has
 a column <strong>Default sort</strong>. Choose <strong>ascending</strong> or <strong>descending</strong> for a column,
