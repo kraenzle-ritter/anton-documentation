@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../images/favicon-anton.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -58,7 +58,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/anton.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4844,7 +4844,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/api/openrefine/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-06</span>
+        <span class="page-meta__date">Last updated: 2026-12-17</span>
     </div>
   
   
@@ -4856,33 +4856,54 @@
 
 
 <h1 id="matching-names-with-openrefine">Matching names with OpenRefine<a class="headerlink" href="#matching-names-with-openrefine" title="Permanent link">&para;</a></h1>
-<p>Anton offers a matching service for actors following the <a href="https://reconciliation-api.github.io/specs/latest/">Reconciliation API</a>. It lets you assign names from a table in <a href="https://openrefine.org/">OpenRefine</a> to an archive's records.</p>
+<p>Anton offers a matching service each for actors, places and keywords, following the <a href="https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/">Reconciliation API</a> (version 0.2). It lets you assign names from a table in <a href="https://openrefine.org/">OpenRefine</a> to an archive's records.</p>
 <h2 id="setting-up">Setting up<a class="headerlink" href="#setting-up" title="Permanent link">&para;</a></h2>
 <ol>
 <li>In OpenRefine, in the column with the names, choose <strong>Reconcile → Start reconciling</strong>.</li>
 <li>
-<p>Choose <strong>Add Standard Service</strong> and enter the address of the archive:</p>
-<div class="highlight"><pre><span></span><code>https://&lt;archive&gt;/api/actors/reconcile.json
-</code></pre></div>
+<p>Choose <strong>Add standard service</strong> and enter the address for the register:</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actors</td>
+<td><code>https://&lt;archive&gt;/api/actors/reconcile</code></td>
+</tr>
+<tr>
+<td>Places</td>
+<td><code>https://&lt;archive&gt;/api/places/reconcile</code></td>
+</tr>
+<tr>
+<td>Keywords</td>
+<td><code>https://&lt;archive&gt;/api/keywords/reconcile</code></td>
+</tr>
+</tbody>
+</table>
 </li>
 <li>
-<p>Choose a type such as <strong>Person</strong> or <strong>Körperschaft</strong>, or match without a type, and press <strong>Start Reconciling</strong>.</p>
+<p>Choose the type and press <strong>Start reconciling</strong>. The general type (actor, place, keyword) searches the whole register. A narrower one such as person leaves out all other records, also those without a type.</p>
 </li>
 </ol>
-<p>Only the actors of this archive are searched. A public archive needs no sign-in; if it is not public, the service answers 401.</p>
+<p>Only the records of this archive are searched. A public archive needs no sign-in; if it is not public, the service answers 401.</p>
 <h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h2>
-<p>For each row Anton proposes records with a score from 0 to 100. Only an unambiguous, exact top hit is matched automatically; all other rows are decided in OpenRefine. The name of a proposal leads to the record's page.</p>
+<p>For each row Anton proposes records with a score from 0 to 100. Only an unambiguous, exact top hit is matched automatically; all other rows are decided in OpenRefine. If two records have the same name, Anton matches neither. The name of a proposal leads to the record's page.</p>
+<p>Compared are the label in all languages, alternative names, variants and abbreviations, and the form in which Anton shows the record, for places for instance «Bahnhof / Zürich (ZH)». Case, accents and the order of the words do not count.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>At most 50 queries per request and 25 hits per query, 5 if not specified.</li>
-<li>The service covers actors only, not places and keywords.</li>
-<li>It compares the name only: other columns such as life dates or a GND number are not used.</li>
+<li>The service compares the name only: other columns such as life dates or a GND number are not used.</li>
 <li>Fetching data from Anton into the table (Data Extension) and suggestions while typing (Suggest) do not exist.</li>
 </ul>
 <h2 id="querying-directly">Querying directly<a class="headerlink" href="#querying-directly" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://&lt;archive&gt;/api/actors/reconcile<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data-urlencode<span class="w"> </span><span class="s1">'queries={"q0":{"query":"Muster, Anna","type":"person","limit":3}}'</span>
 </code></pre></div>
+<p>The answer stands under the key of the query: <code>{"q0":{"result":[…]}}</code>. Without <code>queries</code> the same address returns the description of the service.</p>
 
 
 

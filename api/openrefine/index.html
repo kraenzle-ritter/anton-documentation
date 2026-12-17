@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../images/favicon-anton.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -58,7 +58,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/anton.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4844,7 +4844,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/api/openrefine/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-06</span>
+        <span class="page-meta__date">Last updated: 2026-12-17</span>
     </div>
   
   
@@ -4856,33 +4856,54 @@
 
 
 <h1 id="namen-abgleichen-mit-openrefine">Namen abgleichen mit OpenRefine<a class="headerlink" href="#namen-abgleichen-mit-openrefine" title="Permanent link">&para;</a></h1>
-<p>Anton bietet für Akteur:innen einen Abgleichdienst nach der <a href="https://reconciliation-api.github.io/specs/latest/">Reconciliation-API</a>. So lassen sich Namen aus einer Tabelle in <a href="https://openrefine.org/">OpenRefine</a> den Einträgen eines Archivs zuordnen.</p>
+<p>Anton bietet für Akteur:innen, Orte und Schlagwörter je einen Abgleichdienst nach der <a href="https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/">Reconciliation-API</a> (Version 0.2). So lassen sich Namen aus einer Tabelle in <a href="https://openrefine.org/">OpenRefine</a> den Einträgen eines Archivs zuordnen.</p>
 <h2 id="einrichten">Einrichten<a class="headerlink" href="#einrichten" title="Permanent link">&para;</a></h2>
 <ol>
 <li>In OpenRefine in der Spalte mit den Namen <strong>Reconcile → Start reconciling</strong> wählen.</li>
 <li>
-<p><strong>Add Standard Service</strong> wählen und die Adresse des Archivs eintragen:</p>
-<div class="highlight"><pre><span></span><code>https://&lt;archiv&gt;/api/actors/reconcile.json
-</code></pre></div>
+<p><strong>Add standard service</strong> wählen und die Adresse für das gewünschte Register eintragen:</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Adresse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akteur:innen</td>
+<td><code>https://&lt;archiv&gt;/api/actors/reconcile</code></td>
+</tr>
+<tr>
+<td>Orte</td>
+<td><code>https://&lt;archiv&gt;/api/places/reconcile</code></td>
+</tr>
+<tr>
+<td>Schlagwörter</td>
+<td><code>https://&lt;archiv&gt;/api/keywords/reconcile</code></td>
+</tr>
+</tbody>
+</table>
 </li>
 <li>
-<p>Unter den Typen zum Beispiel <strong>Person</strong> oder <strong>Körperschaft</strong> wählen, oder ohne Typ abgleichen, und <strong>Start Reconciling</strong> drücken.</p>
+<p>Den Typ wählen und <strong>Start reconciling</strong> drücken. Der allgemeine Typ (<strong>Akteur:in</strong>, <strong>Ort</strong>, <strong>Schlagwort</strong>) sucht im ganzen Register. Ein engerer wie <strong>Person</strong> lässt alle anderen Einträge weg, auch solche ohne Typ.</p>
 </li>
 </ol>
-<p>Gesucht wird nur in den Akteur:innen dieses Archivs. Bei einem öffentlichen Archiv braucht es keine Anmeldung; ist es nicht öffentlich, antwortet der Dienst mit 401.</p>
+<p>Gesucht wird nur in den Einträgen dieses Archivs. Bei einem öffentlichen Archiv braucht es keine Anmeldung; ist es nicht öffentlich, antwortet der Dienst mit 401.</p>
 <h2 id="ergebnis">Ergebnis<a class="headerlink" href="#ergebnis" title="Permanent link">&para;</a></h2>
-<p>Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automatisch zugeordnet wird nur ein eindeutiger, exakter bester Treffer, alle anderen Zeilen entscheidet man in OpenRefine. Der Name eines Vorschlags führt zur Seite des Eintrags.</p>
+<p>Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automatisch zugeordnet wird nur ein eindeutiger, exakter bester Treffer, alle anderen Zeilen entscheidet man in OpenRefine. Gibt es zwei Einträge mit demselben Namen, ordnet Anton keinen davon zu. Der Name eines Vorschlags führt zur Seite des Eintrags.</p>
+<p>Verglichen werden die Bezeichnung in allen Sprachen, alternative Namen, Varianten und Abkürzungen sowie die Form, in der Anton den Eintrag anzeigt, bei Orten etwa «Bahnhof / Zürich (ZH)». Gross- und Kleinschreibung, Akzente und die Reihenfolge der Wörter zählen nicht.</p>
 <h2 id="grenzen">Grenzen<a class="headerlink" href="#grenzen" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Höchstens 50 Abfragen je Anfrage und 25 Treffer je Abfrage, ohne Angabe 5.</li>
-<li>Der Dienst deckt nur Akteur:innen ab, nicht Orte und Schlagworte.</li>
-<li>Er vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.</li>
+<li>Der Dienst vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.</li>
 <li>Daten aus Anton in die Tabelle nachladen (Data Extension) und Vorschläge beim Tippen (Suggest) gibt es nicht.</li>
 </ul>
 <h2 id="direkt-abfragen">Direkt abfragen<a class="headerlink" href="#direkt-abfragen" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://&lt;archiv&gt;/api/actors/reconcile<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data-urlencode<span class="w"> </span><span class="s1">'queries={"q0":{"query":"Muster, Anna","type":"person","limit":3}}'</span>
 </code></pre></div>
+<p>Die Antwort steht unter dem Schlüssel der Abfrage: <code>{"q0":{"result":[…]}}</code>. Ohne <code>queries</code> liefert dieselbe Adresse die Beschreibung des Dienstes.</p>
 
 
 

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../images/favicon-anton.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -54,7 +54,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/anton.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2439,7 +2439,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/export-matrix/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/export-matrix/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-09</span>
+        <span class="page-meta__date">Last updated: 2026-12-17</span>
     </div>
   
   
@@ -2458,7 +2458,7 @@ ein. Die Kurzfassung: <strong>Nativer Round-Trip und SQL-Dump sind Sicherungen, 
 andere sind Publikations- und Austauschsichten.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Stand</p>
-<p>Diese Matrix bildet den Stand vom <strong>9. Dezember 2026</strong> ab. Sie wird
+<p>Diese Matrix bildet den Stand vom <strong>17. Dezember 2026</strong> ab. Sie wird
 zusammen mit den Exportern gepflegt.</p>
 </div>
 <h2 id="verfugbare-formate">Verfügbare Formate<a class="headerlink" href="#verfugbare-formate" title="Permanent link">&para;</a></h2>
@@ -2534,7 +2534,7 @@ zusammen mit den Exportern gepflegt.</p>
 </tr>
 <tr>
 <td><strong>Nativer Round-Trip</strong></td>
-<td><code>anton-import-format</code> v0.11 (JSON) <strong>+ Master-Medien</strong> als ZIP</td>
+<td><code>anton-import-format</code> v0.13 (JSON) <strong>+ Master-Medien</strong> als ZIP</td>
 <td>Objekt-Baum, <strong>verlustfrei re-importierbar</strong></td>
 <td><code>anton:export-native</code> / <code>anton:import-native</code></td>
 </tr>
@@ -3151,6 +3151,12 @@ zurückgerollt.</p>
 Re-Import verankert sie daran, statt gleichnamige Normdatensätze zu verschmelzen.</p>
 <p>Seit anton#706 kommen die Normdatensätze vollständig zurück: weitere Namen, Varianten und Abkürzungen, Typ und Untertyp, die verknüpften Normdaten (GND, Wikidata …), die Begriffsschemata mit URI und Notation, das Merkmal «vorläufig», bei Akteur:innen «privat» und die Datumsart, bei Orten Land und Koordinaten. Dazu die Beziehungen zwischen ihnen und zu Datensätzen. Vorher fehlten diese Felder, und <strong>private Akteur:innen</strong> gingen beim Export ganz verloren, aus Ereignissen wie aus den Deskriptoren, weil der Export auf der Konsole ohne Anmeldung läuft. Sicherungen, die vor v0.124.0 mit <code>anton:export-native</code> geschrieben wurden, haben diese Lücke.</p>
 <p>Die Master nimmt der native Export mit, wo sie auch liegen: auf dem Anton-Server, in DIMAG oder S3, oder in <a href="../lotte-anbindung/">Lotte</a>. Was nicht auf der Platte liegt, holt er als Kopie, prüft sie gegen die gespeicherte Prüfsumme und bricht ab, wenn sie nicht passt. Fehlt einem Medium in Lotte die MD5 (nach einer neuen Version in Lotte), rechnet er sie aus dem Master nach. OCFL und der vollständige E-ARK DIP verfahren ebenso. Bis zur nächsten Version nannte der native Export einen Master aus DIMAG oder S3 zwar im ZIP, aber nicht im Eintrag des Mediums, und <code>anton:import-native</code> hängte ihn nicht wieder an; solche Sicherungen lassen sich nur mit den Dateien aus dem ZIP von Hand vervollständigen.</p>
+<p>Seit anton#298 wird der Weg in eine fremde Installation mit einem ganzen Archiv automatisch geprüft. Dabei zeigten sich Lücken, die behoben sind: Das Paket hält jetzt fest, welche Medien <strong>gesperrt</strong> und welche in der Galerie ausgeblendet sind, dazu Reihenfolge, UUID und ursprünglichen Dateinamen der Medien sowie Links von Normdaten ohne Kennung.</p>
+<div class="admonition danger">
+<p class="admonition-title">Ältere Pakete: gesperrte Medien kommen offen an</p>
+<p>Pakete, die mit v0.139.10 oder früher geschrieben wurden, sagen nicht, welche Medien gesperrt waren. Nach dem Import sind alle Medien offen. <code>anton:import-native</code> weist darauf hin; die Sperren sind vor der Veröffentlichung von Hand zu setzen. Wer noch solche Pakete als Sicherung aufbewahrt, schreibt sie besser neu.</p>
+</div>
+<p>Der Export des ganzen Archivs (ohne <code>--root</code>) nimmt seit anton#932 auch Akteur:innen, Orte und Schlagwörter mit, die kein Datensatz und keine Beziehung verwendet. Beim Export eines Teilbaums fehlen sie. Zwei Einträge mit derselben Kennung, etwa derselben GND-Nummer, bleiben zwei. Ein Paket aus dieser Version nimmt eine ältere Anton-Installation nicht an.</p>
 <div class="admonition warning">
 <p class="admonition-title">Kommentare gehen beim Round-Trip verloren</p>
 <p>«Verlustfrei» bezieht sich auf die Erschliessung. Interne
