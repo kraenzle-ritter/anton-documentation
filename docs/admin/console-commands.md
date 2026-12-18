@@ -519,6 +519,21 @@ php artisan anton:fill-gender --env=kr --first-names --dry-run --output=geschlec
 
 ## Diagnose
 
+**`record:access`**{#recordaccess} sagt, wer einen Datensatz und seine Medien sieht und welche Regel die anderen fernhält: das Archiv ist für Gäste geschlossen, der Datensatz ist gesperrt (mit dem obersten gesperrten Datensatz darüber) oder ein Entwurf, eine Schutzfrist läuft (mit Jahr und Herkunft), einzelne Medien sind gesperrt. Der Befehl nennt auch die Konten, die den Datensatz über einen zugewiesenen Teilbaum sehen, und weist auf Widersprüche hin, etwa einen offenen Datensatz unter einem gesperrten. Er liest nur.
+
+```bash
+php artisan record:access "AFG 12/3" --env=besenval
+```
+
+**`record:show`**{#recordshow} zeigt einen Datensatz mit den Feldern der Detailseite und seinen Medien, ohne Angabe so, wie ihn das Personal sieht. `--as` zeigt ihn mit anderen Augen: `guest`, eine Rolle (`user`, `user_intern`, `editor`, `admin`) oder ein Benutzername. `--lang` wählt die Sprache, `--json` gibt Daten für Skripte aus. Galerie, Kommentare und Ausleihen gibt es nur auf der Seite; `--json` zählt solche Felder unter `not_described` auf. Auch dieser Befehl liest nur.
+
+```bash
+php artisan record:show 143 --env=besenval
+php artisan record:show 143 --env=besenval --as=guest
+```
+
+Beide nehmen Id, UUID oder Signatur. Eine Angabe nur aus Ziffern gilt als Id. Tragen mehrere Datensätze dieselbe Signatur, listet der Befehl sie auf, statt einen zu wählen. (Beide ab der Version nach v0.140.2.)
+
 **`anton:doctor`**{#antondoctor} prüft eine Installation auf Konsistenz — dieselben Prüfungen
 wie die Oberfläche unter [Anton Doctor](doctor.md), nur skriptfähig:
 
@@ -724,6 +739,13 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `notification:digest` | Summarise the quiet release reports into one announcement. |
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
+
+### record: (2)
+
+| Befehl | Beschreibung |
+|---|---|
+| `record:access` | Say who sees a record and its media, and which rule keeps the others out |
+| `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)
 

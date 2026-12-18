@@ -511,6 +511,21 @@ php artisan anton:fill-gender --env=kr --first-names --dry-run --output=gender.m
 
 ## Diagnosis
 
+**`record:access`**{#recordaccess} says who sees a record and its media, and which rule keeps the others out: the archive is closed to guests, the record is locked (with the topmost locked record above it) or a draft, a protection period is running (with its year and origin), single media are locked. It also names the accounts that see the record through an assigned subtree, and points out contradictions, such as an open record below a locked one. It only reads.
+
+```bash
+php artisan record:access "AFG 12/3" --env=besenval
+```
+
+**`record:show`**{#recordshow} shows a record with the fields of its detail page and its media, by default as the staff sees it. `--as` shows it through other eyes: `guest`, a role (`user`, `user_intern`, `editor`, `admin`) or a username. `--lang` sets the language, `--json` gives data for scripts. Gallery, comments and loans exist only on the page; `--json` lists such fields under `not_described`. This command only reads, too.
+
+```bash
+php artisan record:show 143 --env=besenval
+php artisan record:show 143 --env=besenval --as=guest
+```
+
+Both take an id, a UUID or a reference code. Digits alone are read as an id. Where several records have the same reference code, the command lists them instead of choosing one. (Both from the version after v0.140.2.)
+
 **`anton:doctor`**{#antondoctor} checks an installation for consistency — the
 same checks as the interface under [Anton Doctor](doctor.md), only scriptable:
 
@@ -717,6 +732,13 @@ up to date with every change to the commands.
 | `notification:digest` | Summarise the quiet release reports into one announcement. |
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
+
+### record: (2)
+
+| Command | Description |
+|---|---|
+| `record:access` | Say who sees a record and its media, and which rule keeps the others out |
+| `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)
 
