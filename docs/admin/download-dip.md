@@ -73,7 +73,9 @@ Setting eintragen.
 php artisan anton:export-dip --env=<slug> --ids=42,77,103 --target-dir=/pfad/zum/ziel
 ```
 
-`--target-dir` ist optional (Default: Transfer-Verzeichnis). Der
+`--target-dir` ist optional. Ohne Angabe landen die Pakete im Export-Ordner
+des Archivs (`customers/<slug>/export`), der von aussen nicht erreichbar ist;
+bis v0.140.2 war es das öffentliche Transfer-Verzeichnis. Der
 CLI-Export nutzt für das BagIt-DIP immer `CreateDip` und legt die ZIPs im Zielverzeichnis
 ab, statt sie wie der Web-Download nach der Auslieferung zu löschen.
 

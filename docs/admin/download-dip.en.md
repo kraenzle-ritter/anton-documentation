@@ -70,7 +70,9 @@ Custom variants: create a class under `app/Services/Exporter/Dip/` with
 php artisan anton:export-dip --env=<slug> --ids=42,77,103 --target-dir=/path/to/target
 ```
 
-`--target-dir` is optional (default: the transfer directory). The CLI export
+`--target-dir` is optional. Without it the packages go to the archive's export
+folder (`customers/<slug>/export`), which cannot be reached from outside; up to
+v0.140.2 it was the public transfer directory. The CLI export
 always uses `CreateDip` for the BagIt DIP and places the ZIPs in the target directory instead of
 deleting them after delivery as the web download does.
 
