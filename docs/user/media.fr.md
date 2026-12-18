@@ -79,4 +79,4 @@ Copier le lien en cliquant sur «&nbsp;Copier le lien dans le presse-papiers&nbs
 
 ![Copier le master dans le dossier de transfert](images/transfer-ordner-3.png)
 
-Transmettre le lien à la personne concernée par courriel. Le lien est valable une semaine, après quoi le fichier copié est automatiquement supprimé.
+Transmettre le lien à la personne concernée par courriel. Le lien est valable une semaine, après quoi le fichier copié est automatiquement supprimé. Chaque copie reçoit son propre lien, impossible à deviner. Toute personne disposant du lien peut télécharger le fichier sans se connecter : ne le transmettre qu'à la personne concernée.

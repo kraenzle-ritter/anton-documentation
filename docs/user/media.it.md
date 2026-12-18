@@ -78,4 +78,4 @@ Copiare il link facendo clic su «Copia il link negli appunti».
 
 ![Copia il master nella cartella di trasferimento](images/transfer-ordner-3.png)
 
-Inviare il link alla persona interessata per e-mail. Il link è valido una settimana, dopodiché il file copiato viene eliminato automaticamente.
+Inviare il link alla persona interessata per e-mail. Il link è valido una settimana, dopodiché il file copiato viene eliminato automaticamente. Ogni copia riceve un proprio link, che non si può indovinare. Chi ha il link può scaricare il file senza accedere: inviarlo solo alla persona interessata.

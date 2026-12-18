@@ -77,4 +77,4 @@ Copy the link by clicking «Copy link to clipboard».
 
 ![Copy master to the transfer folder](images/transfer-ordner-3.png)
 
-Send the link to the customer by email. The link is valid for one week, after which the copied file is deleted automatically.
+Send the link to the customer by email. The link is valid for one week, after which the copied file is deleted automatically. Every copy gets a link of its own that cannot be guessed. Whoever has the link can download the file without signing in, so send it only to the person it is meant for.

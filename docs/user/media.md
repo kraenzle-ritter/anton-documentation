@@ -79,4 +79,4 @@ Mit Klick auf «Link in die Zwischenablage kopieren» den Link kopieren.
 
 ![Kopiere Master in den Transferordner](images/transfer-ordner-3.png)
 
-Den Link der Kund:in per Email zukommen lassen. Der Link ist eine Woche gültig, danach wird die kopierte Datei automatisch gelöscht.
+Den Link der Kund:in per Email zukommen lassen. Der Link ist eine Woche gültig, danach wird die kopierte Datei automatisch gelöscht. Jede Kopie bekommt einen eigenen Link, der sich nicht erraten lässt. Wer den Link hat, kann die Datei ohne Anmeldung herunterladen: Er gehört nur an die Person, für die er bestimmt ist.
