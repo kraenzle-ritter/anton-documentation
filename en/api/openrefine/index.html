@@ -4386,6 +4386,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-further-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using further columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fetching-data-from-anton-into-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fetching data from Anton into the table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4806,6 +4828,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-further-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using further columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fetching-data-from-anton-into-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fetching data from Anton into the table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4893,11 +4937,52 @@
 <h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h2>
 <p>For each row Anton proposes records with a score from 0 to 100. Only an unambiguous, exact top hit is matched automatically; all other rows are decided in OpenRefine. If two records have the same name, Anton matches neither. The name of a proposal leads to the record's page.</p>
 <p>Compared are the label in all languages, alternative names, variants and abbreviations, and the form in which Anton shows the record, for places for instance «Bahnhof / Zürich (ZH)». Case, accents and the order of the words do not count.</p>
+<h2 id="using-further-columns">Using further columns<a class="headerlink" href="#using-further-columns" title="Permanent link">&para;</a></h2>
+<p>Where several records have the same name, another column of the table decides. Enter it in the dialog on the right under <strong>As property</strong>: type the beginning of the property and choose it from the list.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Register</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gnd</code>, <code>wikidata</code>, <code>geonames</code> and other authority files the archive uses</td>
+<td>all</td>
+<td>number or web address</td>
+</tr>
+<tr>
+<td><code>date_start</code>, <code>date_end</code> (from, to)</td>
+<td>actors</td>
+<td>the year; where the record says «circa», ten years either way are allowed</td>
+</tr>
+<tr>
+<td><code>state</code> (canton) and <code>country</code></td>
+<td>places</td>
+<td>name or abbreviation as Anton has it</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The same identifier puts the record first, even under another name. It is matched automatically only if the name is similar.</li>
+<li>Another identifier or another year takes 20 points off. Such a record is never matched automatically.</li>
+<li>If the table or Anton lacks the information, the name alone counts.</li>
+</ul>
+<p>To look for a match by hand, use <strong>Search for match</strong> in OpenRefine; Anton suggests records while you type.</p>
+<h2 id="fetching-data-from-anton-into-the-table">Fetching data from Anton into the table<a class="headerlink" href="#fetching-data-from-anton-into-the-table" title="Permanent link">&para;</a></h2>
+<p>After matching, details of the matched records can be fetched as new columns: in the matched column choose <strong>Edit column → Add columns from reconciled values</strong> and click the properties you want. Rows without a matched record stay empty.</p>
+<ul>
+<li>All registers: name, further names, type, description, permanent link and the identifiers of the authority files, such as the GND number.</li>
+<li>Actors: start and end date, and the gender where the archive shows it in public.</li>
+<li>Places: municipality, canton, country, address and coordinates.</li>
+</ul>
+<p>Anton gives only what the public interface shows as well. Internal comments and locked actors are not included. Where a record has several values, OpenRefine adds further rows for them.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>At most 50 queries per request and 25 hits per query, 5 if not specified.</li>
-<li>The service compares the name only: other columns such as life dates or a GND number are not used.</li>
-<li>Fetching data from Anton into the table (Data Extension) and suggestions while typing (Suggest) do not exist.</li>
+<li>At most 100 records and 50 properties per request when fetching data.</li>
 </ul>
 <h2 id="querying-directly">Querying directly<a class="headerlink" href="#querying-directly" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://&lt;archive&gt;/api/actors/reconcile<span class="w"> </span><span class="se">\</span>

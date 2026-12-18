@@ -2313,6 +2313,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#weitere-spalten-einbeziehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weitere Spalten einbeziehen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#daten-aus-anton-in-die-tabelle-holen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daten aus Anton in die Tabelle holen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#grenzen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2400,11 +2422,52 @@
 <h2 id="ergebnis">Ergebnis<a class="headerlink" href="#ergebnis" title="Permanent link">&para;</a></h2>
 <p>Je Zeile schlägt Anton Einträge mit einer Punktzahl von 0 bis 100 vor. Automatisch zugeordnet wird nur ein eindeutiger, exakter bester Treffer, alle anderen Zeilen entscheidet man in OpenRefine. Gibt es zwei Einträge mit demselben Namen, ordnet Anton keinen davon zu. Der Name eines Vorschlags führt zur Seite des Eintrags.</p>
 <p>Verglichen werden die Bezeichnung in allen Sprachen, alternative Namen, Varianten und Abkürzungen sowie die Form, in der Anton den Eintrag anzeigt, bei Orten etwa «Bahnhof / Zürich (ZH)». Gross- und Kleinschreibung, Akzente und die Reihenfolge der Wörter zählen nicht.</p>
+<h2 id="weitere-spalten-einbeziehen">Weitere Spalten einbeziehen<a class="headerlink" href="#weitere-spalten-einbeziehen" title="Permanent link">&para;</a></h2>
+<p>Heissen mehrere Einträge gleich, entscheidet eine weitere Spalte der Tabelle. Man trägt sie im Dialog rechts unter <strong>As property</strong> ein: den Anfang der Eigenschaft tippen und sie aus der Liste wählen.</p>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft</th>
+<th>Register</th>
+<th>Vergleich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gnd</code>, <code>wikidata</code>, <code>geonames</code> und andere Normdateien, die im Archiv vorkommen</td>
+<td>alle</td>
+<td>Nummer oder Webadresse</td>
+</tr>
+<tr>
+<td><code>date_start</code>, <code>date_end</code> (Von, Bis)</td>
+<td>Akteur:innen</td>
+<td>das Jahr; bei «ca.» im Eintrag sind zehn Jahre Abstand erlaubt</td>
+</tr>
+<tr>
+<td><code>state</code> (Kanton) und <code>country</code> (Land)</td>
+<td>Orte</td>
+<td>Name oder Kürzel, wie es in Anton steht</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Dieselbe Kennung stellt den Eintrag an die erste Stelle, auch wenn er anders heisst. Automatisch zugeordnet wird er nur, wenn der Name ähnlich ist.</li>
+<li>Eine andere Kennung oder ein anderes Jahr zieht 20 Punkte ab. Ein solcher Eintrag wird nie automatisch zugeordnet.</li>
+<li>Fehlt die Angabe in der Tabelle oder in Anton, zählt der Name allein.</li>
+</ul>
+<p>Einen Treffer von Hand sucht man in OpenRefine mit <strong>Search for match</strong>; Anton schlägt beim Tippen Einträge vor.</p>
+<h2 id="daten-aus-anton-in-die-tabelle-holen">Daten aus Anton in die Tabelle holen<a class="headerlink" href="#daten-aus-anton-in-die-tabelle-holen" title="Permanent link">&para;</a></h2>
+<p>Nach dem Abgleich lassen sich Angaben der zugeordneten Einträge als neue Spalten holen: in der abgeglichenen Spalte <strong>Edit column → Add columns from reconciled values</strong> wählen und die gewünschten Eigenschaften anklicken. Leer bleiben Zeilen ohne zugeordneten Eintrag.</p>
+<ul>
+<li>Alle Register: Name, weitere Namen, Typ, Beschreibung, dauerhafter Link und die Kennungen der Normdateien, etwa die GND-Nummer.</li>
+<li>Akteur:innen: Anfangs- und Enddatum, dazu das Geschlecht, sofern das Archiv es öffentlich zeigt.</li>
+<li>Orte: Gemeinde, Kanton, Land, Adresse und Koordinaten.</li>
+</ul>
+<p>Anton gibt nur aus, was auch die öffentliche Schnittstelle zeigt. Interne Kommentare und gesperrte Akteur:innen sind nicht dabei. Hat ein Eintrag mehrere Werte, legt OpenRefine dafür weitere Zeilen an.</p>
 <h2 id="grenzen">Grenzen<a class="headerlink" href="#grenzen" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Höchstens 50 Abfragen je Anfrage und 25 Treffer je Abfrage, ohne Angabe 5.</li>
-<li>Der Dienst vergleicht nur den Namen: Weitere Spalten wie Lebensdaten oder GND-Nummer fliessen nicht ein.</li>
-<li>Daten aus Anton in die Tabelle nachladen (Data Extension) und Vorschläge beim Tippen (Suggest) gibt es nicht.</li>
+<li>Höchstens 100 Einträge und 50 Eigenschaften je Anfrage beim Holen von Daten.</li>
 </ul>
 <h2 id="direkt-abfragen">Direkt abfragen<a class="headerlink" href="#direkt-abfragen" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://&lt;archiv&gt;/api/actors/reconcile<span class="w"> </span><span class="se">\</span>
