@@ -217,7 +217,7 @@ nützlich, wenn eine Datei zu gross für den Browser-Upload ist:
 php artisan media:add file.jpg --env=besenval --id=123
 ```
 
-**`media:check-names`**{#mediacheck-names} listet Medien, deren Datei nicht nach der Signatur ihres Datensatzes heisst. Ändert jemand eine Signatur, benennt Anton die Dateien selbst um; der Befehl findet ältere Abweichungen. `--fix` benennt sie nach einer Rückfrage um und behält die Bildnummern. Vorher die Liste durchsehen und mit dem Archiv absprechen: Ein Teil kann aus einer früheren Schreibregel für Dateinamen stammen. Master in der Cloud oder im Digitalen Archiv werden gelistet, aber nicht umbenannt.
+**`media:check-names`**{#mediacheck-names} listet Medien, deren Datei nicht nach der Signatur ihres Datensatzes heisst. Ändert jemand eine Signatur, benennt Anton die Dateien selbst um; der Befehl findet ältere Abweichungen. `--fix` benennt sie nach einer Rückfrage um und behält die Bildnummern. Vorher die Liste durchsehen und mit dem Archiv absprechen: Ein Teil kann aus einer früheren Schreibregel für Dateinamen stammen. Master in der Cloud oder im Digitalen Archiv werden gelistet, aber nicht umbenannt. Der Befehl listet auch Dateinamen und Bildnummern, die mehrere Medien eines Datensatzes tragen; diese benennt `--fix` nicht um. (Ab der Version nach v0.140.2; bis dahin vergab der Import über die Kommandozeile eine Nummer doppelt, wenn gesperrte Medien am Datensatz hingen.)
 
 ```bash
 php artisan media:check-names --env=besenval
@@ -694,7 +694,7 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `media:add` | Add a media file to an AntonObject |
 | `media:audit-orphan-folders` | Report (and optionally remove) media folders that no media row owns (#648). |
 | `media:check` | Check Media. level 1: Mediacount. Count media in Database and Filesystem. level 2: Media from … |
-| `media:check-names` | List media whose file name does not match the identifier of their record, and rename them with… |
+| `media:check-names` | List media whose file name does not match the identifier of their record or is given twice, an… |
 | `media:checksum` | Compute SHA-512 for media without one, verifying each file against its stored MD5 (#574) |
 | `media:conversions` | Create media conversions. The select options are exclusive. If you do not specify a conversion… |
 | `media:count-pdf-pages` | Count PDF pages per fonds using pdfinfo. Shows page count statistics grouped by fonds (Bestand). |
