@@ -4,11 +4,57 @@ Die Formatliste sagt, welche Formate ein Archiv bevorzugt und akzeptiert, Format
 
 - **Vorgabe:** Ohne eigene Liste gilt die Liste von k & r. Sie ist die maschinenlesbare Fassung der Format-Seiten ([Bilder](formate-bild.md), [PDF](formate-pdf.md), [Text](formate-text.md), [Audio und Video](formate-av.md), [Tabellen und Präsentationen](formate-tabellen.md), [Container und XML](formate-uebrige.md)). Es sind Antons eigene Regeln; wo NARA und KOST auseinandergehen, etwa bei ODT und DOCX, folgt sie der NARA.
 - **Eigene Liste:** Unter **Admin → Preservation Planning → Formatliste** sieht ein Admin die geltende Liste, die Medien ausserhalb davon und kann eine eigene Liste speichern: Stufen ändern, Einträge entfernen, eigene PUIDs hinzufügen. Die eigene Liste ersetzt die Vorgabe ganz; ein Knopf führt zur Vorgabe zurück. Jede Änderung steht im Sicherheitsprotokoll.
+- **Liste als Datei:** Wer mehrere Archive betreut, stellt die Liste in einem zusammen und übernimmt sie in den anderen. Auf derselben Seite unter **Liste als Datei** liefert **Als JSON exportieren** die geltende Liste, **JSON importieren** nimmt sie entgegen (anton#933). Einzelheiten stehen [unten](#liste-als-json-datei).
 - **Warnen oder abweisen:** Was mit einer Datei geschieht, deren Format nicht auf der Liste steht oder nicht akzeptiert ist, stellt das Archiv auf derselben Seite unter **Formate ausserhalb der Liste** ein (anton#881). Steht dort **Annehmen, mit Hinweis am Medium** (Vorgabe), übernimmt Anton sie trotzdem. Wer sie hochgeladen hat, sieht nach dem Speichern einen Hinweis, und am Medium steht das Ereignis «Formatliste» als gelbe Prüfung. Beim QR-Upload, dessen Dateien im Hintergrund abgelegt werden, und bei Excel-, SIP- und Verzeichnisimport gibt es nur das Ereignis.
 - **Abweisen:** Mit **Abweisen, nicht speichern** speichert Anton eine solche Datei nicht. Wer sie hochgeladen oder importiert hat, erfährt, dass ihr Format nicht auf der Formatliste steht; beim SIP- und Excel-Import steht es im Protokoll des Laufs. Beim Excel-Import zeigt die Prüfung vor dem Import unter **Formatliste: Dateien ausserhalb werden abgewiesen**, welche Dateien der Tabelle das treffen würde, damit sich die Tabelle vorher bereinigen lässt. Nie abgewiesen werden der native Rundlauf (`anton:import-native`) und Migrationsimporte, weil sie schon vorhandene Bestände bringen.
 - **Nicht bestimmte Formate:** Eine Datei, deren Format sich nicht bestimmen liess, nimmt Anton in der Vorgabe an; am Medium steht dann das Ereignis der Formaterkennung ohne Ergebnis. Wer auch solche Dateien abweisen will, schaltet unter den beiden Knöpfen **Auch Dateien abweisen, deren Format sich nicht bestimmen lässt** ein. Das wirkt nur zusammen mit **Abweisen**, und nur wo Siegfried installiert ist: Ohne Werkzeug liesse sich kein Format bestimmen, und jede Datei würde abgewiesen. Die Prüfung vor dem Excel-Import nennt solche Dateien mit «Würde abgewiesen: Format nicht bestimmt». Lotte erhält die Einstellung zusammen mit der Formatliste und lässt solche Dateien ohne das Häkchen mit einer Warnung ein, wie Anton.
 - **Gleiche PUID, verschiedene Bedingungen:** Ein PUID unterscheidet nicht alles, was die Format-Seiten unterscheiden. TIFF mit Deflate und TIFF mit LZW haben denselben PUID; die Prüfung nimmt die beste Stufe. Bedingungen wie «ohne Passwort» stehen nur als Text da.
 - **Archivdateien:** Wird ein ZIP, GZ oder TAR als Verzeichnis importiert, wird jede entpackte Datei geprüft; als Datei gespeichert, sieht Anton nicht hinein.
+
+## Liste als JSON-Datei
+
+1. Im ersten Archiv die Liste anpassen und mit **Als JSON exportieren** herunterladen. Das können alle Admins.
+2. Im zweiten Archiv die Datei unter **JSON importieren** auswählen. Dafür braucht es die Befugnis «Digitale Archivierung ändern», wie für das Formular.
+3. Anton prüft die Datei und zeigt, was sich ändert: neue, geänderte und entfallende Einträge und welche PUIDs neu oder nicht mehr angenommen werden. Gespeichert ist bis hierher nichts.
+4. **Als eigene Liste übernehmen** ersetzt die eigene Liste ganz. Die Änderung steht im Sicherheitsprotokoll.
+
+Stimmt an der Datei etwas nicht, nennt Anton jeden Fehler mit Eintrag und Feld, und die Liste bleibt, wie sie ist.
+
+**Warnen oder abweisen** steht nicht in der Datei und bleibt beim Import unverändert. Weist das Archiv Formate ausserhalb der Liste ab, gilt die neue Liste ab sofort für jede neue Datei; die Vorschau weist darauf hin.
+
+Die Feldnamen sind englisch:
+
+```json
+{
+  "version": "1.0",
+  "title": "Gemeinsame Liste",
+  "entries": [
+    {
+      "key": "odt",
+      "name": "ODT (OpenDocument Text)",
+      "category": "text",
+      "level": "preferred",
+      "puids": ["fmt/136", "fmt/290", "fmt/291"],
+      "note": "without a password"
+    }
+  ]
+}
+```
+
+| Feld | Pflicht | Wert |
+|---|---|---|
+| `key` | ja | Kennung, in der Liste eindeutig: Kleinbuchstaben, Ziffern, `-` und `_` |
+| `name` | ja | Format mit Version |
+| `category` | ja | `image`, `pdf`, `text`, `spreadsheet`, `presentation`, `audio`, `video`, `other` |
+| `level` | ja | `preferred`, `accepted`, `not_accepted` |
+| `puids` | ja | PRONOM-PUIDs, mindestens einer |
+| `note` | nein | Bedingung oder Bemerkung; Anton prüft sie nicht |
+
+Einträge der Vorgabe exportiert Anton mit englischem Namen. Bleiben Kennung und Name unverändert, zeigt das andere Archiv sie trotzdem in der Sprache der Oberfläche. Ein geänderter Name erscheint überall so, wie er in der Datei steht.
+
+Das JSON-Schema (2020-12) lässt sich auf der Seite herunterladen, etwa um eine Datei vor dem Import zu prüfen. Dass jede Kennung nur einmal vorkommt, prüft erst Anton.
+
+## Die Vorgabe
 
 Die Tabellen unten sind aus Anton erzeugt (`scripts/gen-format-list.py`), PUIDs nach der DROID-Signaturdatei V125.
 

@@ -4,11 +4,55 @@ The format list says which formats an archive prefers and accepts, format by for
 
 - **Default:** Without a list of its own, the list of k & r applies. It is the machine-readable version of the format pages ([images](formate-bild.md), [PDF](formate-pdf.md), [text](formate-text.md), [audio and video](formate-av.md), [spreadsheets and presentations](formate-tabellen.md), [containers and XML](formate-uebrige.md)). These are Anton's own rules; where NARA and KOST part ways, as with ODT and DOCX, it follows NARA.
 - **Own list:** Under **Admin → Preservation Planning → Format list** an admin sees the list in force and the media outside it, and can save an own list: change levels, remove entries, add PUIDs. The own list replaces the default entirely; a button goes back to the default. Every change is recorded in the security log.
+- **List as a file:** Whoever looks after several archives puts the list together in one and takes it over in the others. On the same page, under **List as a file**, **Export as JSON** gives the list in force and **Import JSON** takes one in (anton#933). Details are [below](#list-as-a-json-file).
 - **Warn or refuse:** What becomes of a file whose format is not on the list or not accepted, the archive sets on the same page under **Formats outside the list** (anton#881). With **Take it, with a notice on the medium** (the default), Anton takes it all the same. Whoever uploaded it sees a notice after saving, and the medium carries the event «Format list» as a yellow check. The QR upload, whose files are stored in the background, and Excel, SIP and directory imports record the event only.
 - **Refuse:** With **Refuse it, do not store it** Anton does not store such a file. Whoever uploaded or imported it learns that its format is not on the format list; for SIP and Excel imports it is in the run's log. For an Excel import, the check before the import shows under **Format list: files outside it are refused** which files of the table that would affect, so the table can be cleaned up beforehand. Never refused are the native round trip (`anton:import-native`) and migration imports, since they bring existing holdings.
 - **Unidentified formats:** A file whose format could not be identified is taken by default; its medium then carries the identification event without a result. To refuse such files too, switch on **Also refuse files whose format cannot be identified** below the two buttons. It works only together with **Refuse**, and only where Siegfried is installed: without the tool no format could be identified, and every file would be refused. The check before an Excel import names such files with «Would be refused: format not identified». Lotte receives the setting together with the format list and, without the tick, lets such files in with a warning, as Anton does.
 - **One PUID, different conditions:** A PUID does not tell apart everything the format pages do. TIFF with Deflate and TIFF with LZW share one PUID; the check takes the best level. Conditions such as «without a password» are text only.
 - **Archive files:** A ZIP, GZ or TAR imported as a directory has each extracted file checked; saved as a file, Anton does not look inside.
+
+## List as a JSON file
+
+1. In the first archive, adjust the list and download it with **Export as JSON**. Every admin can do this.
+2. In the second archive, choose the file under **Import JSON**. This takes the capability to change digital archiving, as the form does.
+3. Anton checks the file and shows what changes: new, changed and dropped entries, and which PUIDs are newly or no longer accepted. Nothing is saved so far.
+4. **Take over as own list** replaces the own list as a whole. The change is recorded in the security log.
+
+If something is wrong with the file, Anton names each fault with entry and field, and the list stays as it is.
+
+**Warn or refuse** is not in the file and is left alone by the import. Where the archive refuses formats outside the list, the new list applies at once to every new file; the preview points this out.
+
+```json
+{
+  "version": "1.0",
+  "title": "Common list",
+  "entries": [
+    {
+      "key": "odt",
+      "name": "ODT (OpenDocument Text)",
+      "category": "text",
+      "level": "preferred",
+      "puids": ["fmt/136", "fmt/290", "fmt/291"],
+      "note": "without a password"
+    }
+  ]
+}
+```
+
+| Field | Required | Value |
+|---|---|---|
+| `key` | yes | identifier, unique within the list: lower-case letters, digits, `-` and `_` |
+| `name` | yes | format with its version |
+| `category` | yes | `image`, `pdf`, `text`, `spreadsheet`, `presentation`, `audio`, `video`, `other` |
+| `level` | yes | `preferred`, `accepted`, `not_accepted` |
+| `puids` | yes | PRONOM PUIDs, at least one |
+| `note` | no | condition or remark; Anton does not check it |
+
+Anton exports the default's entries with their English name. While identifier and name stay unchanged, the other archive still shows them in the language of the interface. A changed name appears everywhere as it stands in the file.
+
+The JSON schema (2020-12) can be downloaded on the page, for instance to check a file before importing it. That each identifier occurs only once is checked by Anton alone.
+
+## The default
 
 The tables below are generated from Anton (`scripts/gen-format-list.py`), PUIDs after DROID signature file V125.
 
