@@ -524,7 +524,7 @@ php artisan record:show 143 --env=besenval
 php artisan record:show 143 --env=besenval --as=guest
 ```
 
-Both take an id, a UUID or a reference code. Digits alone are read as an id. Where several records have the same reference code, the command lists them instead of choosing one. (Both from the version after v0.140.2.)
+Both take an id, a UUID or a reference code. Digits alone are read as an id. Where several records have the same reference code, the command lists them instead of choosing one. (Both from v0.141.0.)
 
 **`anton:doctor`**{#antondoctor} checks an installation for consistency — the
 same checks as the interface under [Anton Doctor](doctor.md), only scriptable:

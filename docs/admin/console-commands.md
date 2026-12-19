@@ -532,7 +532,7 @@ php artisan record:show 143 --env=besenval
 php artisan record:show 143 --env=besenval --as=guest
 ```
 
-Beide nehmen Id, UUID oder Signatur. Eine Angabe nur aus Ziffern gilt als Id. Tragen mehrere Datensätze dieselbe Signatur, listet der Befehl sie auf, statt einen zu wählen. (Beide ab der Version nach v0.140.2.)
+Beide nehmen Id, UUID oder Signatur. Eine Angabe nur aus Ziffern gilt als Id. Tragen mehrere Datensätze dieselbe Signatur, listet der Befehl sie auf, statt einen zu wählen. (Beide ab v0.141.0.)
 
 **`anton:doctor`**{#antondoctor} prüft eine Installation auf Konsistenz — dieselben Prüfungen
 wie die Oberfläche unter [Anton Doctor](doctor.md), nur skriptfähig:
