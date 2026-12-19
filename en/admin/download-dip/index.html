@@ -4968,7 +4968,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/download-dip/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-10-25</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -5048,7 +5048,9 @@ objects (without children of their own) that carry media are included.</p>
 <h2 id="batch-export-from-the-console">Batch export from the console<a class="headerlink" href="#batch-export-from-the-console" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-dip<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;<span class="w"> </span>--ids<span class="o">=</span><span class="m">42</span>,77,103<span class="w"> </span>--target-dir<span class="o">=</span>/path/to/target
 </code></pre></div>
-<p><code>--target-dir</code> is optional (default: the transfer directory). The CLI export
+<p><code>--target-dir</code> is optional. Without it the packages go to the archive's export
+folder (<code>customers/&lt;slug&gt;/export</code>), which cannot be reached from outside; up to
+v0.140.2 it was the public transfer directory. The CLI export
 always uses <code>CreateDip</code> for the BagIt DIP and places the ZIPs in the target directory instead of
 deleting them after delivery as the web download does.</p>
 <div class="admonition note">

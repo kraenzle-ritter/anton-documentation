@@ -4968,7 +4968,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/download-dip/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-10-25</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -5051,7 +5051,9 @@ Setting eintragen.</p>
 <h2 id="stapel-export-uber-die-konsole">Stapel-Export über die Konsole<a class="headerlink" href="#stapel-export-uber-die-konsole" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-dip<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;<span class="w"> </span>--ids<span class="o">=</span><span class="m">42</span>,77,103<span class="w"> </span>--target-dir<span class="o">=</span>/pfad/zum/ziel
 </code></pre></div>
-<p><code>--target-dir</code> ist optional (Default: Transfer-Verzeichnis). Der
+<p><code>--target-dir</code> ist optional. Ohne Angabe landen die Pakete im Export-Ordner
+des Archivs (<code>customers/&lt;slug&gt;/export</code>), der von aussen nicht erreichbar ist;
+bis v0.140.2 war es das öffentliche Transfer-Verzeichnis. Der
 CLI-Export nutzt für das BagIt-DIP immer <code>CreateDip</code> und legt die ZIPs im Zielverzeichnis
 ab, statt sie wie der Web-Download nach der Auslieferung zu löschen.</p>
 <div class="admonition note">

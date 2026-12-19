@@ -1252,17 +1252,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suchen" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Suchen
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#volltext-aus-dem-suchindex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4797,17 +4786,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suchen" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Suchen
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#volltext-aus-dem-suchindex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4846,7 +4824,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/record-search/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/record-search/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/record-search/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -4858,7 +4836,8 @@
 
 
 <h1 id="suche-uber-der-liste">Suche über der Liste<a class="headerlink" href="#suche-uber-der-liste" title="Permanent link">&para;</a></h1>
-<p>Die Suche über der Liste ersetzt die Seite der erweiterten Suche: Ein Klick auf die Lupe öffnet über der Verzeichnungstabelle alle Suchkriterien an einem Ort. Die Tabelle darunter zeigt die Treffer und behält ihre eigenen Filter. Das Archiv schaltet die Suche ein (<code>record_search</code>); ohne diese Einstellung bleibt die bisherige Seite der erweiterten Suche.</p>
+<p>Eine neue Suche im Archivkatalog ist im Versuch: Suche und Filter sollen in einer Zeile über der Tabelle stehen. Einzelne Archive probieren sie mit uns aus. Bis sie fertig ist, kann sich noch einiges ändern; die Beschreibung folgt danach. Wer sie ausprobieren möchte, meldet sich bei k &amp; r.</p>
+<p>Sonst gilt die Seite der <a href="../search/">erweiterten Suche</a>. Diese Seite beschreibt die Filter über den Listen.</p>
 <h2 id="filter-uber-jeder-liste">Filter über jeder Liste<a class="headerlink" href="#filter-uber-jeder-liste" title="Permanent link">&para;</a></h2>
 <p>Über jeder Liste von Verzeichnungseinheiten stehen zwei Filter:</p>
 <table>
@@ -4880,20 +4859,9 @@
 </tbody>
 </table>
 <p>Beide Filter grenzen nur die Liste darunter ein, nicht die übrige Seite. Den Zeitraum zeigt Anton nur, wo das Archiv ihn gewählt hat (<code>list_filters</code>, siehe <a href="#einstellungen">Einstellungen</a>); sonst steht der Textfilter allein. Wie viele Zeilen eine Liste zeigt, steht nicht mehr über der Liste, sondern im <a href="../profile/">Profil</a> unter «Einträge pro Seite».</p>
-<h2 id="suchen">Suchen<a class="headerlink" href="#suchen" title="Permanent link">&para;</a></h2>
-<p>Die Lupe öffnet die Suche über der Tabelle. Sie hat:</p>
-<ul>
-<li><strong>Volltext durchsuchen:</strong> das Suchfeld; es versteht dieselbe Schreibweise wie die <a href="../search/">Volltextsuche</a> (Anführungszeichen für Phrasen, Minus zum Ausschliessen)</li>
-<li><strong>Archivbaum:</strong> grenzt die Suche auf einen Teil des Archivs ein und erfasst alles darunter; <strong>Ganzer Archivbaum</strong> hebt die Eingrenzung auf</li>
-<li><strong>Filter:</strong> die Facetten des Archivs, etwa Verzeichnungsstufe, Objekttyp oder Schlagwörter, mit der Zahl der Treffer</li>
-<li><strong>Zeitraum:</strong> wie über der Liste</li>
-<li><strong>Erweiterte Suche:</strong> einzelne Bedingungen auf bestimmte Felder; <strong>Bedingung hinzufügen</strong> fügt eine weitere hinzu, <strong>Anwenden</strong> sucht</li>
-</ul>
-<p>Alle Kriterien wirken zusammen. <strong>Suche ausblenden</strong> schliesst den Bereich; die gewählten Kriterien bleiben als Chips über der Tabelle stehen und lassen sich dort einzeln entfernen. <strong>Neue Suche</strong> setzt alles zurück.</p>
-<p>Blättern in der Detailansicht, der Weg zurück zur Liste und die Exporte beziehen sich auf die Treffer, die die Tabelle zeigt.</p>
 <h2 id="volltext-aus-dem-suchindex">Volltext aus dem Suchindex<a class="headerlink" href="#volltext-aus-dem-suchindex" title="Permanent link">&para;</a></h2>
 <p>Archive mit <a href="../../admin/typesense/">Typesense</a> können den Volltext dieser Suche aus dem Suchindex holen (<code>record_search_index</code>). Der Suchindex toleriert Tippfehler und findet Treffer im Text von Medien, etwa in PDFs. Archivbaum, Filter, Zeitraum, Sortierung und Seiten kommen weiterhin aus der Datenbank; Tabelle, Trefferzahl und Exporte zeigen darum dieselben Verzeichnungseinheiten.</p>
-<p>Findet der Suchindex mehr als 5000 Treffer oder antwortet er nicht, sucht die Datenbank. Interne Konten (ab der Rolle <code>user_intern</code>) sehen beim Suchfeld, wer geantwortet hat: «Volltext aus dem Suchindex» oder «Volltext aus der Datenbank».</p>
+<p>Findet der Suchindex mehr als 5000 Treffer oder antwortet er nicht, sucht die Datenbank.</p>
 <h2 id="einstellungen">Einstellungen<a class="headerlink" href="#einstellungen" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4906,7 +4874,7 @@
 <tbody>
 <tr>
 <td><code>record_search</code></td>
-<td>Suche über der Liste statt Seite der erweiterten Suche</td>
+<td>Neue Suche im Archivkatalog für alle einschalten; im Versuch, bitte nur nach Absprache</td>
 <td>aus</td>
 </tr>
 <tr>

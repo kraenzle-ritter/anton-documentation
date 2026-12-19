@@ -1252,17 +1252,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#searching" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Searching
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#full-text-from-the-search-index" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4797,17 +4786,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#searching" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Searching
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#full-text-from-the-search-index" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4846,7 +4824,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/record-search/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/record-search/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/record-search/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -4858,7 +4836,8 @@
 
 
 <h1 id="search-above-the-list">Search above the list<a class="headerlink" href="#search-above-the-list" title="Permanent link">&para;</a></h1>
-<p>The search above the list replaces the page of the advanced search: a click on the magnifier opens every search criterion in one place above the record table. The table below shows the hits and keeps its own filters. The archive switches the search on (<code>record_search</code>); without this setting the previous page of the advanced search stays.</p>
+<p>A new search in the catalogue is on trial: search and filters are to stand in one row above the table. Some archives are trying it out with us. Until it is finished, things may still change; the description follows then. If you would like to try it, contact k &amp; r.</p>
+<p>Otherwise the page of the <a href="../search/">advanced search</a> applies. This page describes the filters above the lists.</p>
 <h2 id="filters-above-every-list">Filters above every list<a class="headerlink" href="#filters-above-every-list" title="Permanent link">&para;</a></h2>
 <p>Above every list of records there are two filters:</p>
 <table>
@@ -4880,20 +4859,9 @@
 </tbody>
 </table>
 <p>Both filters narrow only the list below them, not the rest of the page. Anton shows the time range only where the archive has chosen it (<code>list_filters</code>, see <a href="#settings">Settings</a>); otherwise the text filter stands alone. How many rows a list shows is no longer chosen above the list but in the <a href="../profile/">profile</a> under «Items per page».</p>
-<h2 id="searching">Searching<a class="headerlink" href="#searching" title="Permanent link">&para;</a></h2>
-<p>The magnifier opens the search above the table. It has:</p>
-<ul>
-<li><strong>Search full text:</strong> the search field; it understands the same notation as the <a href="../search/">full-text search</a> (quotes for phrases, minus to exclude)</li>
-<li><strong>Archive tree:</strong> narrows the search to part of the archive and covers everything below it; <strong>Whole archive tree</strong> removes the restriction</li>
-<li><strong>Filters:</strong> the archive's facets, such as level of description, object type or keywords, with the number of hits</li>
-<li><strong>Time range:</strong> as above the list</li>
-<li><strong>Advanced search:</strong> single conditions on particular fields; <strong>Add condition</strong> adds another, <strong>Apply</strong> searches</li>
-</ul>
-<p>All criteria work together. <strong>Hide search</strong> closes the area; the chosen criteria stay as chips above the table and can be removed there one by one. <strong>New search</strong> resets everything.</p>
-<p>Paging on the detail page, the way back to the list and the exports refer to the hits the table shows.</p>
 <h2 id="full-text-from-the-search-index">Full text from the search index<a class="headerlink" href="#full-text-from-the-search-index" title="Permanent link">&para;</a></h2>
 <p>Archives with <a href="../../admin/typesense/">Typesense</a> can take the full text of this search from the search index (<code>record_search_index</code>). The search index tolerates typos and finds hits in the text of media, such as PDFs. Archive tree, filters, period, sort order and pages still come from the database; table, number of hits and exports therefore show the same records.</p>
-<p>If the search index finds more than 5000 hits or does not answer, the database searches. Internal accounts (from the role <code>user_intern</code>) see beside the search field which one answered: «Full text from the search index» or «Full text from the database».</p>
+<p>If the search index finds more than 5000 hits or does not answer, the database searches.</p>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4906,7 +4874,7 @@
 <tbody>
 <tr>
 <td><code>record_search</code></td>
-<td>Search above the list instead of the page of the advanced search</td>
+<td>Switch on the new search in the catalogue for everybody; on trial, please only by arrangement</td>
 <td>off</td>
 </tr>
 <tr>

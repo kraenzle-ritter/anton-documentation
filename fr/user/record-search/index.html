@@ -1252,17 +1252,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rechercher" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rechercher
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#texte-integral-depuis-lindex-de-recherche" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2401,17 +2390,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rechercher" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rechercher
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#texte-integral-depuis-lindex-de-recherche" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2450,7 +2428,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/record-search/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/record-search/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/record-search/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -2462,7 +2440,8 @@
 
 
 <h1 id="recherche-au-dessus-de-la-liste">Recherche au-dessus de la liste<a class="headerlink" href="#recherche-au-dessus-de-la-liste" title="Permanent link">&para;</a></h1>
-<p>La recherche au-dessus de la liste remplace la page de la recherche avancée : un clic sur la loupe ouvre tous les critères de recherche en un seul endroit, au-dessus du tableau des unités de description. Le tableau en dessous affiche les résultats et garde ses propres filtres. L’archive active la recherche (<code>record_search</code>) ; sans ce paramètre, l’ancienne page de la recherche avancée reste en place.</p>
+<p>Une nouvelle recherche dans le catalogue est à l’essai : la recherche et les filtres doivent figurer sur une ligne au-dessus du tableau. Quelques services d’archives l’essaient avec nous. Elle peut encore changer jusqu’à son achèvement ; la description suivra. Si vous souhaitez l’essayer, contactez k &amp; r.</p>
+<p>Sinon, la page de la <a href="../search/">recherche avancée</a> s’applique. Cette page décrit les filtres au-dessus des listes.</p>
 <h2 id="filtres-au-dessus-de-chaque-liste">Filtres au-dessus de chaque liste<a class="headerlink" href="#filtres-au-dessus-de-chaque-liste" title="Permanent link">&para;</a></h2>
 <p>Au-dessus de chaque liste d’unités de description figurent deux filtres :</p>
 <table>
@@ -2484,20 +2463,9 @@
 </tbody>
 </table>
 <p>Les deux filtres ne restreignent que la liste en dessous, pas le reste de la page. Anton n’affiche la période que là où l’archive l’a choisie (<code>list_filters</code>, voir <a href="#parametres">Paramètres</a>) ; sinon, le filtre de texte reste seul. Le nombre de lignes d’une liste ne se choisit plus au-dessus de la liste, mais dans le <a href="../profile/">profil</a> sous « Éléments par page ».</p>
-<h2 id="rechercher">Rechercher<a class="headerlink" href="#rechercher" title="Permanent link">&para;</a></h2>
-<p>La loupe ouvre la recherche au-dessus du tableau. Elle comprend :</p>
-<ul>
-<li><strong>Rechercher dans le texte intégral :</strong> le champ de recherche ; il comprend la même notation que la <a href="../search/">recherche plein texte</a> (guillemets pour les phrases, signe moins pour exclure)</li>
-<li><strong>Arborescence :</strong> limite la recherche à une partie de l’archive et couvre tout ce qui se trouve en dessous ; <strong>Toute l’arborescence</strong> lève la limitation</li>
-<li><strong>Filtres :</strong> les facettes de l’archive, par exemple niveau de description, type d’objet ou mots-clés, avec le nombre de résultats</li>
-<li><strong>Période :</strong> comme au-dessus de la liste</li>
-<li><strong>Recherche avancée :</strong> des conditions sur des champs précis ; <strong>Ajouter une condition</strong> en ajoute une, <strong>Appliquer</strong> lance la recherche</li>
-</ul>
-<p>Tous les critères agissent ensemble. <strong>Masquer la recherche</strong> ferme la zone ; les critères choisis restent sous forme de puces au-dessus du tableau et peuvent y être retirés un par un. <strong>Nouvelle recherche</strong> remet tout à zéro.</p>
-<p>La navigation dans la vue détaillée, le retour à la liste et les exports se rapportent aux résultats affichés dans le tableau.</p>
 <h2 id="texte-integral-depuis-lindex-de-recherche">Texte intégral depuis l’index de recherche<a class="headerlink" href="#texte-integral-depuis-lindex-de-recherche" title="Permanent link">&para;</a></h2>
 <p>Les archives équipées de <a href="../../admin/typesense/">Typesense</a> peuvent tirer le texte intégral de cette recherche de l’index de recherche (<code>record_search_index</code>). L’index tolère les fautes de frappe et trouve des résultats dans le texte des médias, par exemple des PDF. Arborescence, filtres, période, tri et pages proviennent toujours de la base de données ; le tableau, le nombre de résultats et les exports montrent donc les mêmes unités.</p>
-<p>Si l’index trouve plus de 5000 résultats ou ne répond pas, la base de données effectue la recherche. Les comptes internes (à partir du rôle <code>user_intern</code>) voient à côté du champ de recherche qui a répondu : « Texte intégral depuis l’index de recherche » ou « Texte intégral depuis la base de données ».</p>
+<p>Si l’index trouve plus de 5000 résultats ou ne répond pas, la base de données effectue la recherche.</p>
 <h2 id="parametres">Paramètres<a class="headerlink" href="#parametres" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2510,7 +2478,7 @@
 <tbody>
 <tr>
 <td><code>record_search</code></td>
-<td>Recherche au-dessus de la liste au lieu de la page de la recherche avancée</td>
+<td>Activer la nouvelle recherche du catalogue pour tout le monde ; à l’essai, uniquement après entente</td>
 <td>désactivé</td>
 </tr>
 <tr>

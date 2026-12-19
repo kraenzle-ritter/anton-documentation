@@ -1252,17 +1252,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cercare" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cercare
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#testo-completo-dallindice-di-ricerca" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2401,17 +2390,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cercare" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cercare
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#testo-completo-dallindice-di-ricerca" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2450,7 +2428,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/user/record-search/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/record-search/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/record-search/" hreflang="fr" lang="fr">Français</a><span class="page-meta__lang page-meta__lang--current" lang="it">Italiano</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-18</span>
     </div>
   
   
@@ -2462,7 +2440,8 @@
 
 
 <h1 id="ricerca-sopra-lelenco">Ricerca sopra l’elenco<a class="headerlink" href="#ricerca-sopra-lelenco" title="Permanent link">&para;</a></h1>
-<p>La ricerca sopra l’elenco sostituisce la pagina della ricerca avanzata: un clic sulla lente apre tutti i criteri di ricerca in un unico punto, sopra la tabella delle unità di descrizione. La tabella sottostante mostra i risultati e mantiene i propri filtri. L’archivio attiva la ricerca (<code>record_search</code>); senza questa impostazione resta la pagina precedente della ricerca avanzata.</p>
+<p>Una nuova ricerca nel catalogo è in prova: ricerca e filtri staranno in una riga sopra la tabella. Alcuni archivi la stanno provando con noi. Fino al completamento può ancora cambiare; la descrizione seguirà. Chi desidera provarla può contattare k &amp; r.</p>
+<p>Altrimenti vale la pagina della <a href="../search/">ricerca avanzata</a>. Questa pagina descrive i filtri sopra gli elenchi.</p>
 <h2 id="filtri-sopra-ogni-elenco">Filtri sopra ogni elenco<a class="headerlink" href="#filtri-sopra-ogni-elenco" title="Permanent link">&para;</a></h2>
 <p>Sopra ogni elenco di unità di descrizione ci sono due filtri:</p>
 <table>
@@ -2484,20 +2463,9 @@
 </tbody>
 </table>
 <p>Entrambi i filtri restringono solo l’elenco sottostante, non il resto della pagina. Anton mostra il periodo solo dove l’archivio l’ha scelto (<code>list_filters</code>, vedi <a href="#impostazioni">Impostazioni</a>); altrimenti il filtro di testo resta da solo. Il numero di righe di un elenco non si sceglie più sopra l’elenco, ma nel <a href="../profile/">profilo</a> alla voce «Elementi per pagina».</p>
-<h2 id="cercare">Cercare<a class="headerlink" href="#cercare" title="Permanent link">&para;</a></h2>
-<p>La lente apre la ricerca sopra la tabella. Comprende:</p>
-<ul>
-<li><strong>Cerca nel testo completo:</strong> il campo di ricerca; capisce la stessa notazione della <a href="../search/">ricerca full text</a> (virgolette per le frasi, segno meno per escludere)</li>
-<li><strong>Albero archivistico:</strong> limita la ricerca a una parte dell’archivio e comprende tutto ciò che sta sotto; <strong>Intero albero archivistico</strong> toglie la limitazione</li>
-<li><strong>Filtri:</strong> le faccette dell’archivio, per esempio livello di descrizione, tipo di oggetto o parole chiave, con il numero di risultati</li>
-<li><strong>Periodo:</strong> come sopra l’elenco</li>
-<li><strong>Ricerca avanzata:</strong> singole condizioni su campi precisi; <strong>Aggiungi condizione</strong> ne aggiunge un’altra, <strong>Applica</strong> avvia la ricerca</li>
-</ul>
-<p>Tutti i criteri agiscono insieme. <strong>Nascondi la ricerca</strong> chiude l’area; i criteri scelti restano come chip sopra la tabella e lì si possono togliere uno per uno. <strong>Nuova ricerca</strong> azzera tutto.</p>
-<p>Lo scorrimento nella vista di dettaglio, il ritorno all’elenco e le esportazioni si riferiscono ai risultati mostrati nella tabella.</p>
 <h2 id="testo-completo-dallindice-di-ricerca">Testo completo dall’indice di ricerca<a class="headerlink" href="#testo-completo-dallindice-di-ricerca" title="Permanent link">&para;</a></h2>
 <p>Gli archivi con <a href="../../admin/typesense/">Typesense</a> possono prendere il testo completo di questa ricerca dall’indice di ricerca (<code>record_search_index</code>). L’indice tollera gli errori di battitura e trova risultati nel testo dei media, per esempio nei PDF. Albero archivistico, filtri, periodo, ordinamento e pagine provengono sempre dalla banca dati; tabella, numero di risultati ed esportazioni mostrano quindi le stesse unità.</p>
-<p>Se l’indice trova più di 5000 risultati o non risponde, cerca la banca dati. Gli account interni (dal ruolo <code>user_intern</code>) vedono accanto al campo di ricerca chi ha risposto: «Testo completo dall’indice di ricerca» o «Testo completo dalla banca dati».</p>
+<p>Se l’indice trova più di 5000 risultati o non risponde, cerca la banca dati.</p>
 <h2 id="impostazioni">Impostazioni<a class="headerlink" href="#impostazioni" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2510,7 +2478,7 @@
 <tbody>
 <tr>
 <td><code>record_search</code></td>
-<td>Ricerca sopra l’elenco al posto della pagina della ricerca avanzata</td>
+<td>Attivare per tutti la nuova ricerca nel catalogo; in prova, solo previo accordo</td>
 <td>disattivato</td>
 </tr>
 <tr>

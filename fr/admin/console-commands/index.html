@@ -2507,6 +2507,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#record-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record: (2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#resources-2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2572,7 +2583,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-16</span>
+        <span class="page-meta__date">Last updated: 2026-12-19</span>
     </div>
   
   
@@ -2780,7 +2791,7 @@ mehr antwortet.</p>
 nützlich, wenn eine Datei zu gross für den Browser-Upload ist:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:add<span class="w"> </span>file.jpg<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--id<span class="o">=</span><span class="m">123</span>
 </code></pre></div>
-<p><strong id="mediacheck-names"><code>media:check-names</code></strong> listet Medien, deren Datei nicht nach der Signatur ihres Datensatzes heisst. Ändert jemand eine Signatur, benennt Anton die Dateien selbst um; der Befehl findet ältere Abweichungen. <code>--fix</code> benennt sie nach einer Rückfrage um und behält die Bildnummern. Vorher die Liste durchsehen und mit dem Archiv absprechen: Ein Teil kann aus einer früheren Schreibregel für Dateinamen stammen. Master in der Cloud oder im Digitalen Archiv werden gelistet, aber nicht umbenannt.</p>
+<p><strong id="mediacheck-names"><code>media:check-names</code></strong> listet Medien, deren Datei nicht nach der Signatur ihres Datensatzes heisst. Ändert jemand eine Signatur, benennt Anton die Dateien selbst um; der Befehl findet ältere Abweichungen. <code>--fix</code> benennt sie nach einer Rückfrage um und behält die Bildnummern. Vorher die Liste durchsehen und mit dem Archiv absprechen: Ein Teil kann aus einer früheren Schreibregel für Dateinamen stammen. Master in der Cloud oder im Digitalen Archiv werden gelistet, aber nicht umbenannt. Der Befehl listet auch Dateinamen und Bildnummern, die mehrere Medien eines Datensatzes tragen; diese benennt <code>--fix</code> nicht um. (Ab der Version nach v0.140.2; bis dahin vergab der Import über die Kommandozeile eine Nummer doppelt, wenn gesperrte Medien am Datensatz hingen.)</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval
 php<span class="w"> </span>artisan<span class="w"> </span>media:check-names<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--fix
 </code></pre></div>
@@ -3092,6 +3103,14 @@ Ist Inge nicht erreichbar, bleibt der Ordner ebenfalls.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:fill-gender<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--first-names<span class="w"> </span>--dry-run<span class="w"> </span>--output<span class="o">=</span>geschlecht.md
 </code></pre></div>
 <h2 id="diagnose">Diagnose<a class="headerlink" href="#diagnose" title="Permanent link">&para;</a></h2>
+<p><strong id="recordaccess"><code>record:access</code></strong> sagt, wer einen Datensatz und seine Medien sieht und welche Regel die anderen fernhält: das Archiv ist für Gäste geschlossen, der Datensatz ist gesperrt (mit dem obersten gesperrten Datensatz darüber) oder ein Entwurf, eine Schutzfrist läuft (mit Jahr und Herkunft), einzelne Medien sind gesperrt. Der Befehl nennt auch die Konten, die den Datensatz über einen zugewiesenen Teilbaum sehen, und weist auf Widersprüche hin, etwa einen offenen Datensatz unter einem gesperrten. Er liest nur.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>record:access<span class="w"> </span><span class="s2">"AFG 12/3"</span><span class="w"> </span>--env<span class="o">=</span>besenval
+</code></pre></div>
+<p><strong id="recordshow"><code>record:show</code></strong> zeigt einen Datensatz mit den Feldern der Detailseite und seinen Medien, ohne Angabe so, wie ihn das Personal sieht. <code>--as</code> zeigt ihn mit anderen Augen: <code>guest</code>, eine Rolle (<code>user</code>, <code>user_intern</code>, <code>editor</code>, <code>admin</code>) oder ein Benutzername. <code>--lang</code> wählt die Sprache, <code>--json</code> gibt Daten für Skripte aus. Galerie, Kommentare und Ausleihen gibt es nur auf der Seite; <code>--json</code> zählt solche Felder unter <code>not_described</code> auf. Auch dieser Befehl liest nur.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>record:show<span class="w"> </span><span class="m">143</span><span class="w"> </span>--env<span class="o">=</span>besenval
+php<span class="w"> </span>artisan<span class="w"> </span>record:show<span class="w"> </span><span class="m">143</span><span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--as<span class="o">=</span>guest
+</code></pre></div>
+<p>Beide nehmen Id, UUID oder Signatur. Eine Angabe nur aus Ziffern gilt als Id. Tragen mehrere Datensätze dieselbe Signatur, listet der Befehl sie auf, statt einen zu wählen. (Beide ab v0.141.0.)</p>
 <p><strong id="antondoctor"><code>anton:doctor</code></strong> prüft eine Installation auf Konsistenz — dieselben Prüfungen
 wie die Oberfläche unter <a href="../doctor/">Anton Doctor</a>, nur skriptfähig:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:doctor<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--all<span class="w"> </span>-vv
@@ -3559,7 +3578,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 <tr>
 <td><code>media:check-names</code></td>
-<td>List media whose file name does not match the identifier of their record, and rename them with…</td>
+<td>List media whose file name does not match the identifier of their record or is given twice, an…</td>
 </tr>
 <tr>
 <td><code>media:checksum</code></td>
@@ -3667,6 +3686,25 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>notification:send</code></td>
 <td>Create a system notification in one or all tenant databases.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="record-2">record: (2)<a class="headerlink" href="#record-2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record:access</code></td>
+<td>Say who sees a record and its media, and which rule keeps the others out</td>
+</tr>
+<tr>
+<td><code>record:show</code></td>
+<td>Show the fields and media of one record as its detail page does, for staff or with --as as som…</td>
 </tr>
 </tbody>
 </table>
