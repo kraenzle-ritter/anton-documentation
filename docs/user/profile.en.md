@@ -20,7 +20,7 @@ The settings apply to your own account only and take effect at once: every row h
 |---|---|
 | Items per page | how many rows a list shows; «Default» takes the archive's setting |
 | Hide comments in the detail view | hides the [comments](comments.md) in the detail view (only when comments are switched on) |
-| Hide the «?» for page help in the navigation | hides the «?» beside «Help» that leads to the matching page of this documentation |
+| “Help” in the navigation leads straight to the documentation, without a menu | otherwise “Help” opens a menu with the matching page (**About this page**) and the start page of this documentation |
 | Hide the «Archive tree» button | hides the [archive tree](hierarchy.md#archivbaum) beside the path (only where the archive offers it) |
 
 ### Editing

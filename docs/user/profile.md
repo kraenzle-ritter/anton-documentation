@@ -20,7 +20,7 @@ Die Einstellungen gelten nur für das eigene Konto und wirken sofort: Jede Zeile
 |---|---|
 | Einträge pro Seite | wie viele Zeilen eine Liste zeigt; «Standard» nimmt die Vorgabe des Archivs |
 | Kommentare in der Detailansicht ausblenden | blendet die [Kommentare](comments.md) in der Detailansicht aus (nur wenn Kommentare eingeschaltet sind) |
-| «?» für die Hilfe zu einer Seite in der Navigation ausblenden | blendet das «?» neben «Hilfe» aus, das auf die passende Seite dieser Dokumentation führt |
+| «Hilfe» in der Navigation führt direkt zur Dokumentation, ohne Menü | sonst öffnet «Hilfe» ein Menü mit der passenden Seite (**Zu dieser Seite**) und der Startseite dieser Dokumentation |
 | Knopf «Archivbaum» ausblenden | blendet den [Archivbaum](hierarchy.md#archivbaum) neben dem Pfad aus (nur wenn das Archiv ihn anbietet) |
 
 ### Bearbeitung

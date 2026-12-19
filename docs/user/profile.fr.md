@@ -14,7 +14,7 @@ L’[authentification à deux facteurs](2FA.md), les codes de récupération, le
 
 Les paramètres ne valent que pour votre compte et s’appliquent aussitôt : chaque ligne porte à droite un interrupteur ou un choix, une modification est reprise sans enregistrer. Certaines lignes n’apparaissent que si l’archive a activé la fonction ou si le rôle en a besoin.
 
-- **Affichage** : nombre d’entrées par page (« Standard » reprend la valeur de l’archive), masquer les commentaires dans la vue détaillée, masquer le « ? » de l’aide dans la navigation, masquer le bouton « Arborescence ».
+- **Affichage** : nombre d’entrées par page (« Standard » reprend la valeur de l’archive), masquer les commentaires dans la vue détaillée, ouvrir directement la documentation depuis « Aide », sans menu, masquer le bouton « Arborescence ».
 - **Édition** : afficher les champs dans toutes les langues, désactiver les [actions groupées](selection.md), masquer le bouton « Module de texte », afficher l’aide des champs, masquer le téléchargement « tableau de mise à jour » (admins), désactiver l’upload par code QR.
 - **Recherche** : [recherche pondérée](weighted-search.md) activée ou non ; « Standard » reprend la valeur de l’archive.
 

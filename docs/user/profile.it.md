@@ -14,7 +14,7 @@ L’[autenticazione a due fattori](2FA.md), i codici di recupero, le [passkey](p
 
 Le impostazioni valgono solo per il proprio account e hanno effetto subito: ogni riga ha a destra un interruttore o una scelta, e una modifica viene ripresa senza salvare. Alcune righe compaiono solo se l’archivio ha attivato la funzione o se il ruolo ne ha bisogno.
 
-- **Visualizzazione**: voci per pagina («Standard» riprende il valore dell’archivio), nascondere i commenti nella vista dettagliata, nascondere il «?» dell’aiuto nella navigazione, nascondere il pulsante «Albero archivistico».
+- **Visualizzazione**: voci per pagina («Standard» riprende il valore dell’archivio), nascondere i commenti nella vista dettagliata, aprire direttamente la documentazione da «Aiuto», senza menu, nascondere il pulsante «Albero archivistico».
 - **Modifica**: mostrare i campi in tutte le lingue, disattivare le [azioni di gruppo](selection.md), nascondere il pulsante «Blocco di testo», mostrare l’aiuto dei campi, nascondere il download «tabella di aggiornamento» (admin), disattivare l’upload tramite codice QR.
 - **Ricerca**: [ricerca ponderata](weighted-search.md) attiva o no; «Standard» riprende il valore dell’archivio.
 
