@@ -517,6 +517,26 @@ Mit `--dry-run` schreibt er nichts, `--output=` legt den Bericht als Markdown ab
 php artisan anton:fill-gender --env=kr --first-names --dry-run --output=geschlecht.md
 ```
 
+**`record:edit`**{#recordedit} ist die [Sammelbearbeitung](../user/selection.md#sammelbearbeitung) auf der Kommandozeile: eine Änderung an den genannten Datensätzen (Id, UUID oder Signatur) oder mit `--below` an allen Datensätzen unter einem. Ohne `--write` listet der Befehl nur auf, was sich ändern würde. Mit `--write` zieht er zuerst eine Sicherung und schreibt dann; ohne Sicherung schreibt er nichts. Es gilt dieselbe Höchstzahl wie auf der Seite (500, `BULK_EDIT_MAX`).
+
+```bash
+php artisan record:edit "AFG 12/3" "AFG 12/4" --env=besenval --set="location=Magazin 2"
+php artisan record:edit --below=143 --env=besenval --search="Photo" --replace="Foto" --whole-word
+php artisan record:edit 143 --env=besenval --text="scopecontent=Digitalisiert 2026." --append --lang=de --write
+```
+
+| Option | Änderung |
+|---|---|
+| `--set="feld=wert"` | Werteliste setzen: `location`, `object_type`, `status_of_description`, `detail_of_description`, soweit das Feld im Formular des Archivs steht; der Wert ist eine Id oder eine Bezeichnung |
+| `--text="feld=text"` | Textfeld setzen, mit `--append` anhängen; das Feld trägt seinen internen Namen, etwa `scopecontent` |
+| `--clear=feld` | Werteliste oder Textfeld leeren |
+| `--add-keyword`, `--remove-keyword` | Schlagwort hinzufügen oder entfernen, nach Id oder Bezeichnung; neue Schlagwörter legt der Befehl nicht an |
+| `--search` mit `--replace` | wörtlich suchen und ersetzen, im Titel oder mit `--in=feld` in einem Textfeld; dazu `--case-sensitive` und `--whole-word` |
+
+`--only-empty` ändert bei `--set` und `--text` nur, wo noch nichts steht. `--lang` wählt die Sprache des Textes und der Bezeichnungen. Ein unbekanntes Feld, ein mehrdeutiger Wert oder ein leerer Text hinter dem Gleichheitszeichen wird abgelehnt, nicht erraten.
+
+Der Status der Beschreibung eines Bestands gilt auch für alle Datensätze darunter; die Vorschau nennt ihre Zahl. Der Änderungsverlauf nennt das Konto auf dem Server, etwa `muster@cli:record:edit`. (Ab der nächsten Version nach v0.141.3.)
+
 ## Diagnose
 
 **`record:access`**{#recordaccess} sagt, wer einen Datensatz und seine Medien sieht und welche Regel die anderen fernhält: das Archiv ist für Gäste geschlossen, der Datensatz ist gesperrt (mit dem obersten gesperrten Datensatz darüber) oder ein Entwurf, eine Schutzfrist läuft (mit Jahr und Herkunft), einzelne Medien sind gesperrt. Der Befehl nennt auch die Konten, die den Datensatz über einen zugewiesenen Teilbaum sehen, und weist auf Widersprüche hin, etwa einen offenen Datensatz unter einem gesperrten. Er liest nur.
@@ -740,11 +760,12 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
 
-### record: (2)
+### record: (3)
 
 | Befehl | Beschreibung |
 |---|---|
 | `record:access` | Say who sees a record and its media, and which rule keeps the others out |
+| `record:edit` | Edit records from the command line: a value list, a text field, a keyword, or search and repla… |
 | `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)
