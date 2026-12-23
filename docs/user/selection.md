@@ -41,7 +41,7 @@ Angeboten werden nur die Felder, die in den Bearbeitungsformularen des Archivs v
 
 So läuft eine Sammelbearbeitung ab:
 
-1. **Vorschau**: Anton zeigt, wie viele Einheiten sich ändern, und die ersten 20 Änderungen mit vorher und nachher. Die Vorschau schreibt nichts.
+1. **Vorschau**: Anton zeigt, wie viele Einheiten sich ändern, und die ersten 20 Änderungen mit vorher und nachher. Die Vorschau schreibt nichts. Ein Bestand gibt den Status der Beschreibung an alle Einheiten darunter weiter; die Vorschau nennt, wie viele sich so mitändern.
 2. **Ausführen**: erst nach einer Vorschau zu genau diesen Einstellungen. Wer danach etwas ändert, braucht eine neue Vorschau.
 3. Der Lauf geschieht im Hintergrund. Zuerst zieht Anton eine **Sicherung der Datenbank**; gelingt sie nicht, wird nichts geändert. Dann wird Einheit für Einheit geändert.
 4. Unter **Letzte Läufe** steht der Stand: wartet, läuft, fertig oder fehlgeschlagen, die Zahl der geänderten Einheiten, Fehler und der Name der Sicherung.

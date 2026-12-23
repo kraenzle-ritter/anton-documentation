@@ -41,7 +41,7 @@ Only the fields that occur in the archive's edit forms are offered. The search i
 
 A bulk edit runs like this:
 
-1. **Preview**: Anton shows how many units change and the first 20 changes, before and after. The preview writes nothing.
+1. **Preview**: Anton shows how many units change and the first 20 changes, before and after. The preview writes nothing. A fonds hands its status of description down to every unit below it; the preview says how many change with it.
 2. **Run**: only after a preview of exactly these settings. Anyone who changes something afterwards needs a new preview.
 3. The run happens in the background. First Anton takes a **backup of the database**; if it fails, nothing is changed. Then the units are changed one by one.
 4. **Last runs** shows the status: waiting, running, done or failed, the number of changed units, errors and the name of the backup.
