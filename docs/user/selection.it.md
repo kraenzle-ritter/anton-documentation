@@ -35,7 +35,7 @@ Con l'azione **modifica**, il pulsante **Modifica (numero)** nella selezione por
 
 Sono proposti solo i campi dei formulari di modifica dell'archivio. La ricerca è letterale, senza caratteri jolly. Segnatura, livello di descrizione e termine di protezione non si modificano in gruppo.
 
-Lo svolgimento: prima l'**anteprima** (quante unità cambiano, le prime 20 modifiche prima e dopo; non scrive nulla), poi **Eseguire**, solo dopo un'anteprima di esattamente queste impostazioni. L'esecuzione avviene in background: Anton fa prima un **backup della banca dati**; se non riesce, nulla viene modificato. **Ultime esecuzioni** indica lo stato, il numero di unità modificate, gli errori e il nome del backup. Ogni modifica figura nella cronologia dell'unità, a nome della persona che ha avviato l'esecuzione; la si annulla tramite il backup, compito dell'amministrazione.
+Lo svolgimento: prima l'**anteprima** (quante unità cambiano, le prime 20 modifiche prima e dopo; non scrive nulla), poi **Eseguire**, solo dopo un'anteprima di esattamente queste impostazioni. Un fondo trasmette lo stato della descrizione a tutte le unità sottostanti; l'anteprima indica quante cambiano di conseguenza. L'esecuzione avviene in background: Anton fa prima un **backup della banca dati**; se non riesce, nulla viene modificato. **Ultime esecuzioni** indica lo stato, il numero di unità modificate, gli errori e il nome del backup. Ogni modifica figura nella cronologia dell'unità, a nome della persona che ha avviato l'esecuzione; la si annulla tramite il backup, compito dell'amministrazione.
 
 **Termina la modifica di gruppo** svuota la selezione, conclude l'azione e riporta all'elenco dei risultati da cui si è partiti. Un'esecuzione già avviata prosegue in background.
 
