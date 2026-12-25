@@ -13,7 +13,7 @@ invariants one can rely on.
 
 ## The stack in one sentence
 
-Anton is a **multi-tenant Laravel application** (Laravel 12, Livewire,
+Anton is a **multi-tenant Laravel application** (Laravel 13, Livewire,
 Alpine.js, Bootstrap) for archival description according to **ISAD(G)**. Every
 archive is its own database; the same code serves them all.
 
