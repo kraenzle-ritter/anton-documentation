@@ -128,7 +128,7 @@ Required are `parent` and `level_of_description` for a new record, `id` or `uuid
 
 «Also read as» lists further names under which Anton reads a column too. A field may appear only once, though: if `media` and `bilder`, or `schlagworte` and `sachschlagworte`, stand in the same list, the check refuses it and names both columns. Up to Anton 0.130 the later column silently overwrote the earlier one, even when it was empty.
 
-In an `.xlsx` table no cell of an imported column may begin with «=». Anton cannot tell such text from a formula without a result (never calculated, or with an error such as `#DIV/0!`); the check refuses the table and names column and rows. Formulas with a result are allowed, and the result is imported. If a text really has to begin with «=», upload the table as `.csv` or `.ods`: there Anton takes it over unchanged.
+In an `.xlsx` table no cell of an imported column may begin with «=». Anton cannot tell such text from a formula without a result (never calculated, or with an error such as `#DIV/0!`); the check refuses the table and names column and rows. Formulas with a result are allowed, and the result is imported. If a text really has to begin with «=», upload the table as `.csv` or `.ods`: there Anton takes it over unchanged. The same rule applies to the table of a record's pages and to the lists of actors, places and keywords (`/admin/descriptors`); the page table exists only as `.xlsx`.
 
 The table is generated from Anton (`anton:import-columns`), from the same rules the import checks by. The separators are the defaults of a new installation; every archive can change them, and the help in Anton shows its own.
 
