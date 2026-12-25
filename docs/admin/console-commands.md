@@ -517,6 +517,47 @@ Mit `--dry-run` schreibt er nichts, `--output=` legt den Bericht als Markdown ab
 php artisan anton:fill-gender --env=kr --first-names --dry-run --output=geschlecht.md
 ```
 
+**`record:find`**{#recordfind} findet Datensätze nach denselben Bedingungen wie die [erweiterte Suche](../user/search.md) und gibt sie als Liste aus, mit `--ids` als Auswahl für `record:edit`. Der Befehl liest nur.
+
+```bash
+php artisan record:find Brief --env=besenval --below="AFG 12"
+php artisan record:find --env=besenval --where="level=file" --where="location=Magazin 2" --where="title contains Photo"
+php artisan record:edit $(php artisan record:find --env=besenval --where="title contains Photo" --ids) \
+  --env=besenval --search="Photo" --replace="Foto"
+```
+
+| Option | Auswahl |
+|---|---|
+| Wörter ohne Option | im Volltext, wie im Suchfeld des Katalogs |
+| `--where="feld vergleich wert"` | eine Bedingung; mehrere gelten alle zusammen |
+| `--below` | nur Datensätze unter diesem (Id, UUID oder Signatur), ohne ihn selbst |
+| `--actor`, `--place` | mit dieser Person, Körperschaft oder diesem Ort verknüpft, im Ereignis oder als Deskriptor; Id oder Bezeichnung, bei mehreren genügt eine |
+| `--from`, `--to` | Entstehungszeit: ein Jahr, `1925-03` oder `16.03.1925` |
+
+Die Felder sind jene des Suchformulars, für das Personal dazu alle Textfelder; sie tragen ihren internen Namen, etwa `title`, `identifier`, `level`, `location`, `keywords`, `scopecontent`, `private`, `digitized`, `updated_at`. Verglichen wird je nach Feld mit `=`, `<>`, `>`, `>=`, `<`, `<=`, `contains`, `contains_not`, `starts_with`, `ends_with`, `is_not_empty`, `in` oder `not_in`. Vergleiche mit `<` und `>` gehören in Anführungszeichen, sonst liest die Shell sie als Umleitung. Werte aus Listen, Schlagwörter, Personen und Orte nimmt der Befehl als Id oder Bezeichnung.
+
+Ein unbekanntes Feld, ein unbekannter Name, ein leerer Wert oder ein Aufruf ohne jede Bedingung wird abgelehnt, damit die Auswahl nie grösser wird als gemeint. `--as` sucht mit anderen Augen wie bei [`record:show`](#recordshow), `--json` gibt Daten für Skripte aus. Gelistet werden 50 Datensätze, mit `--limit` mehr oder weniger, mit `--limit=0` alle; `--ids` gibt ohne `--limit` immer alle aus. Findet der Befehl nichts, endet er mit dem Rückgabewert 1. (Ab der nächsten Version nach v0.141.4.)
+
+**`record:edit`**{#recordedit} ist die [Sammelbearbeitung](../user/selection.md#sammelbearbeitung) auf der Kommandozeile: eine Änderung an den genannten Datensätzen (Id, UUID oder Signatur) oder mit `--below` an allen Datensätzen unter einem. Ohne `--write` listet der Befehl nur auf, was sich ändern würde. Mit `--write` zieht er zuerst eine Sicherung und schreibt dann; ohne Sicherung schreibt er nichts. Es gilt dieselbe Höchstzahl wie auf der Seite (500, `BULK_EDIT_MAX`).
+
+```bash
+php artisan record:edit "AFG 12/3" "AFG 12/4" --env=besenval --set="location=Magazin 2"
+php artisan record:edit --below=143 --env=besenval --search="Photo" --replace="Foto" --whole-word
+php artisan record:edit 143 --env=besenval --text="scopecontent=Digitalisiert 2026." --append --lang=de --write
+```
+
+| Option | Änderung |
+|---|---|
+| `--set="feld=wert"` | Werteliste setzen: `location`, `object_type`, `status_of_description`, `detail_of_description`, soweit das Feld im Formular des Archivs steht; der Wert ist eine Id oder eine Bezeichnung |
+| `--text="feld=text"` | Textfeld setzen, mit `--append` anhängen; das Feld trägt seinen internen Namen, etwa `scopecontent` |
+| `--clear=feld` | Werteliste oder Textfeld leeren |
+| `--add-keyword`, `--remove-keyword` | Schlagwort hinzufügen oder entfernen, nach Id oder Bezeichnung; neue Schlagwörter legt der Befehl nicht an |
+| `--search` mit `--replace` | wörtlich suchen und ersetzen, im Titel oder mit `--in=feld` in einem Textfeld; dazu `--case-sensitive` und `--whole-word` |
+
+`--only-empty` ändert bei `--set` und `--text` nur, wo noch nichts steht. `--lang` wählt die Sprache des Textes und der Bezeichnungen. Ein unbekanntes Feld, ein mehrdeutiger Wert oder ein leerer Text hinter dem Gleichheitszeichen wird abgelehnt, nicht erraten.
+
+Der Status der Beschreibung eines Bestands gilt auch für alle Datensätze darunter; die Vorschau nennt ihre Zahl. Der Änderungsverlauf nennt das Konto auf dem Server, etwa `muster@cli:record:edit`. (Ab der nächsten Version nach v0.141.3.)
+
 ## Diagnose
 
 **`record:access`**{#recordaccess} sagt, wer einen Datensatz und seine Medien sieht und welche Regel die anderen fernhält: das Archiv ist für Gäste geschlossen, der Datensatz ist gesperrt (mit dem obersten gesperrten Datensatz darüber) oder ein Entwurf, eine Schutzfrist läuft (mit Jahr und Herkunft), einzelne Medien sind gesperrt. Der Befehl nennt auch die Konten, die den Datensatz über einen zugewiesenen Teilbaum sehen, und weist auf Widersprüche hin, etwa einen offenen Datensatz unter einem gesperrten. Er liest nur.
@@ -740,11 +781,13 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
 
-### record: (2)
+### record: (4)
 
 | Befehl | Beschreibung |
 |---|---|
 | `record:access` | Say who sees a record and its media, and which rule keeps the others out |
+| `record:edit` | Edit records from the command line: a value list, a text field, a keyword, or search and repla… |
+| `record:find` | Find records by full text, fields, place in the archive, actors, places and period; --ids give… |
 | `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)

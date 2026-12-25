@@ -128,6 +128,8 @@ Pflicht sind für einen neuen Datensatz `parent` und `level_of_description`, fü
 
 Unter «Auch erkannt als» stehen weitere Namen, unter denen Anton eine Spalte ebenfalls liest. Ein Feld darf aber nur einmal vorkommen: Stehen `media` und `bilder` oder `schlagworte` und `sachschlagworte` in derselben Liste, weist die Prüfung sie ab und nennt beide Spalten. Bis Anton 0.130 überschrieb die spätere Spalte die frühere still, auch wenn sie leer war.
 
+In einer `.xlsx`-Tabelle darf keine Zelle einer importierten Spalte mit «=» beginnen. Anton kann einen solchen Text nicht von einer Formel ohne Ergebnis unterscheiden (nie berechnet oder mit einem Fehler wie `#DIV/0!`); die Prüfung weist die Tabelle ab und nennt Spalte und Zeilen. Formeln mit einem Ergebnis sind erlaubt, importiert wird das Ergebnis. Muss ein Text wirklich mit «=» beginnen, die Tabelle als `.csv` oder `.ods` hochladen: Dort übernimmt Anton ihn unverändert. Dieselbe Regel gilt für die Tabelle der Seiten eines Datensatzes und für die Listen der Akteur:innen, Orte und Schlagworte (`/admin/descriptors`); die Seiten-Tabelle gibt es nur als `.xlsx`.
+
 Die Tabelle wird aus Anton erzeugt (`anton:import-columns`), aus denselben Regeln, nach denen der Import prüft. Die Trennzeichen sind die Vorgaben einer neuen Installation; jedes Archiv kann sie ändern, die Hilfe in Anton zeigt die eigenen.
 
 <!-- BEGIN generated import columns -->

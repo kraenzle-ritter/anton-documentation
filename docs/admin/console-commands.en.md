@@ -509,6 +509,47 @@ With `--dry-run` it writes nothing, `--output=` saves the report as Markdown (re
 php artisan anton:fill-gender --env=kr --first-names --dry-run --output=gender.md
 ```
 
+**`record:find`**{#recordfind} finds records by the same conditions as the [advanced search](../user/search.md) and lists them, or with `--ids` gives the selection for `record:edit`. The command only reads.
+
+```bash
+php artisan record:find letter --env=besenval --below="AFG 12"
+php artisan record:find --env=besenval --where="level=file" --where="location=Magazin 2" --where="title contains Photo"
+php artisan record:edit $(php artisan record:find --env=besenval --where="title contains Photo" --ids) \
+  --env=besenval --search="Photo" --replace="Foto"
+```
+
+| Option | Selection |
+|---|---|
+| Words without an option | in the full text, as in the search field of the catalogue |
+| `--where="field comparison value"` | one condition; several all apply |
+| `--below` | only records below this one (id, UUID or identifier), without itself |
+| `--actor`, `--place` | linked to this person, body or place, in an event or as a descriptor; id or label, with several one is enough |
+| `--from`, `--to` | date of creation: a year, `1925-03` or `16.03.1925` |
+
+The fields are those of the search form, and for staff every text field besides; they go by their internal names, such as `title`, `identifier`, `level`, `location`, `keywords`, `scopecontent`, `private`, `digitized`, `updated_at`. Depending on the field the comparison is `=`, `<>`, `>`, `>=`, `<`, `<=`, `contains`, `contains_not`, `starts_with`, `ends_with`, `is_not_empty`, `in` or `not_in`. Put comparisons with `<` and `>` in quotation marks, or the shell takes them for a redirection. Values of lists, keywords, persons and places go by id or label.
+
+An unknown field, an unknown name, an empty value or a call without any condition is refused, so that the selection never grows beyond what was meant. `--as` searches with other eyes as in [`record:show`](#recordshow), `--json` gives data for scripts. 50 records are listed, with `--limit` more or fewer, with `--limit=0` all; `--ids` without `--limit` always gives all. When nothing is found the command exits with 1. (From the next version after v0.141.4.)
+
+**`record:edit`**{#recordedit} is the [bulk edit](../user/selection.md#sammelbearbeitung) on the command line: one change to the records named (id, UUID or identifier) or, with `--below`, to every record under one. Without `--write` the command only lists what would change. With `--write` it takes a backup first and then writes; without a backup it writes nothing. The limit is the same as on the page (500, `BULK_EDIT_MAX`).
+
+```bash
+php artisan record:edit "AFG 12/3" "AFG 12/4" --env=besenval --set="location=Magazin 2"
+php artisan record:edit --below=143 --env=besenval --search="Photo" --replace="Foto" --whole-word
+php artisan record:edit 143 --env=besenval --text="scopecontent=Digitised 2026." --append --lang=en --write
+```
+
+| Option | Change |
+|---|---|
+| `--set="field=value"` | Set a value list: `location`, `object_type`, `status_of_description`, `detail_of_description`, as far as the field is in the archive's form; the value is an id or a label |
+| `--text="field=text"` | Set a text field, or add to it with `--append`; the field goes by its internal name, such as `scopecontent` |
+| `--clear=field` | Empty a value list or a text field |
+| `--add-keyword`, `--remove-keyword` | Add or remove a keyword, by id or label; the command creates no new keywords |
+| `--search` with `--replace` | Search and replace literally, in the title or with `--in=field` in a text field; also `--case-sensitive` and `--whole-word` |
+
+`--only-empty` makes `--set` and `--text` change only what is still empty. `--lang` chooses the language of the text and of the labels. An unknown field, an ambiguous value or an empty text after the equals sign is refused, not guessed.
+
+The status of description of a fonds also applies to every record below it; the preview gives their number. The history names the account on the server, such as `muster@cli:record:edit`. (From the next version after v0.141.3.)
+
 ## Diagnosis
 
 **`record:access`**{#recordaccess} says who sees a record and its media, and which rule keeps the others out: the archive is closed to guests, the record is locked (with the topmost locked record above it) or a draft, a protection period is running (with its year and origin), single media are locked. It also names the accounts that see the record through an assigned subtree, and points out contradictions, such as an open record below a locked one. It only reads.
@@ -733,11 +774,13 @@ up to date with every change to the commands.
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
 
-### record: (2)
+### record: (4)
 
 | Command | Description |
 |---|---|
 | `record:access` | Say who sees a record and its media, and which rule keeps the others out |
+| `record:edit` | Edit records from the command line: a value list, a text field, a keyword, or search and repla… |
+| `record:find` | Find records by full text, fields, place in the archive, actors, places and period; --ids give… |
 | `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)
