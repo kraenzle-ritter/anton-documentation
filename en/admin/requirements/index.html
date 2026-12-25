@@ -2196,10 +2196,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#php-extensions" class="md-nav__link">
+  <a href="#processor-memory-and-disk-space" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PHP extensions
+        Processor, memory and disk space
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hintergrundverarbeitung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiederkehrende-aufgaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recurring tasks
       
     </span>
   </a>
@@ -2222,6 +2283,17 @@
     <span class="md-ellipsis">
       
         Optional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network
       
     </span>
   </a>
@@ -4797,10 +4869,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#php-extensions" class="md-nav__link">
+  <a href="#processor-memory-and-disk-space" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PHP extensions
+        Processor, memory and disk space
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hintergrundverarbeitung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiederkehrende-aufgaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recurring tasks
       
     </span>
   </a>
@@ -4829,6 +4962,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4846,7 +4990,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/requirements/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-10-29</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -4858,7 +5002,8 @@
 
 
 <h1 id="server-requirements">Server requirements<a class="headerlink" href="#server-requirements" title="Permanent link">&para;</a></h1>
-<p>Anton is a <a href="https://laravel.com/">Laravel</a> 12 application.</p>
+<p>This page lists what a server needs in order to run Anton. It is written for the IT of an institution that runs Anton on its own server (<a href="../../faq/anton_on_premises/">Anton on premises</a>). With <a href="../../faq/anton_as_service/">Anton as a Service</a>, k &amp; r provides the server.</p>
+<p>Anton is a <a href="https://laravel.com/">Laravel</a> 13 application written in PHP. The tables distinguish between what is mandatory and what only a single function depends on.</p>
 <h2 id="foundation">Foundation<a class="headerlink" href="#foundation" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4869,74 +5014,180 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://www.php.net/">PHP</a></td>
-<td><strong>8.3</strong> to <strong>8.5</strong></td>
+<td>Operating system</td>
+<td>Linux. <a href="https://ubuntu.com/">Ubuntu</a> LTS from 24.04 or <a href="https://www.debian.org/">Debian</a> 13 for new servers<sup id="fnref:OS"><a class="footnote-ref" href="#fn:OS">1</a></sup>; Anton as a Service runs on Ubuntu 24.04</td>
 </tr>
 <tr>
-<td><a href="https://www.mysql.com/">MySQL</a></td>
-<td>8.0.35 or newer</td>
+<td><a href="https://www.php.net/">PHP</a></td>
+<td><strong>8.4</strong> or <strong>8.5</strong>, 64-bit, as PHP-FPM and for the command line</td>
+</tr>
+<tr>
+<td><a href="https://www.mysql.com/">MySQL</a> or <a href="https://mariadb.org/">MariaDB</a></td>
+<td>MySQL <strong>8.0</strong> or newer (default) or MariaDB <strong>10.11</strong> or newer</td>
 </tr>
 <tr>
 <td><a href="https://httpd.apache.org/">Apache</a></td>
-<td>2.4 with <code>mod_rewrite</code> and <code>.htaccess</code>, operated with PHP-FPM</td>
+<td>2.4 with PHP-FPM, <code>mod_rewrite</code>, <code>mod_proxy_fcgi</code>, <code>mod_ssl</code> and <code>mod_headers</code>; <code>AllowOverride All</code> for the <code>public</code> directory, because Anton ships an <code>.htaccess</code></td>
 </tr>
 <tr>
-<td>Operating system</td>
-<td><a href="https://ubuntu.com/">Ubuntu</a> LTS<sup id="fnref:OS"><a class="footnote-ref" href="#fn:OS">1</a></sup> — 24.04 with Anton as a Service</td>
+<td>TLS certificate</td>
+<td>for every host name. k &amp; r sets Anton up over HTTPS only; signing in with passkeys requires HTTPS</td>
 </tr>
 <tr>
-<td><a href="http://supervisord.org/">Supervisor</a></td>
-<td>for background processing — <strong>not optional</strong></td>
+<td><a href="https://supervisord.org/">Supervisor</a></td>
+<td>one permanently running process per archive for <a href="#hintergrundverarbeitung">background processing</a></td>
 </tr>
 <tr>
-<td><a href="https://getcomposer.org">Composer</a>, <a href="https://git-scm.com/">Git</a>, <a href="https://www.openssh.com/">SSH</a></td>
+<td>Cron</td>
+<td>for the <a href="#wiederkehrende-aufgaben">recurring tasks</a></td>
+</tr>
+<tr>
+<td><a href="https://getcomposer.org">Composer</a> 2, <a href="https://git-scm.com/">Git</a></td>
 <td>for installation and updates</td>
 </tr>
 <tr>
+<td>SSH access for k &amp; r</td>
+<td>on premises too, k &amp; r carries out installation and updates</td>
+</tr>
+<tr>
 <td>Email dispatch</td>
-<td>sendmail, for example</td>
+<td>an SMTP account or a local mail server, for password emails, reports and error messages</td>
 </tr>
 </tbody>
 </table>
+<p>The server does not need Node.js: the built scripts and stylesheets come with the code.</p>
 <div class="admonition note">
 <p class="admonition-title">MariaDB</p>
-<p>MySQL is the default. Anton also runs on <strong>MariaDB 10.11+</strong>. The two handle the axis order of geocoordinates differently; Anton detects the database at startup and adjusts accordingly. Backups with <code>anton:backup</code> work on MariaDB from Anton v0.113.5.</p>
+<p>MariaDB is intended for new installations and is selected with <code>DB_CONNECTION=mariadb</code>. An existing archive cannot be moved from MySQL to MariaDB with a dump: the two handle the axis order of geocoordinates differently, and every place would be wrong afterwards. Anton does not support PostgreSQL.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Without Supervisor, Anton stands still</p>
-<p>Uploads, conversions, import and export run as background jobs. If the
-supervisor is not running, everything piles up in the queue without any
-error message appearing. The <strong>Supervisor</strong> tab in
-<a href="../doctor/">Anton Doctor</a> shows the state.</p>
-</div>
-<h2 id="php-extensions">PHP extensions<a class="headerlink" href="#php-extensions" title="Permanent link">&para;</a></h2>
+<h2 id="processor-memory-and-disk-space">Processor, memory and disk space<a class="headerlink" href="#processor-memory-and-disk-space" title="Permanent link">&para;</a></h2>
+<p>For a new server, k &amp; r plans at least <strong>4 vCPUs and 8 GB of RAM</strong>. Several archives on one server, large images and many videos need more. Two items weigh particularly heavily:</p>
 <ul>
-<li>OpenSSL</li>
-<li>PDO with MySQL driver (<code>pdo_mysql</code>)</li>
-<li>Imagick</li>
-<li>Mbstring</li>
-<li>Tokenizer</li>
-<li>XML and DOM</li>
-<li>Ctype</li>
-<li>JSON</li>
-<li>Zip</li>
-<li>GD</li>
-<li>cURL</li>
-<li>Fileinfo</li>
-<li>Exif</li>
-<li>Intl</li>
+<li>Individual imports, exports and background jobs may use up to 4 GB of memory; Anton sets this limit itself.</li>
+<li>The <a href="#optional">virus check</a> keeps its signatures in memory and takes 1.5 to 2 GB for them.</li>
 </ul>
+<p>Disk space depends on the holdings. Allow for the masters, the derivatives (access copies and thumbnails), the database dumps and free space for work in progress: during an import, an import package is additionally held unpacked on disk, and the virus check first writes every file to <code>/tmp</code>.</p>
+<p>The data of an archive is kept in a directory of its own, which can be outside the program code (<code>CUSTOMER_PATH</code>, see <a href="../installation/">Installation</a>). The web server and the background process must both be able to write to it. What needs backing up is described under <a href="../restore/">Backup and restore</a>.</p>
+<h2 id="php">PHP<a class="headerlink" href="#php" title="Permanent link">&para;</a></h2>
+<h3 id="extensions">Extensions<a class="headerlink" href="#extensions" title="Permanent link">&para;</a></h3>
+<p>Mandatory:</p>
+<ul>
+<li>cURL, Ctype, DOM, Exif, Fileinfo, GD, Iconv, <strong>Imagick</strong>, Intl, JSON, Mbstring, OpenSSL</li>
+<li>PDO with the MySQL driver (<code>pdo_mysql</code>), for MariaDB too</li>
+<li>SimpleXML, Tokenizer, XML, XMLReader, XMLWriter, Zip, Zlib</li>
+</ul>
+<p>Recommended: OPcache (speed) and PCNTL (time limits for background jobs). On Ubuntu and Debian many of these are already part of PHP; the following packages are needed in addition:</p>
+<div class="highlight"><pre><span></span><code>apt<span class="w"> </span>install<span class="w"> </span>php8.4-<span class="o">{</span>fpm,cli,mysql,xml,mbstring,curl,zip,gd,intl,opcache<span class="o">}</span><span class="w"> </span>php-imagick
+</code></pre></div>
+<p>Debian 13 ships PHP 8.4 itself. For Ubuntu 24.04 it comes from an additional package source (<a href="https://packages.sury.org/php/">packages.sury.org</a>); there the last package is called <code>php8.4-imagick</code>.</p>
 <div class="admonition important">
-<p class="admonition-title">Imagick means the extension, not just the program</p>
-<p>Anton processes images via the <strong>PHP extension</strong> Imagick, not by calling
-ImageMagick on the command line. If <code>php-imagick</code> is missing, the
-installation completes and the image conversions only fail later in the
-background — without a visible error message.</p>
+<p class="admonition-title">Imagick and ImageMagick</p>
+<p>Anton needs both. The <strong>PHP extension</strong> Imagick renders the logo, favicons and watermarks; without it, <code>composer install</code> aborts. Access copies and thumbnails of images are produced by the <strong>program</strong> ImageMagick on the command line.</p>
 </div>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<p>PHP's defaults are too small for an archive: they allow uploads of up to 2 MB only. A file is always uploaded in a single request, so the limits must fit the largest file. k &amp; r sets up new servers as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Value (PHP-FPM)</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upload_max_filesize</code>, <code>post_max_size</code></td>
+<td><code>5000M</code></td>
+</tr>
+<tr>
+<td><code>memory_limit</code></td>
+<td><code>1024M</code></td>
+</tr>
+<tr>
+<td><code>max_execution_time</code></td>
+<td><code>600</code></td>
+</tr>
+<tr>
+<td><code>max_input_time</code></td>
+<td><code>900</code></td>
+</tr>
+<tr>
+<td><code>max_input_vars</code></td>
+<td><code>5000</code></td>
+</tr>
+<tr>
+<td><code>request_terminate_timeout</code> (FPM pool)</td>
+<td><code>600</code></td>
+</tr>
+</tbody>
+</table>
+<p>For an individual archive, the upload size can be restricted further with <code>MAX_UPLOAD_MB</code> in the <code>.env</code>.</p>
+<p>Anton starts external programs. <code>exec</code>, <code>shell_exec</code> and <code>proc_open</code> must therefore not be blocked through <code>disable_functions</code>.</p>
+<h2 id="hintergrundverarbeitung">Background processing<a class="headerlink" href="#hintergrundverarbeitung" title="Permanent link">&para;</a></h2>
+<p>Conversions, format identification, imports and exports run as background jobs. The jobs are held in the database, and one process per archive works through them in order. Supervisor keeps these processes running; the configuration is described under <a href="../installation/#configure-supervisor">Installation</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Without the background process, processing stands still</p>
+<p>If the process is not running, Anton remains reachable, but the jobs pile up without any error message appearing. The <strong>Supervisor</strong> tab in <a href="../doctor/">Anton Doctor</a> shows the state.</p>
+</div>
+<p>Where Supervisor cannot be installed, a cron job can work through the queue every few minutes (<code>queue:work --stop-when-empty</code>). This is only sufficient where little is processed: thumbnails and imports then wait until the next run.</p>
+<h2 id="wiederkehrende-aufgaben">Recurring tasks<a class="headerlink" href="#wiederkehrende-aufgaben" title="Permanent link">&para;</a></h2>
+<p>Anton does not set up any cron jobs. Each task gets its own entry per archive. Which ones are needed and how often they run depends on the archive; the usual ones are:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anton:backup</code></td>
+<td>database dump</td>
+</tr>
+<tr>
+<td><code>anton:prune-cache</code></td>
+<td>delete expired entries from the cache in the database</td>
+</tr>
+<tr>
+<td><code>anton:sips-prune</code></td>
+<td>clear away unpacked import packages and abandoned uploads</td>
+</tr>
+<tr>
+<td><code>anton:review-logs</code></td>
+<td>look through the security log and the holdings log</td>
+</tr>
+<tr>
+<td><code>anton:sitemap</code></td>
+<td>sitemap for search engines, for public archives</td>
+</tr>
+<tr>
+<td><code>anton:doctor</code></td>
+<td>report on the state of the installation</td>
+</tr>
+<tr>
+<td><code>media:snapshot --verify</code></td>
+<td>recalculate the checksums of the masters</td>
+</tr>
+<tr>
+<td><code>media:identify</code>, <code>media:validate-formats</code>, <code>media:watch-formats</code></td>
+<td>identify and validate formats and assess their risk</td>
+</tr>
+<tr>
+<td><code>media:virus-scan</code></td>
+<td>check the holdings for viruses, if ClamAV is set up</td>
+</tr>
+<tr>
+<td><code>media:derivatives --backfill</code></td>
+<td>produce missing access copies and thumbnails</td>
+</tr>
+<tr>
+<td><code>typesense:update-release</code></td>
+<td>update releases in the search index at the turn of the year, if Typesense is set up</td>
+</tr>
+</tbody>
+</table>
+<p>The commands are described in the <a href="../console-commands/">command reference</a>.</p>
 <h2 id="programs">Programs<a class="headerlink" href="#programs" title="Permanent link">&para;</a></h2>
-<p>Anton calls external programs. If one is missing, the corresponding processing
-steps fail — usually silently. The <strong>Binaries</strong> tab in
-<a href="../doctor/">Anton Doctor</a> checks whether they are all present.</p>
+<p>Anton calls external programs and looks for them in the <code>PATH</code>. If one is missing, the corresponding processing steps do not take place, often without a message in the interface. The <strong>Binaries</strong> tab in <a href="../doctor/">Anton Doctor</a> checks whether the programs in this table are present.</p>
 <table>
 <thead>
 <tr>
@@ -4946,28 +5197,28 @@ steps fail — usually silently. The <strong>Binaries</strong> tab in
 </thead>
 <tbody>
 <tr>
-<td><a href="https://imagemagick.org/">ImageMagick</a> (<code>convert</code>, <code>identify</code>)</td>
-<td>Image conversions and preview images</td>
+<td><a href="https://imagemagick.org/">ImageMagick</a> 7 (<code>magick</code>) or 6 (<code>convert</code>, <code>identify</code>)</td>
+<td>Access copies and thumbnails of images, format validation. For HEIC, JPEG 2000 and camera raw it must be built with libheif, OpenJPEG and LibRaw.</td>
 </tr>
 <tr>
 <td><a href="https://www.ghostscript.com/">Ghostscript</a> (<code>gs</code>)</td>
-<td>PDF access copies</td>
+<td>Access copies of PDFs</td>
 </tr>
 <tr>
-<td><a href="https://poppler.freedesktop.org/">poppler-utils</a> (<code>pdftotext</code>, <code>pdftoppm</code>, <code>pdfinfo</code>)</td>
-<td>PDF full text, page previews and page count</td>
+<td><a href="https://poppler.freedesktop.org/">Poppler</a> (<code>pdftotext</code>, <code>pdftoppm</code>, <code>pdfinfo</code>, <code>pdftocairo</code>, <code>pdffonts</code>, <code>pdfimages</code>; package <code>poppler-utils</code>)</td>
+<td>Full text, thumbnail, page count and validation of PDFs</td>
 </tr>
 <tr>
-<td><a href="https://www.ffmpeg.org/">ffmpeg</a> (<code>ffmpeg</code>, <code>ffprobe</code>)</td>
-<td>Video and audio conversions, technical metadata</td>
-</tr>
-<tr>
-<td><a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a></td>
-<td>Text recognition (OCR)</td>
+<td><a href="https://www.ffmpeg.org/">FFmpeg</a> (<code>ffmpeg</code>, <code>ffprobe</code>)</td>
+<td>Access copies and technical metadata of audio and video</td>
 </tr>
 <tr>
 <td><a href="https://www.itforarchivists.com/siegfried">Siegfried</a> (<code>sf</code>)</td>
-<td>Format identification via PRONOM and thus the risk assessment in <a href="../preservation-planning/">preservation planning</a>. If it is missing, uploads still succeed — only the PRONOM ID stays empty, without anyone noticing.</td>
+<td>Format identification via PRONOM and thus the risk assessment in <a href="../preservation-planning/">preservation planning</a>. If it is missing, uploads succeed but the PRONOM ID stays empty. Anton uses <a href="https://github.com/openpreserve/fido">Fido</a> instead if it is installed.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a></td>
+<td>Text recognition. It is called by OCRmyPDF (see <a href="#optional">Optional</a>). The default language packs are <code>deu</code>, <code>eng</code>, <code>fra</code> and <code>ita</code>.</td>
 </tr>
 <tr>
 <td><a href="https://gitlab.mister-muffin.de/josch/img2pdf">img2pdf</a></td>
@@ -4975,61 +5226,131 @@ steps fail — usually silently. The <strong>Binaries</strong> tab in
 </tr>
 <tr>
 <td><code>mysql</code>, <code>mysqldump</code></td>
-<td>Backups and restoration</td>
+<td>Backup and restoration</td>
 </tr>
 <tr>
-<td><code>unzip</code></td>
-<td>Unpacking SIP packages and imports</td>
+<td><code>zip</code>, <code>unzip</code>, <code>tar</code>, <code>gzip</code></td>
+<td>Unpacking import packages, packing exports</td>
 </tr>
 <tr>
 <td><code>awk</code>, <code>du</code>, <code>git</code></td>
-<td>Operating and diagnostic tools</td>
+<td>Operation and diagnostics</td>
 </tr>
 </tbody>
 </table>
+<p>The Doctor does not check <code>zip</code>, <code>tar</code>, <code>gzip</code> and some of the Poppler programs.</p>
+<div class="admonition note">
+<p class="admonition-title">Installing Siegfried</p>
+<p>Siegfried is in neither the Ubuntu nor the Debian package archive. itforarchivists.com offers a package source; the program can also be installed as a single file together with the signature file. <code>sf -update</code> fetches new PRONOM signatures. An outdated signature file identifies fewer formats without failing.</p>
+</div>
 <h2 id="optional">Optional<a class="headerlink" href="#optional" title="Permanent link">&para;</a></h2>
-<p>This software is not a prerequisite for operation. Without it, a particular
-function is missing in each case — Anton keeps running.</p>
+<p>Anton runs without this software. In each case the function named is then missing.</p>
 <table>
 <thead>
 <tr>
 <th>Software</th>
-<th>Without it, this is missing</th>
+<th>Function that depends on it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://ocrmypdf.readthedocs.io/">OCRmyPDF</a></td>
-<td>The OCR text layer in PDFs and images</td>
+<td>Text recognition in PDFs and images when they are added</td>
 </tr>
 <tr>
 <td><a href="https://qpdf.sourceforge.io/">qpdf</a></td>
-<td>The quick PDF check; without qpdf Anton checks via <code>pdftocairo</code>, more slowly</td>
+<td>Quick validation of PDFs; without qpdf Anton checks with <code>pdftocairo</code>, which takes longer</td>
 </tr>
 <tr>
-<td><a href="https://github.com/openpreserve/fido">Fido</a></td>
-<td>Alternative for format identification; Anton uses whatever is present</td>
+<td>libtiff (<code>tiffinfo</code>, <code>tiffcp</code>; package <code>libtiff-tools</code>)</td>
+<td>Validation of TIFF; without <code>tiffinfo</code> Anton records every TIFF as not validated. <code>tiffcp</code> is needed by the rule for lossless compression, see <a href="../preservation/#regeln-fuer-dateien">Format Policy</a>.</td>
+</tr>
+<tr>
+<td><a href="https://exiftool.org/">ExifTool</a></td>
+<td>Comparison of the embedded metadata when a master is replaced; also needed for compressing TIFF</td>
+</tr>
+<tr>
+<td><a href="https://verapdf.org/">veraPDF</a> (requires Java)</td>
+<td>Validation of PDFs that claim to be PDF/A, and the <a href="../formate-pdf/#pdfx">migration from PDF/X to PDF/A-2b</a></td>
+</tr>
+<tr>
+<td><a href="https://mupdf.com/">MuPDF</a> (<code>mutool</code>)</td>
+<td>Second check of JPEG 2000 in PDFs; without <code>mutool</code> there are more warnings</td>
+</tr>
+<tr>
+<td><a href="https://www.libreoffice.org/">LibreOffice</a> (<code>soffice</code>; packages <code>libreoffice-writer-nogui</code>, <code>libreoffice-impress-nogui</code>, <code>libreoffice-calc-nogui</code>)</td>
+<td>PDF access copy and thumbnail of word processing documents and presentations (ODT, DOCX, DOC, RTF, ODP, PPTX, PPT), and the validation of DOC, XLS and PPT. Without LibreOffice such a document stays a download under "Other files". The copy is a view: fonts, page breaks and tables may differ from the original.</td>
+</tr>
+<tr>
+<td><a href="https://www.clamav.net/">ClamAV</a> (<code>clamd</code>, <code>freshclam</code>)</td>
+<td><a href="../preservation/#prufungen-bei-jeder-ubernahme">Virus check</a> of every file at ingest and of the holdings. Anton talks to <code>clamd</code> over a socket and only checks once <code>VIRUS_SCAN_ENABLED=true</code> is set.</td>
 </tr>
 <tr>
 <td><a href="https://typesense.org/">Typesense</a></td>
 <td>The <a href="../typesense/">instant search</a> and gallery V2. The classic full-text search and gallery work without it.</td>
 </tr>
 <tr>
-<td><a href="https://www.libreoffice.org/">LibreOffice</a> (<code>soffice</code>; packages <code>libreoffice-writer-nogui</code>, <code>libreoffice-impress-nogui</code>)</td>
-<td>The PDF access copy and the thumbnail of word processing documents and presentations (ODT, DOCX, DOC, RTF, ODP, PPTX, PPT). Without LibreOffice such a document stays a download under "Other files"; nothing is lost. The copy is a view: fonts, page breaks and tables may differ from the original.</td>
+<td>LuaLaTeX with <code>latexmk</code> (<a href="https://tug.org/texlive/">TeX Live</a>)</td>
+<td>Finding aid as a typeset PDF with <code>anton:latex</code></td>
+</tr>
+<tr>
+<td>Apache module <code>mod_xsendfile</code></td>
+<td>The web server delivers media files itself and takes load off PHP (<code>MEDIA_X_SENDFILE=true</code>)</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Siegfried comes from its own package repository</p>
-<p>Siegfried is not in the Ubuntu sources. It is installed via the repository
-of itforarchivists.com.</p>
-</div>
+<p>On Ubuntu and Debian most of these programs come from the distribution's package archive. It has no packages for Siegfried, veraPDF and Typesense.</p>
+<h2 id="network">Network<a class="headerlink" href="#network" title="Permanent link">&para;</a></h2>
+<p>From outside, the web server must be reachable over HTTPS, and SSH for k &amp; r. The database, Typesense and ClamAV need no access from outside.</p>
+<p>Depending on the functions in use, the server opens these outbound connections:</p>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mail server</td>
+<td>Email dispatch</td>
+</tr>
+<tr>
+<td>k &amp; r's source code server, GitHub, packagist.org</td>
+<td>Installation and updates</td>
+</tr>
+<tr>
+<td>lobid.org (GND), Wikidata, GeoNames, Metagrid, IdRef, Dodis, ortsnamen.ch, Idiotikon</td>
+<td>Finding and linking authority data</td>
+</tr>
+<tr>
+<td>Have I Been Pwned</td>
+<td>Checking new passwords against known leaks; only the first five characters of the hash are transmitted (<code>PASSWORD_CHECK_BREACHED</code>)</td>
+</tr>
+<tr>
+<td>archives.gov</td>
+<td>NARA's risk table (<code>NARA_DOWNLOAD</code>)</td>
+</tr>
+<tr>
+<td>itforarchivists.com, database.clamav.net</td>
+<td>Signatures for Siegfried and ClamAV</td>
+</tr>
+<tr>
+<td>AI providers</td>
+<td><a href="../ai-cataloging/">AI cataloguing</a>, if switched on</td>
+</tr>
+<tr>
+<td><a href="../inge/">DIMAG</a> or S3 storage</td>
+<td>Keeping the masters outside the server, if set up</td>
+</tr>
+</tbody>
+</table>
+<p>Anton also runs on a server without internet access. Authority data search and AI cataloguing are not available there, <code>PASSWORD_CHECK_BREACHED</code> and <code>NARA_DOWNLOAD</code> should be set to <code>false</code>, and program code and signatures have to reach the server in another way. This should be agreed with k &amp; r before installation.</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:OS">
-<p>Other Linux or Unix systems should work equally well. What matters is that PHP 8.3, 8.4 or 8.5 and the programs listed above are available.&#160;<a class="footnote-backref" href="#fnref:OS" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Anton also runs on Ubuntu 22.04 and on AlmaLinux. On AlmaLinux, package names and package sources differ. What matters is that PHP 8.4 or 8.5 and the programs listed are available.&#160;<a class="footnote-backref" href="#fnref:OS" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
