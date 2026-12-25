@@ -509,6 +509,27 @@ With `--dry-run` it writes nothing, `--output=` saves the report as Markdown (re
 php artisan anton:fill-gender --env=kr --first-names --dry-run --output=gender.md
 ```
 
+**`record:find`**{#recordfind} finds records by the same conditions as the [advanced search](../user/search.md) and lists them, or with `--ids` gives the selection for `record:edit`. The command only reads.
+
+```bash
+php artisan record:find letter --env=besenval --below="AFG 12"
+php artisan record:find --env=besenval --where="level=file" --where="location=Magazin 2" --where="title contains Photo"
+php artisan record:edit $(php artisan record:find --env=besenval --where="title contains Photo" --ids) \
+  --env=besenval --search="Photo" --replace="Foto"
+```
+
+| Option | Selection |
+|---|---|
+| Words without an option | in the full text, as in the search field of the catalogue |
+| `--where="field comparison value"` | one condition; several all apply |
+| `--below` | only records below this one (id, UUID or identifier), without itself |
+| `--actor`, `--place` | linked to this person, body or place, in an event or as a descriptor; id or label, with several one is enough |
+| `--from`, `--to` | date of creation: a year, `1925-03` or `16.03.1925` |
+
+The fields are those of the search form, and for staff every text field besides; they go by their internal names, such as `title`, `identifier`, `level`, `location`, `keywords`, `scopecontent`, `private`, `digitized`, `updated_at`. Depending on the field the comparison is `=`, `<>`, `>`, `>=`, `<`, `<=`, `contains`, `contains_not`, `starts_with`, `ends_with`, `is_not_empty`, `in` or `not_in`. Put comparisons with `<` and `>` in quotation marks, or the shell takes them for a redirection. Values of lists, keywords, persons and places go by id or label.
+
+An unknown field, an unknown name, an empty value or a call without any condition is refused, so that the selection never grows beyond what was meant. `--as` searches with other eyes as in [`record:show`](#recordshow), `--json` gives data for scripts. 50 records are listed, with `--limit` more or fewer, with `--limit=0` all; `--ids` without `--limit` always gives all. When nothing is found the command exits with 1. (From the next version after v0.141.4.)
+
 **`record:edit`**{#recordedit} is the [bulk edit](../user/selection.md#sammelbearbeitung) on the command line: one change to the records named (id, UUID or identifier) or, with `--below`, to every record under one. Without `--write` the command only lists what would change. With `--write` it takes a backup first and then writes; without a backup it writes nothing. The limit is the same as on the page (500, `BULK_EDIT_MAX`).
 
 ```bash
@@ -753,12 +774,13 @@ up to date with every change to the commands.
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
 
-### record: (3)
+### record: (4)
 
 | Command | Description |
 |---|---|
 | `record:access` | Say who sees a record and its media, and which rule keeps the others out |
 | `record:edit` | Edit records from the command line: a value list, a text field, a keyword, or search and repla… |
+| `record:find` | Find records by full text, fields, place in the archive, actors, places and period; --ids give… |
 | `record:show` | Show the fields and media of one record as its detail page does, for staff or with --as as som… |
 
 ### resources: (2)
