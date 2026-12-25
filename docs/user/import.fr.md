@@ -128,6 +128,8 @@ Sont obligatoires `parent` et `level_of_description` pour une nouvelle unité, `
 
 « Aussi lu comme » indique d’autres noms sous lesquels Anton lit aussi une colonne. Un champ ne peut toutefois figurer qu’une fois : si `media` et `bilder`, ou `schlagworte` et `sachschlagworte`, figurent dans la même liste, le contrôle la refuse et nomme les deux colonnes. Jusqu’à Anton 0.130, la colonne suivante écrasait la précédente sans avertissement, même vide.
 
+Dans un tableau `.xlsx`, aucune cellule d'une colonne importée ne doit commencer par « = ». Anton ne peut pas distinguer un tel texte d'une formule sans résultat (jamais calculée ou avec une erreur comme `#DIV/0!`) ; le contrôle refuse le tableau et nomme la colonne et les lignes. Les formules avec un résultat sont permises, c'est le résultat qui est importé. Si un texte doit vraiment commencer par « = », téléverser le tableau en `.csv` ou `.ods` : Anton l'y reprend tel quel.
+
 Le tableau est produit par Anton (`anton:import-columns`), à partir des règles mêmes du contrôle. Les séparateurs sont ceux d'une nouvelle installation ; chaque archive peut les changer, l'aide dans Anton montre les siens.
 
 <!-- BEGIN generated import columns -->
