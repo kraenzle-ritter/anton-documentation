@@ -2507,10 +2507,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#record-2" class="md-nav__link">
+  <a href="#record-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        record: (2)
+        record: (4)
       
     </span>
   </a>
@@ -2583,7 +2583,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-19</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -3102,6 +3102,81 @@ Ist Inge nicht erreichbar, bleibt der Ordner ebenfalls.</p>
 <p><code>anton:fill-gender</code> führt das leere Feld <strong>Geschlecht</strong> von Personen nach (<a href="../../user/actors/#geschlecht">Akteur:innen</a>), aus dem, was das Archiv schon hat: einem Kommentar «Geschlecht: …», den gespeicherten GND- und Wikidata-Daten und mit <code>--first-names</code> aus Vornamen und Anreden. Einen Vornamen nimmt der Befehl nur, wenn mindestens drei bekannte Personen des Archivs ihn tragen und mindestens 95 % davon dasselbe Geschlecht haben. Er fragt keinen Dienst an und schreibt nur leere Felder, jeden Wert mit seiner Herkunft. Widersprechen sich die Hinweise, bleibt das Feld leer, und <code>--output=</code> listet die Fälle in einem Markdown-Bericht. Mit <code>--dry-run</code> schreibt er nichts.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:fill-gender<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--first-names<span class="w"> </span>--dry-run<span class="w"> </span>--output<span class="o">=</span>geschlecht.md
 </code></pre></div>
+<p><strong id="recordfind"><code>record:find</code></strong> findet Datensätze nach denselben Bedingungen wie die <a href="../../user/search/">erweiterte Suche</a> und gibt sie als Liste aus, mit <code>--ids</code> als Auswahl für <code>record:edit</code>. Der Befehl liest nur.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>record:find<span class="w"> </span>Brief<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--below<span class="o">=</span><span class="s2">"AFG 12"</span>
+php<span class="w"> </span>artisan<span class="w"> </span>record:find<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--where<span class="o">=</span><span class="s2">"level=file"</span><span class="w"> </span>--where<span class="o">=</span><span class="s2">"location=Magazin 2"</span><span class="w"> </span>--where<span class="o">=</span><span class="s2">"title contains Photo"</span>
+php<span class="w"> </span>artisan<span class="w"> </span>record:edit<span class="w"> </span><span class="k">$(</span>php<span class="w"> </span>artisan<span class="w"> </span>record:find<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--where<span class="o">=</span><span class="s2">"title contains Photo"</span><span class="w"> </span>--ids<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env<span class="o">=</span>besenval<span class="w"> </span>--search<span class="o">=</span><span class="s2">"Photo"</span><span class="w"> </span>--replace<span class="o">=</span><span class="s2">"Foto"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Auswahl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wörter ohne Option</td>
+<td>im Volltext, wie im Suchfeld des Katalogs</td>
+</tr>
+<tr>
+<td><code>--where="feld vergleich wert"</code></td>
+<td>eine Bedingung; mehrere gelten alle zusammen</td>
+</tr>
+<tr>
+<td><code>--below</code></td>
+<td>nur Datensätze unter diesem (Id, UUID oder Signatur), ohne ihn selbst</td>
+</tr>
+<tr>
+<td><code>--actor</code>, <code>--place</code></td>
+<td>mit dieser Person, Körperschaft oder diesem Ort verknüpft, im Ereignis oder als Deskriptor; Id oder Bezeichnung, bei mehreren genügt eine</td>
+</tr>
+<tr>
+<td><code>--from</code>, <code>--to</code></td>
+<td>Entstehungszeit: ein Jahr, <code>1925-03</code> oder <code>16.03.1925</code></td>
+</tr>
+</tbody>
+</table>
+<p>Die Felder sind jene des Suchformulars, für das Personal dazu alle Textfelder; sie tragen ihren internen Namen, etwa <code>title</code>, <code>identifier</code>, <code>level</code>, <code>location</code>, <code>keywords</code>, <code>scopecontent</code>, <code>private</code>, <code>digitized</code>, <code>updated_at</code>. Verglichen wird je nach Feld mit <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>contains</code>, <code>contains_not</code>, <code>starts_with</code>, <code>ends_with</code>, <code>is_not_empty</code>, <code>in</code> oder <code>not_in</code>. Vergleiche mit <code>&lt;</code> und <code>&gt;</code> gehören in Anführungszeichen, sonst liest die Shell sie als Umleitung. Werte aus Listen, Schlagwörter, Personen und Orte nimmt der Befehl als Id oder Bezeichnung.</p>
+<p>Ein unbekanntes Feld, ein unbekannter Name, ein leerer Wert oder ein Aufruf ohne jede Bedingung wird abgelehnt, damit die Auswahl nie grösser wird als gemeint. <code>--as</code> sucht mit anderen Augen wie bei <a href="#recordshow"><code>record:show</code></a>, <code>--json</code> gibt Daten für Skripte aus. Gelistet werden 50 Datensätze, mit <code>--limit</code> mehr oder weniger, mit <code>--limit=0</code> alle; <code>--ids</code> gibt ohne <code>--limit</code> immer alle aus. Findet der Befehl nichts, endet er mit dem Rückgabewert 1. (Ab der nächsten Version nach v0.141.4.)</p>
+<p><strong id="recordedit"><code>record:edit</code></strong> ist die <a href="../../user/selection/#sammelbearbeitung">Sammelbearbeitung</a> auf der Kommandozeile: eine Änderung an den genannten Datensätzen (Id, UUID oder Signatur) oder mit <code>--below</code> an allen Datensätzen unter einem. Ohne <code>--write</code> listet der Befehl nur auf, was sich ändern würde. Mit <code>--write</code> zieht er zuerst eine Sicherung und schreibt dann; ohne Sicherung schreibt er nichts. Es gilt dieselbe Höchstzahl wie auf der Seite (500, <code>BULK_EDIT_MAX</code>).</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>record:edit<span class="w"> </span><span class="s2">"AFG 12/3"</span><span class="w"> </span><span class="s2">"AFG 12/4"</span><span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--set<span class="o">=</span><span class="s2">"location=Magazin 2"</span>
+php<span class="w"> </span>artisan<span class="w"> </span>record:edit<span class="w"> </span>--below<span class="o">=</span><span class="m">143</span><span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--search<span class="o">=</span><span class="s2">"Photo"</span><span class="w"> </span>--replace<span class="o">=</span><span class="s2">"Foto"</span><span class="w"> </span>--whole-word
+php<span class="w"> </span>artisan<span class="w"> </span>record:edit<span class="w"> </span><span class="m">143</span><span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--text<span class="o">=</span><span class="s2">"scopecontent=Digitalisiert 2026."</span><span class="w"> </span>--append<span class="w"> </span>--lang<span class="o">=</span>de<span class="w"> </span>--write
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Änderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--set="feld=wert"</code></td>
+<td>Werteliste setzen: <code>location</code>, <code>object_type</code>, <code>status_of_description</code>, <code>detail_of_description</code>, soweit das Feld im Formular des Archivs steht; der Wert ist eine Id oder eine Bezeichnung</td>
+</tr>
+<tr>
+<td><code>--text="feld=text"</code></td>
+<td>Textfeld setzen, mit <code>--append</code> anhängen; das Feld trägt seinen internen Namen, etwa <code>scopecontent</code></td>
+</tr>
+<tr>
+<td><code>--clear=feld</code></td>
+<td>Werteliste oder Textfeld leeren</td>
+</tr>
+<tr>
+<td><code>--add-keyword</code>, <code>--remove-keyword</code></td>
+<td>Schlagwort hinzufügen oder entfernen, nach Id oder Bezeichnung; neue Schlagwörter legt der Befehl nicht an</td>
+</tr>
+<tr>
+<td><code>--search</code> mit <code>--replace</code></td>
+<td>wörtlich suchen und ersetzen, im Titel oder mit <code>--in=feld</code> in einem Textfeld; dazu <code>--case-sensitive</code> und <code>--whole-word</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>--only-empty</code> ändert bei <code>--set</code> und <code>--text</code> nur, wo noch nichts steht. <code>--lang</code> wählt die Sprache des Textes und der Bezeichnungen. Ein unbekanntes Feld, ein mehrdeutiger Wert oder ein leerer Text hinter dem Gleichheitszeichen wird abgelehnt, nicht erraten.</p>
+<p>Der Status der Beschreibung eines Bestands gilt auch für alle Datensätze darunter; die Vorschau nennt ihre Zahl. Der Änderungsverlauf nennt das Konto auf dem Server, etwa <code>muster@cli:record:edit</code>. (Ab der nächsten Version nach v0.141.3.)</p>
 <h2 id="diagnose">Diagnose<a class="headerlink" href="#diagnose" title="Permanent link">&para;</a></h2>
 <p><strong id="recordaccess"><code>record:access</code></strong> sagt, wer einen Datensatz und seine Medien sieht und welche Regel die anderen fernhält: das Archiv ist für Gäste geschlossen, der Datensatz ist gesperrt (mit dem obersten gesperrten Datensatz darüber) oder ein Entwurf, eine Schutzfrist läuft (mit Jahr und Herkunft), einzelne Medien sind gesperrt. Der Befehl nennt auch die Konten, die den Datensatz über einen zugewiesenen Teilbaum sehen, und weist auf Widersprüche hin, etwa einen offenen Datensatz unter einem gesperrten. Er liest nur.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>record:access<span class="w"> </span><span class="s2">"AFG 12/3"</span><span class="w"> </span>--env<span class="o">=</span>besenval
@@ -3689,7 +3764,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
-<h3 id="record-2">record: (2)<a class="headerlink" href="#record-2" title="Permanent link">&para;</a></h3>
+<h3 id="record-4">record: (4)<a class="headerlink" href="#record-4" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3701,6 +3776,14 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>record:access</code></td>
 <td>Say who sees a record and its media, and which rule keeps the others out</td>
+</tr>
+<tr>
+<td><code>record:edit</code></td>
+<td>Edit records from the command line: a value list, a text field, a keyword, or search and repla…</td>
+</tr>
+<tr>
+<td><code>record:find</code></td>
+<td>Find records by full text, fields, place in the archive, actors, places and period; --ids give…</td>
 </tr>
 <tr>
 <td><code>record:show</code></td>

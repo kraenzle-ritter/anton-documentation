@@ -2944,7 +2944,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-03</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -3072,6 +3072,7 @@
 <h2 id="colonnes">Colonnes<a class="headerlink" href="#colonnes" title="Permanent link">&para;</a></h2>
 <p>Sont obligatoires <code>parent</code> et <code>level_of_description</code> pour une nouvelle unité, <code>id</code> ou <code>uuid</code> pour une mise à jour. L'ordre des colonnes ne joue aucun rôle, la casse de la ligne d'en-tête non plus. Une colonne qu'Anton ne connaît pas n'est pas importée ; le contrôle la nomme et propose un nom proche. Un texte plus long que ce que la base contient interrompt l'import avec un message au lieu d'être coupé en silence.</p>
 <p>« Aussi lu comme » indique d’autres noms sous lesquels Anton lit aussi une colonne. Un champ ne peut toutefois figurer qu’une fois : si <code>media</code> et <code>bilder</code>, ou <code>schlagworte</code> et <code>sachschlagworte</code>, figurent dans la même liste, le contrôle la refuse et nomme les deux colonnes. Jusqu’à Anton 0.130, la colonne suivante écrasait la précédente sans avertissement, même vide.</p>
+<p>Dans un tableau <code>.xlsx</code>, aucune cellule d'une colonne importée ne doit commencer par « = ». Anton ne peut pas distinguer un tel texte d'une formule sans résultat (jamais calculée ou avec une erreur comme <code>#DIV/0!</code>) ; le contrôle refuse le tableau et nomme la colonne et les lignes. Les formules avec un résultat sont permises, c'est le résultat qui est importé. Si un texte doit vraiment commencer par « = », téléverser le tableau en <code>.csv</code> ou <code>.ods</code> : Anton l'y reprend tel quel. La même règle vaut pour le tableau des pages d'une unité et pour les listes d'acteurs, de lieux et de mots-clés (<code>/admin/descriptors</code>) ; le tableau des pages n'existe qu'en <code>.xlsx</code>.</p>
 <p>Le tableau est produit par Anton (<code>anton:import-columns</code>), à partir des règles mêmes du contrôle. Les séparateurs sont ceux d'une nouvelle installation ; chaque archive peut les changer, l'aide dans Anton montre les siens.</p>
 <!-- BEGIN generated import columns -->
 

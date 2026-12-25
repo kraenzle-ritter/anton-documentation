@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-03</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -5468,6 +5468,7 @@
 <h2 id="columns">Columns<a class="headerlink" href="#columns" title="Permanent link">&para;</a></h2>
 <p>Required are <code>parent</code> and <code>level_of_description</code> for a new record, <code>id</code> or <code>uuid</code> for an update. The order of the columns does not matter, nor does the case of the header row. A column Anton does not know is not imported; the check names it and suggests a similar name. A text longer than the database holds stops the import with a message instead of being cut silently.</p>
 <p>«Also read as» lists further names under which Anton reads a column too. A field may appear only once, though: if <code>media</code> and <code>bilder</code>, or <code>schlagworte</code> and <code>sachschlagworte</code>, stand in the same list, the check refuses it and names both columns. Up to Anton 0.130 the later column silently overwrote the earlier one, even when it was empty.</p>
+<p>In an <code>.xlsx</code> table no cell of an imported column may begin with «=». Anton cannot tell such text from a formula without a result (never calculated, or with an error such as <code>#DIV/0!</code>); the check refuses the table and names column and rows. Formulas with a result are allowed, and the result is imported. If a text really has to begin with «=», upload the table as <code>.csv</code> or <code>.ods</code>: there Anton takes it over unchanged. The same rule applies to the table of a record's pages and to the lists of actors, places and keywords (<code>/admin/descriptors</code>); the page table exists only as <code>.xlsx</code>.</p>
 <p>The table is generated from Anton (<code>anton:import-columns</code>), from the same rules the import checks by. The separators are the defaults of a new installation; every archive can change them, and the help in Anton shows its own.</p>
 <!-- BEGIN generated import columns -->
 

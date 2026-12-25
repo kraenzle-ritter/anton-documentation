@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-03</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -5468,6 +5468,7 @@
 <h2 id="spalten">Spalten<a class="headerlink" href="#spalten" title="Permanent link">&para;</a></h2>
 <p>Pflicht sind für einen neuen Datensatz <code>parent</code> und <code>level_of_description</code>, für ein Update <code>id</code> oder <code>uuid</code>. Die Reihenfolge der Spalten spielt keine Rolle, Gross- und Kleinschreibung der Kopfzeile auch nicht. Eine Spalte, die Anton nicht kennt, wird nicht importiert; die Prüfung nennt sie und schlägt einen ähnlichen Namen vor. Ein Text, der länger ist, als die Datenbank fasst, bricht den Import mit einer Meldung ab, statt still gekürzt zu werden.</p>
 <p>Unter «Auch erkannt als» stehen weitere Namen, unter denen Anton eine Spalte ebenfalls liest. Ein Feld darf aber nur einmal vorkommen: Stehen <code>media</code> und <code>bilder</code> oder <code>schlagworte</code> und <code>sachschlagworte</code> in derselben Liste, weist die Prüfung sie ab und nennt beide Spalten. Bis Anton 0.130 überschrieb die spätere Spalte die frühere still, auch wenn sie leer war.</p>
+<p>In einer <code>.xlsx</code>-Tabelle darf keine Zelle einer importierten Spalte mit «=» beginnen. Anton kann einen solchen Text nicht von einer Formel ohne Ergebnis unterscheiden (nie berechnet oder mit einem Fehler wie <code>#DIV/0!</code>); die Prüfung weist die Tabelle ab und nennt Spalte und Zeilen. Formeln mit einem Ergebnis sind erlaubt, importiert wird das Ergebnis. Muss ein Text wirklich mit «=» beginnen, die Tabelle als <code>.csv</code> oder <code>.ods</code> hochladen: Dort übernimmt Anton ihn unverändert. Dieselbe Regel gilt für die Tabelle der Seiten eines Datensatzes und für die Listen der Akteur:innen, Orte und Schlagworte (<code>/admin/descriptors</code>); die Seiten-Tabelle gibt es nur als <code>.xlsx</code>.</p>
 <p>Die Tabelle wird aus Anton erzeugt (<code>anton:import-columns</code>), aus denselben Regeln, nach denen der Import prüft. Die Trennzeichen sind die Vorgaben einer neuen Installation; jedes Archiv kann sie ändern, die Hilfe in Anton zeigt die eigenen.</p>
 <!-- BEGIN generated import columns -->
 
