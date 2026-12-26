@@ -75,8 +75,10 @@ das Ziel angesteuert.
 
 Mehrere Datensätze lassen sich gemeinsam verschieben; ihre Reihenfolge bleibt am
 Ziel erhalten. Archive auf oberster Ebene können nicht verschoben werden. Ebenso
-wenig lässt sich ein Datensatz in seinen eigenen Teilbaum verschieben — Anton
-weist dies ab und überspringt den betroffenen Datensatz.
+wenig lässt sich ein Datensatz in seinen eigenen Teilbaum verschieben. Kann ein
+Datensatz nicht an die gewählte Stelle, sagt Anton, weshalb, und verschiebt
+keinen. Die Datensätze bleiben vorgemerkt, sodass sich eine andere Stelle wählen
+lässt.
 
 Beim Verschieben ändert sich die Signatur **nicht**. Sie ist nach dem Verschieben
 gegebenenfalls von Hand anzupassen.
