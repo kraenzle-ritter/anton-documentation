@@ -4858,7 +4858,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/hierarchy/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/hierarchy/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/hierarchy/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-10-02</span>
+        <span class="page-meta__date">Last updated: 2026-12-26</span>
     </div>
   
   
@@ -4962,7 +4962,9 @@ possible at all.</p>
 </div>
 <p>Several records can be moved together; their order is preserved at the target.
 Collections at the topmost level cannot be moved. Nor can a record be moved into
-its own subtree — Anton rejects this and skips the record concerned.</p>
+its own subtree — Anton rejects this. If a record cannot go to the chosen
+place, Anton says why and moves none of them. The records stay marked for
+moving, so another place can be chosen.</p>
 <p>Moving does <strong>not</strong> change the reference code. It has to be adjusted manually
 afterwards where necessary.</p>
 

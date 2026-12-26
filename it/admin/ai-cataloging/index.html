@@ -2509,11 +2509,11 @@ können mit einem Klick direkt angelegt und verknüpft werden.</p>
 <tbody>
 <tr>
 <td><strong>Verbrauch</strong></td>
-<td>Monatsbudget, Kostenstand, letzte 50 Aufrufe pro Datensatz mit Token-Counts und CHF-Kosten</td>
+<td>Je Monat: Kosten, Budget und alle Aufrufe mit Datensatz, Token-Zahlen und Kosten in CHF; dazu eine Übersicht aller Monate. Oben rechts lässt sich der Monat wählen.</td>
 </tr>
 <tr>
 <td><strong>Modelle</strong></td>
-<td>Verfügbare Provider/Modelle mit Beschreibung, Vision-Fähigkeit, Aktiv-Status, Preise pro 1k Tokens</td>
+<td>Verfügbare Provider/Modelle mit Beschreibung, Vision-Fähigkeit, Aktiv-Status, verrechnete Preise pro 1000 Tokens</td>
 </tr>
 <tr>
 <td><strong>Budget</strong></td>
@@ -2567,6 +2567,7 @@ Profil-Auswahl im Operator-Workflow nur auf Wunsch aufklappt.</p>
   und im Dashboard aufsummiert</li>
 <li>Default-Monatsbudget zum Pilot: 50 CHF. Wird das Cap überschritten,
   blockiert Anton weitere Aufrufe bis zum Monatswechsel.</li>
+<li>Kosten und Preise im Dashboard sind die verrechneten Beträge in CHF.</li>
 <li><strong>Grenzen je Konto:</strong> <code>AI_SUGGESTIONS_PER_HOUR</code> (Vorgabe 30 Vorschläge pro Stunde) und <code>AI_USER_DAILY_SHARE</code> (Vorgabe 0.25: ein Konto verbraucht pro Tag höchstens ein Viertel des Monatsbudgets).</li>
 <li>Der Aufruf beim Anbieter bricht nach 60 s ab (Vorgabe von <code>laravel/ai</code>).</li>
 </ul>
