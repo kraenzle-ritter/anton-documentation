@@ -39,8 +39,8 @@ angewiesen ist — ImageMagick, Ghostscript, ffmpeg und weitere, darunter die
 Programme, die beim Hinzufügen eines Mediums laufen: `sf` (Siegfried), `ffprobe`
 und `pdfinfo`. Fehlt eines, schlagen die zugehörigen Schritte still fehl. Für
 Siegfried steht die Programm- und Signaturfassung dabei; eine veraltete
-Signaturdatei erkennt weniger, ohne zu scheitern. `qpdf` und `ocrmypdf` sind
-optional und erscheinen nur als Warnung. Bei fehlender Formaterkennung lohnt
+Signaturdatei erkennt weniger, ohne zu scheitern. `qpdf`, `ocrmypdf` und `mutool`
+sind optional und erscheinen nur als Warnung. Bei fehlender Formaterkennung lohnt
 hier der erste Blick.
 
 **Disk** zeigt die Plattenbelegung.
