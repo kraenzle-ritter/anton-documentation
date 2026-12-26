@@ -11,21 +11,27 @@ Jede Einstellung hat neben Schlüssel und Wert:
 | Angabe | Bedeutung |
 |---|---|
 | **Typ** | `boolean`, `string`, `integer` oder `array` (JSON) — bestimmt, wie der Wert eingegeben wird |
-| **Bereich** | Die thematische Zuordnung: `theme`, `export`, `search`, `gallery`, `import`, `inge` und weitere |
-| **Editierbar** | Ob sich der Wert über die Oberfläche ändern lässt |
+| **Bereich** | Die thematische Zuordnung, etwa Darstellung, Suche, Galerie, Import oder Export |
+| **Schloss** | Steht bei Einstellungen, die nur Superuser ändern können |
 | **Beschreibung** | Wozu die Einstellung dient |
 
 Die Beschreibung in der Oberfläche ist die verlässlichste Auskunft über die
 **eigene** Installation — sie steht an der Einstellung selbst.
 
+## Finden und ändern
+
+Die Seite führt die Einstellungen nach Bereichen auf, je mit der ganzen Beschreibung und dem aktuellen Wert. Über der Liste lässt sie sich nach Wörtern und nach Bereich filtern; gesucht wird im Namen, in der Beschreibung und im Wert. Von Zugangsschlüsseln und Passwörtern zeigt die Liste nur, dass sie gesetzt sind.
+
+Sind für eine Einstellung feste Werte vorgesehen, wählt man sie aus einer Liste. Einfache Listen gibt man mit einem Wert pro Zeile ein, alles andere vom Typ `array` als JSON. Ist das JSON fehlerhaft, meldet Anton das und speichert nichts.
+
 ## Wer was ändern darf
 
 | Einstellung | Ändern durch |
 |---|---|
-| editierbar | Rolle `admin` |
-| nicht editierbar | nur Superuser |
+| ohne Schloss | Rolle `admin` |
+| mit Schloss | nur Superuser |
 
-Nicht editierbare Einstellungen sind solche, die beim Aufsetzen festgelegt
+Einstellungen mit Schloss sind solche, die beim Aufsetzen festgelegt
 werden und den Betrieb grundlegend prägen — etwa die Signaturbildung, die
 Anbindung an ein Langzeitarchiv oder der Bestellkorb. Sie erscheinen in der
 Liste, das Bearbeitungsformular bleibt aber verschlossen. Bei Anton as a Service

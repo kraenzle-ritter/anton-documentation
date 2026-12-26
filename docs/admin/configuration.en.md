@@ -10,21 +10,27 @@ Besides key and value, every setting has:
 | Item | Meaning |
 |---|---|
 | **Type** | `boolean`, `string`, `integer` or `array` (JSON) — determines how the value is entered |
-| **Scope** | The thematic assignment: `theme`, `export`, `search`, `gallery`, `import`, `inge` and others |
-| **Editable** | Whether the value can be changed via the interface |
+| **Area** | The thematic assignment, such as appearance, search, gallery, import or export |
+| **Lock** | Marks settings that only superusers can change |
 | **Description** | What the setting is for |
 
 The description in the interface is the most reliable information about the
 **particular** installation — it sits on the setting itself.
 
+## Finding and changing
+
+The page lists the settings by area, each with its whole description and its current value. Above the list they can be filtered by words and by area; the words are looked for in the name, the description and the value. Of access tokens and passwords the list shows only that they are set.
+
+Where a setting has fixed values, you choose from a list. Plain lists are entered with one value per line, everything else of type `array` as JSON. If the JSON contains a mistake, Anton says so and saves nothing.
+
 ## Who may change what
 
 | Setting | Changed by |
 |---|---|
-| editable | role `admin` |
-| not editable | superusers only |
+| without a lock | role `admin` |
+| with a lock | superusers only |
 
-Non-editable settings are those that are determined when the installation is
+Settings with a lock are those that are determined when the installation is
 set up and that fundamentally shape operation — the formation of reference
 codes, the connection to a long-term archive or the order basket, for example.
 They appear in the list, but the edit form remains locked. With Anton as a
