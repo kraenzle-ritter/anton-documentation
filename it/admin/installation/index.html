@@ -2440,7 +2440,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/installation/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/installation/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-06</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -2506,10 +2506,10 @@ MAIL_NAME
 <h4 id="customers-path">Customers Path<a class="headerlink" href="#customers-path" title="Permanent link">&para;</a></h4>
 <p>Ausserdem kann die Variable <code>CUSTOMER_PATH</code> gesetzt werden (sie muss einen absoluten Pfad enthalten). Ist der <code>CUSTOMER_PATH</code> nicht gesetzt wird im Anton Ordner ein <code>customers</code> Ordner angelegt und verwendet.</p>
 <h4 id="geolokalisierung">Geolokalisierung<a class="headerlink" href="#geolokalisierung" title="Permanent link">&para;</a></h4>
-<p>Um Geolokalisierung der Orte mit Geonames und Kartendarstellungen von Google Maps zu ermöglichen, müssen folgende Variablen gesetzt sein:</p>
-<div class="highlight"><pre><span></span><code>GOOGLE_API_KEY
-GEONAMES_USERNAME
+<p>Für die Suche nach Orten bei Geonames braucht es ein Geonames-Konto. Sein Benutzername steht in dieser Variable:</p>
+<div class="highlight"><pre><span></span><code>GEONAMES_USERNAME
 </code></pre></div>
+<p>Die Karten kommen von OpenStreetMap oder swisstopo und brauchen keinen Schlüssel (siehe <a href="../../user/places/#kartengrundlage">Kartengrundlage</a>).</p>
 <h4 id="selbstreparatur-aus-der-lokalen-sicherung">Selbstreparatur aus der lokalen Sicherung<a class="headerlink" href="#selbstreparatur-aus-der-lokalen-sicherung" title="Permanent link">&para;</a></h4>
 <p>Optional. <a href="../console-commands/#mediarepair"><code>media:repair</code></a> holt Mediendateien,
 deren Integritätsprüfung fehlschlägt, aus einer lokalen rsnapshot-Sicherung
@@ -2595,7 +2595,7 @@ die Seite das. Sie zeigte in diesem Fall früher stillschweigend nichts.</p>
 <p>Als <code>root</code> die Konfigurationsdatei <code>etc/supervisor/supervisor.conf</code> öffnen und einen neuen <code>customer</code> einrichten.</p>
 <p><div class="highlight"><pre><span></span><code>[program:laravel-worker-besenval]
 process_name=%(program_name)s_%(process_num)02d
-command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=120 --env=besenval
+command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=6000 --env=besenval
 autostart=true
 autorestart=true
 startretries=10

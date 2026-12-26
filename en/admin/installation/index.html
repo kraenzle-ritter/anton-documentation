@@ -5024,7 +5024,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/installation/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-06</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -5090,10 +5090,10 @@ MAIL_NAME
 <h4 id="customers-path">Customers path<a class="headerlink" href="#customers-path" title="Permanent link">&para;</a></h4>
 <p>The variable <code>CUSTOMER_PATH</code> can also be set (it has to contain an absolute path). If <code>CUSTOMER_PATH</code> is not set, a <code>customers</code> folder is created in the Anton folder and used.</p>
 <h4 id="geolocation">Geolocation<a class="headerlink" href="#geolocation" title="Permanent link">&para;</a></h4>
-<p>To enable geolocation of places with Geonames and map display from Google Maps, the following variables have to be set:</p>
-<div class="highlight"><pre><span></span><code>GOOGLE_API_KEY
-GEONAMES_USERNAME
+<p>Searching for places in Geonames requires a Geonames account. Its user name goes into this variable:</p>
+<div class="highlight"><pre><span></span><code>GEONAMES_USERNAME
 </code></pre></div>
+<p>The maps come from OpenStreetMap or swisstopo and need no key (see <a href="../../user/places/#kartengrundlage">base map</a>).</p>
 <h4 id="selbstreparatur-aus-der-lokalen-sicherung">Self-repair from the local backup<a class="headerlink" href="#selbstreparatur-aus-der-lokalen-sicherung" title="Permanent link">&para;</a></h4>
 <p>Optional. <a href="../console-commands/#mediarepair"><code>media:repair</code></a> brings media files
 that fail the integrity check back from a local rsnapshot backup (see
@@ -5174,7 +5174,7 @@ nothing at all, silently.</p>
 <p>As <code>root</code>, open the configuration file <code>etc/supervisor/supervisor.conf</code> and set up a new <code>customer</code>.</p>
 <p><div class="highlight"><pre><span></span><code>[program:laravel-worker-besenval]
 process_name=%(program_name)s_%(process_num)02d
-command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=120 --env=besenval
+command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=6000 --env=besenval
 autostart=true
 autorestart=true
 startretries=10

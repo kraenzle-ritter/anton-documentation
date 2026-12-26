@@ -2940,6 +2940,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Set-up per archive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schutzfristen-zum-jahreswechsel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closure periods at the turn of the year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4849,6 +4866,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Set-up per archive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schutzfristen-zum-jahreswechsel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closure periods at the turn of the year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4912,7 +4946,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/typesense/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -4931,7 +4965,7 @@
 <div class="admonition info">
 <p class="admonition-title">Pro feature</p>
 <p>The Typesense search is a <strong>Pro feature</strong> and is currently reserved for Pro
-customers. It requires a dedicated Typesense server per customer.</p>
+customers. It requires a Typesense server; several archives can share one.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Optional and with a fallback</p>
@@ -4953,8 +4987,8 @@ back to the classic search or the legacy gallery.</p>
 with live hit counters, while the tile appearance remains unchanged.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A <strong>Typesense server</strong> for the customer (a dedicated container or Typesense
-  Cloud).</li>
+<li>A <strong>Typesense server</strong> that the Anton server can reach. One server is enough
+  for all archives running there.</li>
 <li>The connection details in the archive's environment file (<code>.env</code>):</li>
 </ul>
 <table>
@@ -5028,9 +5062,11 @@ all active archives (<code>--only=</code>, <code>--exclude=</code>, <code>--dry-
 up once again: <code>typesense:setup --fresh --force</code> followed by the index
 commands.</p>
 </div>
-<p>The time-dependent closure period releases (which PDF contents are publicly
-searchable) are recalculated automatically at the turn of the year — no manual
-intervention needed.</p>
+<h3 id="schutzfristen-zum-jahreswechsel">Closure periods at the turn of the year<a class="headerlink" href="#schutzfristen-zum-jahreswechsel" title="Permanent link">&para;</a></h3>
+<p>Whether a PDF text is publicly searchable is stored as a fixed value in the search index. When a closure period ends with the turn of the year, that value has to be updated:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>typesense:update-release<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;
+</code></pre></div>
+<p>The command does not run by itself, it needs a cron job (see <a href="../requirements/#wiederkehrende-aufgaben">recurring tasks</a>). It calculates with the current year and is therefore only useful from 1 January. Without the run nothing becomes visible too early: guests do not find the newly released texts in the search until the medium is indexed again.</p>
 <h2 id="settings-search">Settings: search<a class="headerlink" href="#settings-search" title="Permanent link">&para;</a></h2>
 <p>All settings are empty by default (= behaviour as delivered) and require <strong>no</strong>
 reindexing. Editable in the admin settings interface.</p>

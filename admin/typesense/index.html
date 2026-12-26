@@ -2940,6 +2940,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Einrichtung pro Archiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schutzfristen-zum-jahreswechsel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schutzfristen zum Jahreswechsel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4849,6 +4866,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Einrichtung pro Archiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schutzfristen-zum-jahreswechsel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schutzfristen zum Jahreswechsel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4912,7 +4946,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/typesense/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-17</span>
+        <span class="page-meta__date">Last updated: 2026-12-25</span>
     </div>
   
   
@@ -4932,8 +4966,8 @@ laufen parallel zur klassischen Suche bzw. Galerie.</p>
 <div class="admonition info">
 <p class="admonition-title">Pro-Feature</p>
 <p>Die Typesense-Suche ist ein <strong>Pro-Feature</strong> und derzeit den
-Pro-Kund:innen vorbehalten. Sie setzt einen eigenen Typesense-Server pro
-Kund:in voraus.</p>
+Pro-Kund:innen vorbehalten. Sie setzt einen Typesense-Server voraus;
+mehrere Archive können sich einen teilen.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Optional und mit Fallback</p>
@@ -4957,8 +4991,8 @@ Medientypen, Zeitraum) mit Live-Trefferzählern bei unveränderter
 Kachel-Optik.</p>
 <h2 id="voraussetzungen">Voraussetzungen<a class="headerlink" href="#voraussetzungen" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ein <strong>Typesense-Server</strong> für die Kund:in (eigener Container oder
-  Typesense Cloud).</li>
+<li>Ein <strong>Typesense-Server</strong>, erreichbar vom Anton-Server. Ein Server genügt für
+  alle Archive, die darauf laufen.</li>
 <li>Die Verbindungsdaten in der Umgebungsdatei des Archivs (<code>.env</code>):</li>
 </ul>
 <table>
@@ -5032,9 +5066,11 @@ Admin-Oberfläche.</p>
 einmalig neu aufgesetzt werden:
 <code>typesense:setup --fresh --force</code> gefolgt von den Index-Befehlen.</p>
 </div>
-<p>Die zeitabhängigen Freigaben nach Schutzfrist (welche PDF-Inhalte öffentlich
-durchsuchbar sind) werden automatisch zum Jahreswechsel neu berechnet —
-kein manueller Eingriff nötig.</p>
+<h3 id="schutzfristen-zum-jahreswechsel">Schutzfristen zum Jahreswechsel<a class="headerlink" href="#schutzfristen-zum-jahreswechsel" title="Permanent link">&para;</a></h3>
+<p>Ob ein PDF-Text öffentlich durchsuchbar ist, steht als fester Wert im Suchindex. Läuft eine Schutzfrist mit dem Jahreswechsel ab, muss dieser Wert nachgeführt werden:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>typesense:update-release<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;
+</code></pre></div>
+<p>Von selbst läuft der Befehl nicht, er braucht einen Cron-Job (siehe <a href="../requirements/#wiederkehrende-aufgaben">Wiederkehrende Aufgaben</a>). Er rechnet mit dem laufenden Jahr und nützt deshalb erst ab dem 1. Januar. Ohne den Lauf wird nichts zu früh sichtbar: Frei gewordene Texte fehlen Gästen in der Suche, bis das Medium neu indexiert wird.</p>
 <h2 id="einstellungen-suche">Einstellungen: Suche<a class="headerlink" href="#einstellungen-suche" title="Permanent link">&para;</a></h2>
 <p>Alle Einstellungen sind standardmässig leer (= Verhalten wie
 ausgeliefert) und benötigen <strong>keine</strong> Neu-Indexierung. Bearbeitbar in der
