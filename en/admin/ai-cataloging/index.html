@@ -4954,7 +4954,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/ai-cataloging/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-19</span>
+        <span class="page-meta__date">Last updated: 2026-12-26</span>
     </div>
   
   
@@ -5110,9 +5110,6 @@ selection in the operator workflow only unfolds on request.</p>
   dashboard</li>
 <li>Default monthly budget for the pilot: 50 CHF. If the cap is exceeded, Anton
   blocks further calls until the turn of the month.</li>
-<li>The <strong>margin</strong> on the provider costs (default 1.30, that is, a 30 % surcharge)
-  is set installation-wide in <code>config/ai.php</code> and can be overridden in the env
-  via <code>AI_BILLING_MARGIN</code></li>
 <li><strong>Limits per account:</strong> <code>AI_SUGGESTIONS_PER_HOUR</code> (default 30 suggestions per hour) and <code>AI_USER_DAILY_SHARE</code> (default 0.25: one account spends at most a quarter of the monthly budget per day).</li>
 <li>The call to the provider stops after 60 s (<code>laravel/ai</code>'s default).</li>
 </ul>
