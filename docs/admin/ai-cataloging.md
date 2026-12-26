@@ -80,8 +80,8 @@ Unter **Admin → KI-Erschliessung** stehen fünf Tabs:
 
 | Tab | Inhalt |
 |---|---|
-| **Verbrauch** | Monatsbudget, Kostenstand, letzte 50 Aufrufe pro Datensatz mit Token-Counts und CHF-Kosten |
-| **Modelle** | Verfügbare Provider/Modelle mit Beschreibung, Vision-Fähigkeit, Aktiv-Status, Preise pro 1k Tokens |
+| **Verbrauch** | Je Monat: Kosten, Budget und alle Aufrufe mit Datensatz, Token-Zahlen und Kosten in CHF; dazu eine Übersicht aller Monate. Oben rechts lässt sich der Monat wählen. |
+| **Modelle** | Verfügbare Provider/Modelle mit Beschreibung, Vision-Fähigkeit, Aktiv-Status, verrechnete Preise pro 1000 Tokens |
 | **Budget** | Monats-Caps pro Kalendermonat, über die Oberfläche editierbar |
 | **Profile** | Definierte KI-Profile mit Anlegen/Bearbeiten/Löschen |
 | **Audit-Trail** | Alle Aufrufe mit Prompt, AI-Antwort und Operator-Entscheidung (übernommen/geändert/ignoriert) |
@@ -129,6 +129,7 @@ Profil-Auswahl im Operator-Workflow nur auf Wunsch aufklappt.
   und im Dashboard aufsummiert
 - Default-Monatsbudget zum Pilot: 50 CHF. Wird das Cap überschritten,
   blockiert Anton weitere Aufrufe bis zum Monatswechsel.
+- Kosten und Preise im Dashboard sind die verrechneten Beträge in CHF.
 - **Grenzen je Konto:** `AI_SUGGESTIONS_PER_HOUR` (Vorgabe 30 Vorschläge pro Stunde) und `AI_USER_DAILY_SHARE` (Vorgabe 0.25: ein Konto verbraucht pro Tag höchstens ein Viertel des Monatsbudgets).
 - Der Aufruf beim Anbieter bricht nach 60 s ab (Vorgabe von `laravel/ai`).
 

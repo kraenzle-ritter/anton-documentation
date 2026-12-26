@@ -71,7 +71,9 @@ navigated to.
 
 Several records can be moved together; their order is preserved at the target.
 Collections at the topmost level cannot be moved. Nor can a record be moved into
-its own subtree — Anton rejects this and skips the record concerned.
+its own subtree — Anton rejects this. If a record cannot go to the chosen
+place, Anton says why and moves none of them. The records stay marked for
+moving, so another place can be chosen.
 
 Moving does **not** change the reference code. It has to be adjusted manually
 afterwards where necessary.

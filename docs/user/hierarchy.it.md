@@ -77,7 +77,9 @@ raggiunge la destinazione.
 Più schede possono essere spostate insieme; il loro ordine viene mantenuto a
 destinazione. Gli archivi al livello più alto non possono essere spostati.
 Nemmeno è possibile spostare una scheda all'interno del proprio sottoalbero —
-Anton lo rifiuta e salta la scheda interessata.
+Anton lo rifiuta. Se una scheda non può andare nel punto scelto, Anton indica il
+motivo e non ne sposta nessuna. Le schede restano selezionate per lo
+spostamento, così si può scegliere un altro punto.
 
 Con lo spostamento la segnatura **non** cambia. Se necessario va adattata
 manualmente in seguito.
