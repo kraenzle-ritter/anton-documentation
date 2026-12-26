@@ -7,7 +7,7 @@ Anton can optionally complement the classic full-text search with a
 
 !!! info "Pro feature"
     The Typesense search is a **Pro feature** and is currently reserved for Pro
-    customers. It requires a dedicated Typesense server per customer.
+    customers. It requires a Typesense server; several archives can share one.
 
 !!! note "Optional and with a fallback"
     Without Typesense (the default), Anton runs with the unchanged MySQL search.
@@ -29,8 +29,8 @@ with live hit counters, while the tile appearance remains unchanged.
 
 ## Prerequisites
 
-- A **Typesense server** for the customer (a dedicated container or Typesense
-  Cloud).
+- A **Typesense server** that the Anton server can reach. One server is enough
+  for all archives running there.
 - The connection details in the archive's environment file (`.env`):
 
 | Variable | Default | Purpose |
@@ -72,9 +72,15 @@ via the setting `typesense_enabled` in the admin interface.
     up once again: `typesense:setup --fresh --force` followed by the index
     commands.
 
-The time-dependent closure period releases (which PDF contents are publicly
-searchable) are recalculated automatically at the turn of the year — no manual
-intervention needed.
+### Closure periods at the turn of the year {#schutzfristen-zum-jahreswechsel}
+
+Whether a PDF text is publicly searchable is stored as a fixed value in the search index. When a closure period ends with the turn of the year, that value has to be updated:
+
+```bash
+php artisan typesense:update-release --env=<slug>
+```
+
+The command does not run by itself, it needs a cron job (see [recurring tasks](requirements.md#wiederkehrende-aufgaben)). It calculates with the current year and is therefore only useful from 1 January. Without the run nothing becomes visible too early: guests do not find the newly released texts in the search until the medium is indexed again.
 
 ## Settings: search
 

@@ -13,7 +13,7 @@ Entscheidungen und die Invarianten, auf die man sich verlassen kann.
 
 ## Der Stack in einem Satz
 
-Anton ist eine **mandantenfähige Laravel-Anwendung** (Laravel 12, Livewire,
+Anton ist eine **mandantenfähige Laravel-Anwendung** (Laravel 13, Livewire,
 Alpine.js, Bootstrap) für die archivische Erschliessung nach **ISAD(G)**. Jedes
 Archiv ist eine eigene Datenbank; derselbe Code bedient alle.
 

@@ -85,12 +85,13 @@ Ausserdem kann die Variable `CUSTOMER_PATH` gesetzt werden (sie muss einen absol
 
 #### Geolokalisierung 
 
-Um Geolokalisierung der Orte mit Geonames und Kartendarstellungen von Google Maps zu ermöglichen, müssen folgende Variablen gesetzt sein:
+Für die Suche nach Orten bei Geonames braucht es ein Geonames-Konto. Sein Benutzername steht in dieser Variable:
 
 ```
-GOOGLE_API_KEY
 GEONAMES_USERNAME
 ```
+
+Die Karten kommen von OpenStreetMap oder swisstopo und brauchen keinen Schlüssel (siehe [Kartengrundlage](../user/places.md#kartengrundlage)).
 
 
 #### Selbstreparatur aus der lokalen Sicherung
@@ -227,7 +228,7 @@ Als `root` die Konfigurationsdatei `etc/supervisor/supervisor.conf` öffnen und 
 ```
 [program:laravel-worker-besenval]
 process_name=%(program_name)s_%(process_num)02d
-command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=120 --env=besenval
+command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=6000 --env=besenval
 autostart=true
 autorestart=true
 startretries=10
