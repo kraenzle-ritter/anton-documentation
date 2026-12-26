@@ -124,9 +124,6 @@ selection in the operator workflow only unfolds on request.
   dashboard
 - Default monthly budget for the pilot: 50 CHF. If the cap is exceeded, Anton
   blocks further calls until the turn of the month.
-- The **margin** on the provider costs (default 1.30, that is, a 30 % surcharge)
-  is set installation-wide in `config/ai.php` and can be overridden in the env
-  via `AI_BILLING_MARGIN`
 - **Limits per account:** `AI_SUGGESTIONS_PER_HOUR` (default 30 suggestions per hour) and `AI_USER_DAILY_SHARE` (default 0.25: one account spends at most a quarter of the monthly budget per day).
 - The call to the provider stops after 60 s (`laravel/ai`'s default).
 

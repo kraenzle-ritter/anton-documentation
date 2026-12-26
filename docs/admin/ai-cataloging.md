@@ -129,9 +129,6 @@ Profil-Auswahl im Operator-Workflow nur auf Wunsch aufklappt.
   und im Dashboard aufsummiert
 - Default-Monatsbudget zum Pilot: 50 CHF. Wird das Cap überschritten,
   blockiert Anton weitere Aufrufe bis zum Monatswechsel.
-- **Marge** auf die Provider-Kosten (Default 1.30, also 30% Aufschlag)
-  liegt anton-installations-weit in `config/ai.php`, env-overridable
-  via `AI_BILLING_MARGIN`
 - **Grenzen je Konto:** `AI_SUGGESTIONS_PER_HOUR` (Vorgabe 30 Vorschläge pro Stunde) und `AI_USER_DAILY_SHARE` (Vorgabe 0.25: ein Konto verbraucht pro Tag höchstens ein Viertel des Monatsbudgets).
 - Der Aufruf beim Anbieter bricht nach 60 s ab (Vorgabe von `laravel/ai`).
 
