@@ -76,8 +76,8 @@ Under **Admin → AI cataloguing** there are five tabs:
 
 | Tab | Content |
 |---|---|
-| **Consumption** | Monthly budget, cost status, last 50 calls per record with token counts and CHF costs |
-| **Models** | Available providers/models with description, vision capability, active status, prices per 1k tokens |
+| **Consumption** | For each month: cost, budget and all calls with record, token counts and cost in CHF; below that an overview of all months. The month is chosen at the top right. |
+| **Models** | Available providers/models with description, vision capability, active status, billed prices per 1000 tokens |
 | **Budget** | Monthly caps per calendar month, editable via the UI |
 | **Profiles** | Defined AI profiles with create/edit/delete |
 | **Audit trail** | All calls with prompt, AI response and operator decision (applied/changed/ignored) |
@@ -124,9 +124,7 @@ selection in the operator workflow only unfolds on request.
   dashboard
 - Default monthly budget for the pilot: 50 CHF. If the cap is exceeded, Anton
   blocks further calls until the turn of the month.
-- The **margin** on the provider costs (default 1.30, that is, a 30 % surcharge)
-  is set installation-wide in `config/ai.php` and can be overridden in the env
-  via `AI_BILLING_MARGIN`
+- Costs and prices in the dashboard are the billed amounts in CHF.
 - **Limits per account:** `AI_SUGGESTIONS_PER_HOUR` (default 30 suggestions per hour) and `AI_USER_DAILY_SHARE` (default 0.25: one account spends at most a quarter of the monthly budget per day).
 - The call to the provider stops after 60 s (`laravel/ai`'s default).
 
