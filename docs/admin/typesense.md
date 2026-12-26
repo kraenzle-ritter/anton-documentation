@@ -8,8 +8,8 @@ laufen parallel zur klassischen Suche bzw. Galerie.
 
 !!! info "Pro-Feature"
     Die Typesense-Suche ist ein **Pro-Feature** und derzeit den
-    Pro-Kund:innen vorbehalten. Sie setzt einen eigenen Typesense-Server pro
-    Kund:in voraus.
+    Pro-Kund:innen vorbehalten. Sie setzt einen Typesense-Server voraus;
+    mehrere Archive können sich einen teilen.
 
 !!! note "Optional und mit Fallback"
     Ohne Typesense (Standard) läuft Anton mit der unveränderten
@@ -33,8 +33,8 @@ Kachel-Optik.
 
 ## Voraussetzungen
 
-- Ein **Typesense-Server** für die Kund:in (eigener Container oder
-  Typesense Cloud).
+- Ein **Typesense-Server**, erreichbar vom Anton-Server. Ein Server genügt für
+  alle Archive, die darauf laufen.
 - Die Verbindungsdaten in der Umgebungsdatei des Archivs (`.env`):
 
 | Variable | Default | Zweck |
@@ -76,9 +76,15 @@ Admin-Oberfläche.
     einmalig neu aufgesetzt werden:
     `typesense:setup --fresh --force` gefolgt von den Index-Befehlen.
 
-Die zeitabhängigen Freigaben nach Schutzfrist (welche PDF-Inhalte öffentlich
-durchsuchbar sind) werden automatisch zum Jahreswechsel neu berechnet —
-kein manueller Eingriff nötig.
+### Schutzfristen zum Jahreswechsel {#schutzfristen-zum-jahreswechsel}
+
+Ob ein PDF-Text öffentlich durchsuchbar ist, steht als fester Wert im Suchindex. Läuft eine Schutzfrist mit dem Jahreswechsel ab, muss dieser Wert nachgeführt werden:
+
+```bash
+php artisan typesense:update-release --env=<slug>
+```
+
+Von selbst läuft der Befehl nicht, er braucht einen Cron-Job (siehe [Wiederkehrende Aufgaben](requirements.md#wiederkehrende-aufgaben)). Er rechnet mit dem laufenden Jahr und nützt deshalb erst ab dem 1. Januar. Ohne den Lauf wird nichts zu früh sichtbar: Frei gewordene Texte fehlen Gästen in der Suche, bis das Medium neu indexiert wird.
 
 ## Einstellungen: Suche
 

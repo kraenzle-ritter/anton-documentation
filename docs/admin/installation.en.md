@@ -85,12 +85,13 @@ The variable `CUSTOMER_PATH` can also be set (it has to contain an absolute path
 
 #### Geolocation 
 
-To enable geolocation of places with Geonames and map display from Google Maps, the following variables have to be set:
+Searching for places in Geonames requires a Geonames account. Its user name goes into this variable:
 
 ```
-GOOGLE_API_KEY
 GEONAMES_USERNAME
 ```
+
+The maps come from OpenStreetMap or swisstopo and need no key (see [base map](../user/places.md#kartengrundlage)).
 
 
 #### Self-repair from the local backup {#selbstreparatur-aus-der-lokalen-sicherung}
@@ -222,7 +223,7 @@ As `root`, open the configuration file `etc/supervisor/supervisor.conf` and set 
 ```
 [program:laravel-worker-besenval]
 process_name=%(program_name)s_%(process_num)02d
-command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=120 --env=besenval
+command=%(ENV_SPRVS_PHP)s %(ENV_SPRVS_ANTON)s/artisan queue:work database --tries=3 --timeout=6000 --env=besenval
 autostart=true
 autorestart=true
 startretries=10
