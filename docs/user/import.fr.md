@@ -138,7 +138,7 @@ Le tableau est produit par Anton (`anton:import-columns`), à partir des règles
 |---|---|---|---|---|---|
 | `id` | ID interne de l'unité. Clé d'un tableau de mise à jour ; un nouvel import refuse les lignes dont l'ID existe déjà. | clé | – | id ou uuid |  |
 | `uuid` | Identifiant durable (UUID) de l'unité, clé du tableau de mise à jour comme id. | clé | – | id ou uuid |  |
-| `parent` | Unité supérieure : sa cote ou son ID. Elle doit exister dans le fonds ou figurer plus haut dans le même tableau ; un nombre seul est lu comme ID. | cote ou ID | obligatoire | – |  |
+| `parent` | Unité supérieure : sa cote ou son ID. Elle doit exister dans le fonds ou figurer plus haut dans le même tableau ; un nombre seul est lu comme ID. | cote ou ID | obligatoire | – | `parent id`, `parent-id` |
 | `identifier` | Cote, 100 caractères au plus, unique. Vide, Anton la déduit de l'unité supérieure, sauf pour les groupes de fonds et les classes. | texte, unique | oui | oui | `signatur` |
 | `identifier_old` | Ancienne cote, libre. | texte | oui | oui | `altsignatur` |
 | `title` | Titre dans la langue de l'import. | texte | oui | oui | `titel` |
