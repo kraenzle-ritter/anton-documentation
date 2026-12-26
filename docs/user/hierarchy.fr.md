@@ -77,7 +77,9 @@ on rejoint la destination.
 Plusieurs notices peuvent être déplacées ensemble ; leur ordre est conservé à
 destination. Les archives situées au niveau le plus élevé ne peuvent pas être
 déplacées. De même, une notice ne peut pas être déplacée dans sa propre
-sous-arborescence — Anton le refuse et ignore la notice concernée.
+sous-arborescence — Anton le refuse. Si une notice ne peut pas aller à
+l'endroit choisi, Anton indique pourquoi et n'en déplace aucune. Les notices
+restent marquées pour le déplacement, ce qui permet de choisir un autre endroit.
 
 Le déplacement ne modifie **pas** la cote. Celle-ci doit le cas échéant être
 adaptée manuellement après coup.
