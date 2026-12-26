@@ -138,7 +138,7 @@ Die Tabelle wird aus Anton erzeugt (`anton:import-columns`), aus denselben Regel
 |---|---|---|---|---|---|
 | `id` | Interne ID des Datensatzes. Schlüssel einer Update-Tabelle; ein Neu-Import lehnt Zeilen mit einer bestehenden ID ab. | Schlüssel | – | id oder uuid |  |
 | `uuid` | Dauerhafte Kennung (UUID) des Datensatzes, wie id ein Schlüssel der Update-Tabelle. | Schlüssel | – | id oder uuid |  |
-| `parent` | Übergeordneter Datensatz: seine Signatur oder seine ID. Er muss im Bestand sein oder weiter oben in derselben Tabelle stehen; eine rein numerische Angabe gilt als ID. | Signatur oder ID | Pflicht | – |  |
+| `parent` | Übergeordneter Datensatz: seine Signatur oder seine ID. Er muss im Bestand sein oder weiter oben in derselben Tabelle stehen; eine rein numerische Angabe gilt als ID. | Signatur oder ID | Pflicht | – | `parent id`, `parent-id` |
 | `identifier` | Signatur, höchstens 100 Zeichen, im Bestand eindeutig. Leer leitet Anton sie aus dem übergeordneten Datensatz ab, ausser bei Bestandsgruppe und Klasse. | Text, eindeutig | ja | ja | `signatur` |
 | `identifier_old` | Alte Signatur, frei. | Text | ja | ja | `altsignatur` |
 | `title` | Titel in der Sprache des Imports. | Text | ja | ja | `titel` |

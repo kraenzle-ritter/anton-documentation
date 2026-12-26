@@ -138,7 +138,7 @@ La tabella è prodotta da Anton (`anton:import-columns`), dalle stesse regole de
 |---|---|---|---|---|---|
 | `id` | ID interno dell'unità. Chiave di una tabella di aggiornamento; una nuova importazione rifiuta le righe con un ID già esistente. | chiave | – | id o uuid |  |
 | `uuid` | Identificatore durevole (UUID) dell'unità, chiave della tabella di aggiornamento come id. | chiave | – | id o uuid |  |
-| `parent` | Unità superiore: la sua segnatura o il suo ID. Deve esistere nel patrimonio o trovarsi più in alto nella stessa tabella; un numero da solo vale come ID. | segnatura o ID | obbligatoria | – |  |
+| `parent` | Unità superiore: la sua segnatura o il suo ID. Deve esistere nel patrimonio o trovarsi più in alto nella stessa tabella; un numero da solo vale come ID. | segnatura o ID | obbligatoria | – | `parent id`, `parent-id` |
 | `identifier` | Segnatura, al massimo 100 caratteri, univoca. Se vuota, Anton la ricava dall'unità superiore, tranne per gruppi di fondi e classi. | testo, univoco | sì | sì | `signatur` |
 | `identifier_old` | Segnatura precedente, libera. | testo | sì | sì | `altsignatur` |
 | `title` | Titolo nella lingua dell'importazione. | testo | sì | sì | `titel` |

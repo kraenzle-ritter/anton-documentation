@@ -138,7 +138,7 @@ The table is generated from Anton (`anton:import-columns`), from the same rules 
 |---|---|---|---|---|---|
 | `id` | Internal id of the record. Key of an update table; a new import refuses rows with an existing id. | key | – | id or uuid |  |
 | `uuid` | Lasting identifier (UUID) of the record, a key of the update table like id. | key | – | id or uuid |  |
-| `parent` | The record above: its reference code or its id. It must be in the holdings or further up in the same table; a number alone counts as an id. | reference code or id | required | – |  |
+| `parent` | The record above: its reference code or its id. It must be in the holdings or further up in the same table; a number alone counts as an id. | reference code or id | required | – | `parent id`, `parent-id` |
 | `identifier` | Reference code, at most 100 characters, unique in the holdings. Left empty, Anton derives it from the record above, except for record groups and classes. | text, unique | yes | yes | `signatur` |
 | `identifier_old` | Former reference code, free text. | text | yes | yes | `altsignatur` |
 | `title` | Title in the language of the import. | text | yes | yes | `titel` |
