@@ -20,7 +20,7 @@ Die Beschreibung in der Oberfläche ist die verlässlichste Auskunft über die
 
 ## Finden und ändern
 
-Die Seite führt die Einstellungen nach Bereichen auf, je mit der ganzen Beschreibung und dem aktuellen Wert. Über der Liste lässt sie sich nach Wörtern und nach Bereich filtern; gesucht wird im Namen, in der Beschreibung und im Wert. Von Zugangsschlüsseln und Passwörtern zeigt die Liste nur, dass sie gesetzt sind.
+Die Seite führt die Einstellungen nach Bereichen auf, je mit der ganzen Beschreibung und dem aktuellen Wert. Über der Liste lässt sie sich nach Wörtern und nach Bereich filtern; gesucht wird im Namen, in der Beschreibung und im Wert. Von Zugangsschlüsseln und Passwörtern zeigt Anton nur, dass sie gesetzt sind. Beim Bearbeiten stehen Punkte an ihrer Stelle: Bleiben sie stehen, bleibt der Wert, ein neuer Wert ersetzt ihn, und ohne beides wird er entfernt.
 
 Sind für eine Einstellung feste Werte vorgesehen, wählt man sie aus einer Liste. Einfache Listen gibt man mit einem Wert pro Zeile ein, alles andere vom Typ `array` als JSON. Ist das JSON fehlerhaft, meldet Anton das und speichert nichts.
 
