@@ -19,7 +19,7 @@ The description in the interface is the most reliable information about the
 
 ## Finding and changing
 
-The page lists the settings by area, each with its whole description and its current value. Above the list they can be filtered by words and by area; the words are looked for in the name, the description and the value. Of access tokens and passwords the list shows only that they are set.
+The page lists the settings by area, each with its whole description and its current value. Above the list they can be filtered by words and by area; the words are looked for in the name, the description and the value. Of access tokens and passwords Anton shows only that they are set. In the form dots stand in their place: if they stay, the value stays, a new value replaces it, and with neither it is removed.
 
 Where a setting has fixed values, you choose from a list. Plain lists are entered with one value per line, everything else of type `array` as JSON. If the JSON contains a mistake, Anton says so and saves nothing.
 
