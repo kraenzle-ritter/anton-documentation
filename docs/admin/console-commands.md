@@ -413,6 +413,14 @@ nach grösseren Datenänderungen wird er neu aufgebaut:
 | `resources:sync` | [Normdaten-Abgleich](authorities.md) mit GND, Wikidata, Metagrid |
 | `anton:sips-prune` | Entpackte SIPs wegräumen, die kein Import mehr braucht; hängende Prüfungen als abgebrochen markieren; verlassene Uploads in `limbo/` nach `--limbo-days` (2) löschen (als Cron; zuerst `--dry-run`) |
 
+**`anton:import`** prüft eine Tabelle; mit `--import` startet er den Import. Dieser läuft in der Warteschlange, der Befehl endet also vorher und nennt die Seite des Laufs. Mit `--wait` bleibt er, bis der Import zu Ende ist, mit `--json` gibt er die Angaben zum Lauf (Nummer, Kennung, Stand, Fehler, Adresse) für ein Skript aus:
+
+```bash
+php artisan anton:import tabelle.xlsx --env=besenval --import --wait --json
+```
+
+Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit `--wait` nach vier Stunden noch nicht zu Ende.
+
 **`anton:export-rdf`** exportiert einen Bestand — oder den ganzen Mandanten,
 wenn `--root=` fehlt — als RDF:
 
