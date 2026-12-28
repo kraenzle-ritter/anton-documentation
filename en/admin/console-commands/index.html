@@ -5310,7 +5310,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-25</span>
+        <span class="page-meta__date">Last updated: 2026-12-27</span>
     </div>
   
   
@@ -5707,6 +5707,10 @@ or after larger data changes, it is rebuilt:</p>
 </tr>
 </tbody>
 </table>
+<p><strong><code>anton:import</code></strong> checks a table; with <code>--import</code> it starts the import. That runs in the queue, so the command ends before it does and names the page of the run. With <code>--wait</code> it stays until the import has ended, with <code>--json</code> it prints the run (number, identifier, status, error, address) for a script:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:import<span class="w"> </span>table.xlsx<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--import<span class="w"> </span>--wait<span class="w"> </span>--json
+</code></pre></div>
+<p>The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of <code>--wait</code>.</p>
 <p><strong><code>anton:export-rdf</code></strong> exports a fonds — or the whole tenant if <code>--root=</code> is
 missing — as RDF:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-rdf<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--root<span class="o">=</span><span class="m">42</span><span class="w"> </span>--profile<span class="o">=</span>a-plus<span class="w"> </span>--format<span class="o">=</span>turtle<span class="w"> </span>&gt;<span class="w"> </span>fonds.ttl

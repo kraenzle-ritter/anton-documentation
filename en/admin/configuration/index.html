@@ -2252,6 +2252,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#finding-and-changing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding and changing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-may-change-what" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4819,6 +4830,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#finding-and-changing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding and changing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-may-change-what" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4890,7 +4912,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/configuration/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-07</span>
+        <span class="page-meta__date">Last updated: 2026-12-27</span>
     </div>
   
   
@@ -4919,12 +4941,12 @@ They are maintained on the admin page under <strong>Settings</strong>.</p>
 <td><code>boolean</code>, <code>string</code>, <code>integer</code> or <code>array</code> (JSON) — determines how the value is entered</td>
 </tr>
 <tr>
-<td><strong>Scope</strong></td>
-<td>The thematic assignment: <code>theme</code>, <code>export</code>, <code>search</code>, <code>gallery</code>, <code>import</code>, <code>inge</code> and others</td>
+<td><strong>Area</strong></td>
+<td>The thematic assignment, such as appearance, search, gallery, import or export</td>
 </tr>
 <tr>
-<td><strong>Editable</strong></td>
-<td>Whether the value can be changed via the interface</td>
+<td><strong>Lock</strong></td>
+<td>Marks settings that only superusers can change</td>
 </tr>
 <tr>
 <td><strong>Description</strong></td>
@@ -4934,6 +4956,9 @@ They are maintained on the admin page under <strong>Settings</strong>.</p>
 </table>
 <p>The description in the interface is the most reliable information about the
 <strong>particular</strong> installation — it sits on the setting itself.</p>
+<h2 id="finding-and-changing">Finding and changing<a class="headerlink" href="#finding-and-changing" title="Permanent link">&para;</a></h2>
+<p>The page lists the settings by area, each with its whole description and its current value. Above the list they can be filtered by words and by area; the words are looked for in the name, the description and the value. Of access tokens and passwords Anton shows only that they are set. In the form dots stand in their place: if they stay, the value stays, a new value replaces it, and with neither it is removed.</p>
+<p>Where a setting has fixed values, you choose from a list. Plain lists are entered with one value per line, everything else of type <code>array</code> as JSON. If the JSON contains a mistake, Anton says so and saves nothing.</p>
 <h2 id="who-may-change-what">Who may change what<a class="headerlink" href="#who-may-change-what" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4944,16 +4969,16 @@ They are maintained on the admin page under <strong>Settings</strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td>editable</td>
+<td>without a lock</td>
 <td>role <code>admin</code></td>
 </tr>
 <tr>
-<td>not editable</td>
+<td>with a lock</td>
 <td>superusers only</td>
 </tr>
 </tbody>
 </table>
-<p>Non-editable settings are those that are determined when the installation is
+<p>Settings with a lock are those that are determined when the installation is
 set up and that fundamentally shape operation — the formation of reference
 codes, the connection to a long-term archive or the order basket, for example.
 They appear in the list, but the edit form remains locked. With Anton as a

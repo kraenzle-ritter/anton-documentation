@@ -5310,7 +5310,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-25</span>
+        <span class="page-meta__date">Last updated: 2026-12-27</span>
     </div>
   
   
@@ -5712,6 +5712,10 @@ nach grösseren Datenänderungen wird er neu aufgebaut:</p>
 </tr>
 </tbody>
 </table>
+<p><strong><code>anton:import</code></strong> prüft eine Tabelle; mit <code>--import</code> startet er den Import. Dieser läuft in der Warteschlange, der Befehl endet also vorher und nennt die Seite des Laufs. Mit <code>--wait</code> bleibt er, bis der Import zu Ende ist, mit <code>--json</code> gibt er die Angaben zum Lauf (Nummer, Kennung, Stand, Fehler, Adresse) für ein Skript aus:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:import<span class="w"> </span>tabelle.xlsx<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--import<span class="w"> </span>--wait<span class="w"> </span>--json
+</code></pre></div>
+<p>Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit <code>--wait</code> nach vier Stunden noch nicht zu Ende.</p>
 <p><strong><code>anton:export-rdf</code></strong> exportiert einen Bestand — oder den ganzen Mandanten,
 wenn <code>--root=</code> fehlt — als RDF:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-rdf<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--root<span class="o">=</span><span class="m">42</span><span class="w"> </span>--profile<span class="o">=</span>a-plus<span class="w"> </span>--format<span class="o">=</span>turtle<span class="w"> </span>&gt;<span class="w"> </span>fonds.ttl

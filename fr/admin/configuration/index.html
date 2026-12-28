@@ -2302,6 +2302,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#finden-und-andern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finden und ändern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wer-was-andern-darf" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2373,7 +2384,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/admin/configuration/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/configuration/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-07</span>
+        <span class="page-meta__date">Last updated: 2026-12-27</span>
     </div>
   
   
@@ -2404,11 +2415,11 @@ Schlüssel-Wert-Paar. Gepflegt werden sie über die Admin-Seite unter
 </tr>
 <tr>
 <td><strong>Bereich</strong></td>
-<td>Die thematische Zuordnung: <code>theme</code>, <code>export</code>, <code>search</code>, <code>gallery</code>, <code>import</code>, <code>inge</code> und weitere</td>
+<td>Die thematische Zuordnung, etwa Darstellung, Suche, Galerie, Import oder Export</td>
 </tr>
 <tr>
-<td><strong>Editierbar</strong></td>
-<td>Ob sich der Wert über die Oberfläche ändern lässt</td>
+<td><strong>Schloss</strong></td>
+<td>Steht bei Einstellungen, die nur Superuser ändern können</td>
 </tr>
 <tr>
 <td><strong>Beschreibung</strong></td>
@@ -2418,6 +2429,9 @@ Schlüssel-Wert-Paar. Gepflegt werden sie über die Admin-Seite unter
 </table>
 <p>Die Beschreibung in der Oberfläche ist die verlässlichste Auskunft über die
 <strong>eigene</strong> Installation — sie steht an der Einstellung selbst.</p>
+<h2 id="finden-und-andern">Finden und ändern<a class="headerlink" href="#finden-und-andern" title="Permanent link">&para;</a></h2>
+<p>Die Seite führt die Einstellungen nach Bereichen auf, je mit der ganzen Beschreibung und dem aktuellen Wert. Über der Liste lässt sie sich nach Wörtern und nach Bereich filtern; gesucht wird im Namen, in der Beschreibung und im Wert. Von Zugangsschlüsseln und Passwörtern zeigt Anton nur, dass sie gesetzt sind. Beim Bearbeiten stehen Punkte an ihrer Stelle: Bleiben sie stehen, bleibt der Wert, ein neuer Wert ersetzt ihn, und ohne beides wird er entfernt.</p>
+<p>Sind für eine Einstellung feste Werte vorgesehen, wählt man sie aus einer Liste. Einfache Listen gibt man mit einem Wert pro Zeile ein, alles andere vom Typ <code>array</code> als JSON. Ist das JSON fehlerhaft, meldet Anton das und speichert nichts.</p>
 <h2 id="wer-was-andern-darf">Wer was ändern darf<a class="headerlink" href="#wer-was-andern-darf" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2428,16 +2442,16 @@ Schlüssel-Wert-Paar. Gepflegt werden sie über die Admin-Seite unter
 </thead>
 <tbody>
 <tr>
-<td>editierbar</td>
+<td>ohne Schloss</td>
 <td>Rolle <code>admin</code></td>
 </tr>
 <tr>
-<td>nicht editierbar</td>
+<td>mit Schloss</td>
 <td>nur Superuser</td>
 </tr>
 </tbody>
 </table>
-<p>Nicht editierbare Einstellungen sind solche, die beim Aufsetzen festgelegt
+<p>Einstellungen mit Schloss sind solche, die beim Aufsetzen festgelegt
 werden und den Betrieb grundlegend prägen — etwa die Signaturbildung, die
 Anbindung an ein Langzeitarchiv oder der Bestellkorb. Sie erscheinen in der
 Liste, das Bearbeitungsformular bleibt aber verschlossen. Bei Anton as a Service
