@@ -107,7 +107,7 @@ Access: key with ability `read`
 
 #### `DELETE /t/{tenant}/objects/{object}` {#op-objects-withdraw}
 
-**Withdraw an object.** Writes a new version whose `metadata/object.json` says `withdrawn` (reason, time, client) and adds a `withdrawal` event; removes the derivative and text files and their rows; adds `object.withdrawn` to the feed. The content stays in OCFL until an operator purges it (`lotte:purge`; the rule when that is allowed is not decided yet). Afterwards the object, its files, derivatives, text and signed URLs answer 410; jobs skip it. Withdrawing it again answers 200 with `withdrawn: false` and adds no version.
+**Withdraw an object.** Writes a new version whose `metadata/object.json` says `withdrawn` (reason, time, client) and adds a `withdrawal` event; removes the derivative and text files and their rows; adds `object.withdrawn` to the feed. The content stays in OCFL until an operator purges it (`lotte:purge`, 30 days later at the earliest). Afterwards the object, its files, derivatives, text and signed URLs answer 410; jobs skip it. Withdrawing it again answers 200 with `withdrawn: false` and adds no version.
 
 Access: key with ability `withdraw`
 
@@ -132,6 +132,37 @@ Access: key with ability `withdraw`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+| 422 | The request is invalid. | `application/json` [ValidationError](#schema-validationerror) |
+
+#### `POST /t/{tenant}/objects/{object}/return` {#op-objects-return}
+
+**Give an object back to its client.** The client has taken the object's files back and names the SHA-512 of every master it holds. Only when none the object ever held is missing, a new version says `returned` in `metadata/object.json`, with a `return` event; derivatives and text are removed; `object.returned` in the feed. The object and its files can still be read; derivatives, text and a new metadata copy answer 409. The content stays until an operator purges it (`lotte:purge --ground=returned`): 30 days after the return at the earliest, and with a confirmation at most seven days old. Sending the same request again renews that confirmation, adds no version and answers with `returned: false`. A package with the same reference makes the object active again.
+
+Access: key with ability `withdraw`
+
+**Parameters**
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| `tenant` | path | yes | string | The customer's slug, as listed in the server's tenants file. An unknown slug answers 404. |
+| `object` | path | yes | string (uuid) | The object's UUID (the OCFL ID without `urn:uuid:`). |
+
+**Request** (`application/json`): object
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `digests` | list of string | yes | The SHA-512 of every master the client holds, earlier versions included. |
+
+**Responses**
+
+| Status | Description | Body |
+|---|---|---|
+| 200 | The object is returned (by this request or before), its copies confirmed. | `application/json` [ReturnResult](#schema-returnresult) |
+| 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
+| 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
+| 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+| 409 | Not every master is confirmed; nothing changed. | `application/json` object |
+| 410 | The object is withdrawn; the answer names the reason. | `application/json` [WithdrawnError](#schema-withdrawnerror) |
 | 422 | The request is invalid. | `application/json` [ValidationError](#schema-validationerror) |
 
 #### `GET /t/{tenant}/objects/{object}/files/{path}` {#op-objects-file}
@@ -184,6 +215,7 @@ The metadata copy (a JSON object, not a list).
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such customer, or no such object, package or job of this customer (or client). | `application/json` [Error](#schema-error) |
+| 409 | The object was returned to its client and is not active. | `application/json` object |
 | 410 | The object is withdrawn; the answer names the reason. | `application/json` [WithdrawnError](#schema-withdrawnerror) |
 | 422 | The request is invalid. | `application/json` [ValidationError](#schema-validationerror) |
 
@@ -214,6 +246,7 @@ Access: key with ability `read`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with `status: failed`). | `application/json` object |
+| 409 | The object was returned to its client and is not active. | `application/json` object |
 | 410 | The object is withdrawn; the answer names the reason. | `application/json` [WithdrawnError](#schema-withdrawnerror) |
 
 #### `GET /t/{tenant}/objects/{object}/derivatives/{conversion}/url` {#op-objects-derivative-url}
@@ -239,6 +272,7 @@ Access: key with ability `read`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with `status: failed`). | `application/json` object |
+| 409 | The object was returned to its client and is not active. | `application/json` object |
 | 410 | The object is withdrawn; the answer names the reason. | `application/json` [WithdrawnError](#schema-withdrawnerror) |
 
 #### `GET /t/{tenant}/objects/{object}/text` {#op-objects-text}
@@ -263,6 +297,7 @@ Access: key with ability `read`
 | 401 | No key, a revoked key, or a key of another customer. | `application/json` [Error](#schema-error) |
 | 403 | The key lacks the ability the route needs. | `application/json` [Error](#schema-error) |
 | 404 | No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with `status: failed`). | `application/json` object |
+| 409 | The object was returned to its client and is not active. | `application/json` object |
 | 410 | The object is withdrawn; the answer names the reason. | `application/json` [WithdrawnError](#schema-withdrawnerror) |
 
 #### `GET /s/{tenant}/objects/{object}/derivatives/{conversion}` {#op-signed-derivative}
@@ -704,8 +739,9 @@ A preservation event (PREMIS) as kept in `metadata/events.json`.
 |---|---|---|
 | `id` | [ObjectId](#schema-objectid) |  |
 | `reference` | string \| null | The client's reference, unique per customer. |
-| `state` | string | Values: `active`, `withdrawn` |
+| `state` | string | Values: `active`, `withdrawn`, `returned` |
 | `withdrawal` | object \| null |  |
+| `returned_at` | string \| null (date-time) | When the object was given back to its client. |
 | `head` | string | The newest version, e.g. `v2`. |
 | `digest_algorithm` | `sha512` |  |
 | `versions` | list of object |  |
@@ -713,6 +749,11 @@ A preservation event (PREMIS) as kept in `metadata/events.json`.
 | `versions[].created` | string (date-time) |  |
 | `versions[].message` | string |  |
 | `versions[].files` | list of object |  |
+| `earlier_versions` | list of object | The masters before the current one, oldest first; with these and the head a client has everything the object holds. |
+| `earlier_versions[].version` | string |  |
+| `earlier_versions[].path` | string |  |
+| `earlier_versions[].digest` | string |  |
+| `earlier_versions[].role` | string \| null | What the client called it when it delivered it as an earlier version; null for a file replaced in Lotte. |
 | `events` | list of [Event](#schema-event) | The events of the head. |
 
 #### MetadataResult {#schema-metadataresult}
@@ -734,6 +775,17 @@ A preservation event (PREMIS) as kept in `metadata/events.json`.
 | `withdrawn_at` | string (date-time) |  |
 | `withdrawn` | boolean | true when this request withdrew the object, false when it was withdrawn before. |
 
+#### ReturnResult {#schema-returnresult}
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | [ObjectId](#schema-objectid) |  |
+| `state` | `returned` |  |
+| `head` | string |  |
+| `returned_at` | string (date-time) |  |
+| `confirmed_at` | string (date-time) |  |
+| `returned` | boolean | true when this request returned the object, false when it was returned before and only confirmed again. |
+
 #### DerivativeStatus {#schema-derivativestatus}
 
 string · Values: `missing`, `queued`, `ready`, `failed`
@@ -752,10 +804,12 @@ string · Values: `missing`, `queued`, `ready`, `failed`
 | `route` | string | no | The route the files came by, as the client names it; the format policy decides by it (some routes are never refused for an invalid format). On `move` (Anton moving masters it already holds) the files are kept exactly as delivered — no format policy rule runs — and never refused for their format. · Default: `upload` · `^[a-z0-9_-]+$` |
 | `files` | list of object | yes |  |
 | `files[].name` | string | yes | The file name; a path is cut to its last part. |
-| `files[].reference` | string \| null | no | The client's reference for the object to be; unique per customer. |
+| `files[].reference` | string \| null | no | The client's reference for the object to be; unique per customer. The reference of a returned object makes that object active again. |
 | `files[].checksum` | string \| null | no | The delivered checksum; the file is refused when it does not match. · `^(md5\|sha1\|sha256\|sha512):[0-9a-fA-F]+$` |
 | `files[].description` | object \| null | no | The metadata copy; becomes `metadata/description.json`. |
 | `files[].size` | integer \| null | no |  |
+| `files[].version_of` | integer \| null | no | The position of another file of the package of which this one is an earlier version; several in the order of the files, oldest first. Only on a route kept as delivered (`move`); without a reference of its own. The file and its earlier versions become one object, or are refused together. |
+| `files[].role` | string \| null | no | With `version_of`: what the client calls the earlier version; given back in `earlier_versions`. · `^[a-z0-9_-]+$` |
 
 #### PackageState {#schema-packagestate}
 
@@ -771,6 +825,8 @@ string · Values: `open`, `checking`, `provisional`, `committed`, `discarded`
 | `files` | list of object |  |
 | `files[].n` | integer | The position, as in the upload route. |
 | `files[].name` | string |  |
+| `files[].version_of` | integer \| null | The position of the file it is an earlier version of. |
+| `files[].role` | string \| null |  |
 | `files[].reference` | string \| null |  |
 | `files[].received` | integer | Bytes received. |
 | `files[].status` | string | Values: `pending`, `accepted`, `refused` |
@@ -836,7 +892,7 @@ string · Values: `queued`, `running`, `finished`, `failed`
 
 #### ChangeKind {#schema-changekind}
 
-string · `object.created` (committed from a package); `object.version_added` (migration, normalisation, a fixity finding); `object.metadata_updated`; `object.withdrawn`; `object.purged` (by an operator); `derivative.ready`; `derivative.failed` (every failure, with `attempts` and `given_up`; the text's with conversion `text`); `text.ready`; `package.discarded` (`by`: `client`, `operator` or `retention`); `job.finished`. · Values: `object.created`, `object.version_added`, `object.metadata_updated`, `object.withdrawn`, `object.purged`, `derivative.ready`, `derivative.failed`, `text.ready`, `package.discarded`, `job.finished`
+string · `object.created` (committed from a package); `object.version_added` (migration, normalisation, a fixity finding); `object.metadata_updated`; `object.withdrawn`; `object.returned` (its client took it back); `object.reactivated` (delivered again after a return); `object.purged` (by an operator); `derivative.ready`; `derivative.failed` (every failure, with `attempts` and `given_up`; the text's with conversion `text`); `text.ready`; `package.discarded` (`by`: `client`, `operator` or `retention`); `job.finished`. · Values: `object.created`, `object.version_added`, `object.metadata_updated`, `object.withdrawn`, `object.returned`, `object.reactivated`, `object.purged`, `derivative.ready`, `derivative.failed`, `text.ready`, `package.discarded`, `job.finished`
 
 #### Change {#schema-change}
 

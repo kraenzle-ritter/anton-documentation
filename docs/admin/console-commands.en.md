@@ -384,6 +384,20 @@ php artisan archive:move-to-lotte --env=besenval --dry-run
 php artisan archive:move-to-lotte --env=besenval --limit=100
 ```
 
+**`archive:delete-local-masters`**{#archivedelete-local-masters} deletes the masters still on the Anton server after a move without `--delete-local`. Each file is fetched from Lotte first and its SHA-512 compared with the local one. Without `--write` the command only checks. Details in [Deleting local masters after the move](lotte-anbindung.md#lokale-master-loeschen).
+
+```bash
+php artisan archive:delete-local-masters --env=besenval
+php artisan archive:delete-local-masters --env=besenval --write
+```
+
+**`archive:move-from-lotte`**{#archivemove-from-lotte} takes masters and their earlier versions back from Lotte to the Anton server, each file checked, with a protocol per run. With `--confirm` it fetches nothing and confirms to Lotte the files taken back earlier, which is needed before a purge in Lotte. Details in [Back to the Anton server](lotte-anbindung.md#zurueckholen).
+
+```bash
+php artisan archive:move-from-lotte --env=besenval --dry-run
+php artisan archive:move-from-lotte --env=besenval --ids=12,13
+```
+
 ## Search (Typesense)
 
 The [instant search](typesense.md) maintains its own index. In case of problems
@@ -707,10 +721,12 @@ up to date with every change to the commands.
 | `anton:update-release-year` | Materialize release_year_calculated (the single effective release year) for all objects (#256). |
 | `anton:upwd` | Set the password of an account; without the password argument it is asked for hidden. |
 
-### archive: (3)
+### archive: (5)
 
 | Command | Description |
 |---|---|
+| `archive:delete-local-masters` | Delete the local masters of media in Lotte, each after fetching it from there and comparing th… |
+| `archive:move-from-lotte` | Take masters and their earlier versions back from Lotte to this server, each checked by SHA-51… |
 | `archive:move-to-lotte` | Move the masters kept on this server to Lotte, each checked against Anton's SHA-512, with a pr… |
 | `archive:pull-changes` | Apply the entries of Lotte's change feed after the tenant's cursor (digital archive, #857) |
 | `archive:push-format-scope` | Hand the format scope (format list, refuse or warn, formats with an access copy) to Lotte (#881) |

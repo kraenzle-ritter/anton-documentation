@@ -365,7 +365,7 @@ php artisan lotte:prune-packages [--tenant [TENANT]] [--all]
 
 ### `lotte:purge` {#lotte-purge}
 
-Purge a withdrawn object's content for good (operator only; 30 days after the withdrawal, on a ground with evidence)
+Purge a withdrawn or returned object's content for good (operator only; 30 days after the withdrawal or return, on a ground with evidence)
 
 ```bash
 php artisan lotte:purge [--reason [REASON]] [--ground [GROUND]] [--evidence [EVIDENCE]] [--now] [--confirm] [--] <tenant> <object>
@@ -376,8 +376,8 @@ php artisan lotte:purge [--reason [REASON]] [--ground [GROUND]] [--evidence [EVI
 | `<tenant>` |  |  |
 | `<object>` | the object's UUID |  |
 | `--reason=…` | why the content is purged (required) |  |
-| `--ground=…` | data-protection, court-order, misdelivery or retention-expired (required) |  |
-| `--evidence=…` | the written request or decision the purge rests on (required) |  |
+| `--ground=…` | data-protection, court-order, misdelivery, retention-expired or, for a returned object, returned (required) |  |
+| `--evidence=…` | the written request or decision the purge rests on (required but for returned) |  |
 | `--now` | skip the 30 days after the withdrawal (data-protection and court-order only) |  |
 | `--confirm` | remove for real; without it only say what would be removed |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
@@ -410,6 +410,21 @@ php artisan lotte:repair [--from [FROM]] [--confirm] [--] <tenant> <object>
 | `<object>` | the object's UUID |  |
 | `--from=…` | the storage root of a copy, tried in the order given |  |
 | `--confirm` | repair for real; without it only say which copy would be taken |  |
+| `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
+
+### `lotte:return` {#lotte-return}
+
+Mark an object as returned to its client, against the SHA-512 of all its masters; the content stays until a purge
+
+```bash
+php artisan lotte:return [--digest [DIGEST]] [--] <tenant> <object>
+```
+
+| Argument / option | Description | Default |
+|---|---|---|
+| `<tenant>` |  |  |
+| `<object>` | the object's UUID |  |
+| `--digest=…` | SHA-512 of a master the client holds; every master of the object is needed |  |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 
 ### `lotte:show` {#lotte-show}
@@ -507,7 +522,7 @@ php artisan lotte:withdraw [--reason [REASON]] [--] <tenant> <object>
 Work the queue of one customer
 
 ```bash
-php artisan lotte:work [--once] [--stop-when-empty] [--] <tenant>
+php artisan lotte:work [--once] [--stop-when-empty] [--sleep [SLEEP]] [--] <tenant>
 ```
 
 | Argument / option | Description | Default |
@@ -515,5 +530,6 @@ php artisan lotte:work [--once] [--stop-when-empty] [--] <tenant>
 | `<tenant>` |  |  |
 | `--once` |  |  |
 | `--stop-when-empty` |  |  |
+| `--sleep=…` | Seconds an idle worker waits before it looks again | `1` |
 | `--operator=…` | Who runs the command (else SUDO_USER, else the Unix user) |  |
 <!-- END generated command reference -->
