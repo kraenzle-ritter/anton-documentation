@@ -208,13 +208,13 @@ Les colonnes de date prennent une année, un mois ou un jour : `1900`, `1900-03`
 
 #### Acteur·trice·s (p. ex. creation_actors)
 
-Un·e acteur·trice est trouvé·e par son nom, son ID ou un identifiant d'autorité préfixé, en minuscules avec deux-points sans espace : `gnd:118519522`. Les dates d'existence entre parenthèses sont possibles mais pas nécessaires ; les parenthèses rondes ne doivent pas servir à autre chose. Plusieurs acteur·trice·s sont séparé·e·s par le séparateur de l'archive (par défaut `::` ou `;`) :
+Un·e acteur·trice est trouvé·e par son nom, son ID ou un identifiant d'autorité préfixé, en minuscules avec deux-points sans espace : `gnd:118519522`. Un deux-points dans le nom lui-même est permis. Les dates d'existence entre parenthèses sont possibles mais pas nécessaires ; les parenthèses rondes ne doivent pas servir à autre chose. Plusieurs acteur·trice·s sont séparé·e·s par le séparateur de l'archive (par défaut `::` ou `;`) :
 
 ```
 Müller, Martina (1934-1977) :: Service juridique
 ```
 
-La création d'un·e acteur·trice inconnu·e dépend du réglage d'import `create-actors` : activé (par défaut dans le navigateur), il ou elle est créé·e, avec un identifiant GND à partir des données de la GND ; désactivé, le contrôle le signale comme erreur. En ligne de commande, la création n'a lieu qu'avec `--create-actors`.
+La création d'un·e acteur·trice inconnu·e dépend du réglage d'import `create-actors` : activé (par défaut dans le navigateur), il ou elle est créé·e, avec un identifiant GND à partir des données de la GND ; désactivé, le contrôle le signale comme erreur. Le contrôle signale toujours les ID et les autres identifiants inconnus, car rien ne peut être créé à partir d'eux ; cela vaut aussi pour les lieux. En ligne de commande, la création n'a lieu qu'avec `--create-actors`.
 
 #### Lieux (p. ex. creation_place)
 
