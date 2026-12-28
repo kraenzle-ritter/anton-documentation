@@ -408,6 +408,14 @@ or after larger data changes, it is rebuilt:
 | `resources:sync` | [Authority data synchronisation](authorities.md) with GND, Wikidata, Metagrid |
 | `anton:sips-prune` | Clear away unpacked SIPs no import needs any more; mark hung checks as broken off; delete uploads abandoned in `limbo/` after `--limbo-days` (2) (as a cron; `--dry-run` first) |
 
+**`anton:import`** checks a table; with `--import` it starts the import. That runs in the queue, so the command ends before it does and names the page of the run. With `--wait` it stays until the import has ended, with `--json` it prints the run (number, identifier, status, error, address) for a script:
+
+```bash
+php artisan anton:import table.xlsx --env=besenval --import --wait --json
+```
+
+The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of `--wait`.
+
 **`anton:export-rdf`** exports a fonds — or the whole tenant if `--root=` is
 missing — as RDF:
 
