@@ -2944,7 +2944,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><span class="page-meta__lang page-meta__lang--current" lang="it">Italiano</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-26</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -3452,10 +3452,10 @@
 <p>Tipi di evento: <code>creation</code>, <code>acquisition</code>, <code>reproduction</code>, <code>digitisation</code>, <code>ingest</code>, <code>reception</code>, <code>performance</code>, <code>provenance</code>, <code>loaned</code>, <code>preservation</code>, <code>engravation</code>, <code>writing</code>, <code>coloring</code>, <code>edition</code>, <code>production</code>, <code>other</code>, <code>text_author</code>. L'aiuto in Anton mostra l'elenco attuale.</p>
 <p>Le colonne di data accettano un anno, un mese o un giorno: <code>1900</code>, <code>1900-03</code>, <code>1900-03-12</code>, anche <code>12.03.1900</code>. «ca.» davanti alla data (<code>ca. 1900</code>) imposta il contrassegno ca. come un 1 nella colonna <code>…_ca</code>. Il controllo segnala una data illeggibile e una data di fine anteriore a quella d'inizio; un anno vale come anno intero, <code>1923</code> non finisce quindi prima di <code>1923-05-15</code>. Un campo vuoto significa: nessuna data.</p>
 <h4 id="attori-e-attrici-ad-es-creation_actors">Attori e attrici (ad es. creation_actors)<a class="headerlink" href="#attori-e-attrici-ad-es-creation_actors" title="Permanent link">&para;</a></h4>
-<p>Un attore o un'attrice viene trovato tramite nome, ID o un identificatore d'autorità con prefisso, in minuscolo con due punti senza spazio: <code>gnd:118519522</code>. Le date di esistenza tra parentesi sono possibili ma non necessarie; le parentesi tonde non vanno usate per altro. Più attori e attrici si separano con il separatore dell'archivio (predefinito <code>::</code> o <code>;</code>):</p>
+<p>Un attore o un'attrice viene trovato tramite nome, ID o un identificatore d'autorità con prefisso, in minuscolo con due punti senza spazio: <code>gnd:118519522</code>. I due punti nel nome stesso sono ammessi. Le date di esistenza tra parentesi sono possibili ma non necessarie; le parentesi tonde non vanno usate per altro. Più attori e attrici si separano con il separatore dell'archivio (predefinito <code>::</code> o <code>;</code>):</p>
 <div class="highlight"><pre><span></span><code>Müller, Martina (1934-1977) :: Servizio giuridico
 </code></pre></div>
-<p>Se uno sconosciuto viene creato dipende dall'impostazione d'importazione <code>create-actors</code>: attiva (predefinita nel browser), viene creato, con un identificatore GND a partire dai dati della GND; disattiva, il controllo lo segnala come errore. Dalla riga di comando viene creato solo con <code>--create-actors</code>.</p>
+<p>Se uno sconosciuto viene creato dipende dall'impostazione d'importazione <code>create-actors</code>: attiva (predefinita nel browser), viene creato, con un identificatore GND a partire dai dati della GND; disattiva, il controllo lo segnala come errore. Il controllo segnala sempre gli ID e gli altri identificatori sconosciuti, perché da essi non si può creare nulla; lo stesso vale per i luoghi. Dalla riga di comando viene creato solo con <code>--create-actors</code>.</p>
 <h4 id="luoghi-ad-es-creation_place">Luoghi (ad es. creation_place)<a class="headerlink" href="#luoghi-ad-es-creation_place" title="Permanent link">&para;</a></h4>
 <p>Un luogo viene trovato tramite nome, ID o un identificatore come <code>geonames:2954172</code>. Se un luogo sconosciuto viene creato dipende dall'impostazione d'importazione <code>create-places</code>.
 Il campo può contenere un luogo oppure un places-id (integer). Impostazione di importazione <code>create-places</code>: i luoghi vengono creati se non sono trovati in Anton. Se un luogo è già registrato in Anton, può essere richiamato anche tramite il proprio ID (integer).</p>

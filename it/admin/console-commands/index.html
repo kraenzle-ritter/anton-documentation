@@ -2430,10 +2430,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#archive-3" class="md-nav__link">
+  <a href="#archive-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        archive: (3)
+        archive: (5)
       
     </span>
   </a>
@@ -2583,7 +2583,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-27</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -2916,6 +2916,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>media:derivatives<span
 <p><strong id="archivemove-to-lotte"><code>archive:move-to-lotte</code></strong> zieht die Master, die noch auf dem Anton-Server liegen, nach Lotte um, jedes geprüft gegen Antons SHA-512 vor dem Senden und nach dem Abschluss, mit einem Protokoll je Lauf. Ohne <code>--delete-local</code> bleibt der lokale Master liegen. Details unter <a href="../lotte-anbindung/#bestehende-master-umziehen">Bestehende Master umziehen</a>.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--dry-run
 php<span class="w"> </span>artisan<span class="w"> </span>archive:move-to-lotte<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--limit<span class="o">=</span><span class="m">100</span>
+</code></pre></div>
+<p><strong id="archivedelete-local-masters"><code>archive:delete-local-masters</code></strong> löscht die Master, die nach einem Umzug ohne <code>--delete-local</code> noch auf dem Anton-Server liegen. Jede Datei wird vorher aus Lotte geholt und ihre SHA-512 mit der lokalen verglichen. Ohne <code>--write</code> prüft der Befehl nur. Details unter <a href="../lotte-anbindung/#lokale-master-loeschen">Lokale Master nach dem Umzug löschen</a>.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:delete-local-masters<span class="w"> </span>--env<span class="o">=</span>besenval
+php<span class="w"> </span>artisan<span class="w"> </span>archive:delete-local-masters<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--write
+</code></pre></div>
+<p><strong id="archivemove-from-lotte"><code>archive:move-from-lotte</code></strong> holt Master und ihre früheren Versionen aus Lotte auf den Anton-Server zurück, jede Datei geprüft, mit einem Protokoll je Lauf. Mit <code>--confirm</code> holt der Befehl nichts, sondern bestätigt Lotte die früher zurückgeholten Dateien; das braucht es vor dem Löschen in Lotte. Details unter <a href="../lotte-anbindung/#zurueckholen">Zurück auf den Anton-Server</a>.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>archive:move-from-lotte<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--dry-run
+php<span class="w"> </span>artisan<span class="w"> </span>archive:move-from-lotte<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--ids<span class="o">=</span><span class="m">12</span>,13
 </code></pre></div>
 <h2 id="suche-typesense">Suche (Typesense)<a class="headerlink" href="#suche-typesense" title="Permanent link">&para;</a></h2>
 <p>Die <a href="../typesense/">schnelle Suche</a> hält einen eigenen Index. Bei Störungen oder
@@ -3531,7 +3539,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
-<h3 id="archive-3">archive: (3)<a class="headerlink" href="#archive-3" title="Permanent link">&para;</a></h3>
+<h3 id="archive-5">archive: (5)<a class="headerlink" href="#archive-5" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3540,6 +3548,14 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>archive:delete-local-masters</code></td>
+<td>Delete the local masters of media in Lotte, each after fetching it from there and comparing th…</td>
+</tr>
+<tr>
+<td><code>archive:move-from-lotte</code></td>
+<td>Take masters and their earlier versions back from Lotte to this server, each checked by SHA-51…</td>
+</tr>
 <tr>
 <td><code>archive:move-to-lotte</code></td>
 <td>Move the masters kept on this server to Lotte, each checked against Anton's SHA-512, with a pr…</td>

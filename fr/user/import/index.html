@@ -2944,7 +2944,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><span class="page-meta__lang page-meta__lang--current" lang="fr">Français</span><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-26</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -3452,10 +3452,10 @@
 <p>Types d'événement : <code>creation</code>, <code>acquisition</code>, <code>reproduction</code>, <code>digitisation</code>, <code>ingest</code>, <code>reception</code>, <code>performance</code>, <code>provenance</code>, <code>loaned</code>, <code>preservation</code>, <code>engravation</code>, <code>writing</code>, <code>coloring</code>, <code>edition</code>, <code>production</code>, <code>other</code>, <code>text_author</code>. L'aide dans Anton montre la liste actuelle.</p>
 <p>Les colonnes de date prennent une année, un mois ou un jour : <code>1900</code>, <code>1900-03</code>, <code>1900-03-12</code>, aussi <code>12.03.1900</code>. « ca. » devant la date (<code>ca. 1900</code>) pose la marque ca. comme un 1 dans la colonne <code>…_ca</code>. Le contrôle signale une date illisible et une date de fin antérieure à la date de début ; une année vaut l'année entière, <code>1923</code> ne finit donc pas avant <code>1923-05-15</code>. Un champ vide signifie : pas de date.</p>
 <h4 id="acteurtrices-p-ex-creation_actors">Acteur·trice·s (p. ex. creation_actors)<a class="headerlink" href="#acteurtrices-p-ex-creation_actors" title="Permanent link">&para;</a></h4>
-<p>Un·e acteur·trice est trouvé·e par son nom, son ID ou un identifiant d'autorité préfixé, en minuscules avec deux-points sans espace : <code>gnd:118519522</code>. Les dates d'existence entre parenthèses sont possibles mais pas nécessaires ; les parenthèses rondes ne doivent pas servir à autre chose. Plusieurs acteur·trice·s sont séparé·e·s par le séparateur de l'archive (par défaut <code>::</code> ou <code>;</code>) :</p>
+<p>Un·e acteur·trice est trouvé·e par son nom, son ID ou un identifiant d'autorité préfixé, en minuscules avec deux-points sans espace : <code>gnd:118519522</code>. Un deux-points dans le nom lui-même est permis. Les dates d'existence entre parenthèses sont possibles mais pas nécessaires ; les parenthèses rondes ne doivent pas servir à autre chose. Plusieurs acteur·trice·s sont séparé·e·s par le séparateur de l'archive (par défaut <code>::</code> ou <code>;</code>) :</p>
 <div class="highlight"><pre><span></span><code>Müller, Martina (1934-1977) :: Service juridique
 </code></pre></div>
-<p>La création d'un·e acteur·trice inconnu·e dépend du réglage d'import <code>create-actors</code> : activé (par défaut dans le navigateur), il ou elle est créé·e, avec un identifiant GND à partir des données de la GND ; désactivé, le contrôle le signale comme erreur. En ligne de commande, la création n'a lieu qu'avec <code>--create-actors</code>.</p>
+<p>La création d'un·e acteur·trice inconnu·e dépend du réglage d'import <code>create-actors</code> : activé (par défaut dans le navigateur), il ou elle est créé·e, avec un identifiant GND à partir des données de la GND ; désactivé, le contrôle le signale comme erreur. Le contrôle signale toujours les ID et les autres identifiants inconnus, car rien ne peut être créé à partir d'eux ; cela vaut aussi pour les lieux. En ligne de commande, la création n'a lieu qu'avec <code>--create-actors</code>.</p>
 <h4 id="lieux-p-ex-creation_place">Lieux (p. ex. creation_place)<a class="headerlink" href="#lieux-p-ex-creation_place" title="Permanent link">&para;</a></h4>
 <p>Un lieu est trouvé par son nom, son ID ou un identifiant comme <code>geonames:2954172</code>. La création d'un lieu inconnu dépend du réglage d'import <code>create-places</code>.
 Le champ peut contenir un lieu ou un places-id (integer). Réglage d'import <code>create-places</code> : les lieux sont créés s'ils ne sont pas trouvés dans Anton. Si un lieu est déjà enregistré dans Anton, il peut aussi être référencé par son ID (integer).</p>

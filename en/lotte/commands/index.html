@@ -4485,6 +4485,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#lotte-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lotte:return
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lotte-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5396,6 +5407,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#lotte-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lotte:return
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lotte-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5494,7 +5516,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/lotte/commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-08</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -6366,7 +6388,7 @@
 </tbody>
 </table>
 <h3 id="lotte-purge"><code>lotte:purge</code><a class="headerlink" href="#lotte-purge" title="Permanent link">&para;</a></h3>
-<p>Purge a withdrawn object's content for good (operator only; 30 days after the withdrawal, on a ground with evidence)</p>
+<p>Purge a withdrawn or returned object's content for good (operator only; 30 days after the withdrawal or return, on a ground with evidence)</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:purge<span class="w"> </span><span class="o">[</span>--reason<span class="w"> </span><span class="o">[</span>REASON<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--ground<span class="w"> </span><span class="o">[</span>GROUND<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--evidence<span class="w"> </span><span class="o">[</span>EVIDENCE<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--now<span class="o">]</span><span class="w"> </span><span class="o">[</span>--confirm<span class="o">]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span>&lt;tenant&gt;<span class="w"> </span>&lt;object&gt;
 </code></pre></div>
 <table>
@@ -6395,12 +6417,12 @@
 </tr>
 <tr>
 <td><code>--ground=…</code></td>
-<td>data-protection, court-order, misdelivery or retention-expired (required)</td>
+<td>data-protection, court-order, misdelivery, retention-expired or, for a returned object, returned (required)</td>
 <td></td>
 </tr>
 <tr>
 <td><code>--evidence=…</code></td>
-<td>the written request or decision the purge rests on (required)</td>
+<td>the written request or decision the purge rests on (required but for returned)</td>
 <td></td>
 </tr>
 <tr>
@@ -6481,6 +6503,41 @@
 <tr>
 <td><code>--confirm</code></td>
 <td>repair for real; without it only say which copy would be taken</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--operator=…</code></td>
+<td>Who runs the command (else SUDO_USER, else the Unix user)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lotte-return"><code>lotte:return</code><a class="headerlink" href="#lotte-return" title="Permanent link">&para;</a></h3>
+<p>Mark an object as returned to its client, against the SHA-512 of all its masters; the content stays until a purge</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:return<span class="w"> </span><span class="o">[</span>--digest<span class="w"> </span><span class="o">[</span>DIGEST<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span>&lt;tenant&gt;<span class="w"> </span>&lt;object&gt;
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument / option</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;tenant&gt;</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;object&gt;</code></td>
+<td>the object's UUID</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--digest=…</code></td>
+<td>SHA-512 of a master the client holds; every master of the object is needed</td>
 <td></td>
 </tr>
 <tr>
@@ -6702,7 +6759,7 @@
 </table>
 <h3 id="lotte-work"><code>lotte:work</code><a class="headerlink" href="#lotte-work" title="Permanent link">&para;</a></h3>
 <p>Work the queue of one customer</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:work<span class="w"> </span><span class="o">[</span>--once<span class="o">]</span><span class="w"> </span><span class="o">[</span>--stop-when-empty<span class="o">]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span>&lt;tenant&gt;
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>lotte:work<span class="w"> </span><span class="o">[</span>--once<span class="o">]</span><span class="w"> </span><span class="o">[</span>--stop-when-empty<span class="o">]</span><span class="w"> </span><span class="o">[</span>--sleep<span class="w"> </span><span class="o">[</span>SLEEP<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span>&lt;tenant&gt;
 </code></pre></div>
 <table>
 <thead>
@@ -6727,6 +6784,11 @@
 <td><code>--stop-when-empty</code></td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td><code>--sleep=…</code></td>
+<td>Seconds an idle worker waits before it looks again</td>
+<td><code>1</code></td>
 </tr>
 <tr>
 <td><code>--operator=…</code></td>

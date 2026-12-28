@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-26</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -5847,10 +5847,10 @@
 <p>Event types: <code>creation</code>, <code>acquisition</code>, <code>reproduction</code>, <code>digitisation</code>, <code>ingest</code>, <code>reception</code>, <code>performance</code>, <code>provenance</code>, <code>loaned</code>, <code>preservation</code>, <code>engravation</code>, <code>writing</code>, <code>coloring</code>, <code>edition</code>, <code>production</code>, <code>other</code>, <code>text_author</code>. The help in Anton shows the current list.</p>
 <p>The date columns take a year, a month or a day: <code>1900</code>, <code>1900-03</code>, <code>1900-03-12</code>, also <code>12.03.1900</code>. «ca.» in front of the date (<code>ca. 1900</code>) sets the ca. flag like a 1 in the <code>…_ca</code> column. The check reports a date it cannot read and an end date before the start date; a year counts as the whole year, so <code>1923</code> does not end before <code>1923-05-15</code>. An empty field means: no date.</p>
 <h4 id="actors-eg-creation_actors">Actors (e.g. creation_actors)<a class="headerlink" href="#actors-eg-creation_actors" title="Permanent link">&para;</a></h4>
-<p>An actor is found by name, id or an authority identifier with a prefix, in lower case with a colon and no space: <code>gnd:118519522</code>. Life dates in brackets are possible but not needed; round brackets must not be used for anything else. Several actors are separated by the archive's separator (default <code>::</code> or <code>;</code>):</p>
+<p>An actor is found by name, id or an authority identifier with a prefix, in lower case with a colon and no space: <code>gnd:118519522</code>. A colon in the name itself is allowed. Life dates in brackets are possible but not needed; round brackets must not be used for anything else. Several actors are separated by the archive's separator (default <code>::</code> or <code>;</code>):</p>
 <div class="highlight"><pre><span></span><code>Müller, Martina (1934-1977) :: Legal department
 </code></pre></div>
-<p>Whether an unknown actor is created depends on the import setting <code>create-actors</code>: on (the default in the browser), it is created, with a GND identifier from the GND's data; off, the check reports it as an error. From the command line it is created only with <code>--create-actors</code>.</p>
+<p>Whether an unknown actor is created depends on the import setting <code>create-actors</code>: on (the default in the browser), it is created, with a GND identifier from the GND's data; off, the check reports it as an error. The check always reports unknown ids and other identifiers, since nothing can be created from them; the same goes for places. From the command line it is created only with <code>--create-actors</code>.</p>
 <h4 id="places-eg-creation_place">Places (e.g. creation_place)<a class="headerlink" href="#places-eg-creation_place" title="Permanent link">&para;</a></h4>
 <p>A place is found by its name, its id or an identifier like <code>geonames:2954172</code>. Whether an unknown place is created depends on the import setting <code>create-places</code>.
 The field can contain a place or a places id (integer). Import setting <code>create-places</code>: places are newly created if they are not found in Anton. If a place is already recorded in Anton, it can also be referenced via its ID (integer).</p>

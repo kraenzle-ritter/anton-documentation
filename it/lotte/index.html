@@ -2396,6 +2396,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zurueckgeben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zurückgeben
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#zurueckziehen-und-loeschen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2423,7 +2434,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/lotte/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/lotte/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -2537,7 +2548,7 @@
 </tr>
 <tr>
 <td><code>metadata/object.json</code></td>
-<td>die Referenz des Clients und der Zustand (aktiv oder zurückgezogen)</td>
+<td>die Referenz des Clients und der Zustand (aktiv, zurückgezogen oder zurückgegeben)</td>
 </tr>
 <tr>
 <td><code>metadata/characteristics.json</code></td>
@@ -2607,6 +2618,16 @@
 <td>keine Entsprechung</td>
 <td>Zurückziehen; der Inhalt bleibt, es ist noch keine Abgabe (deaccession)</td>
 </tr>
+<tr>
+<td><code>return</code></td>
+<td>keine Entsprechung</td>
+<td>Rückgabe an den Client, der die SHA-512 jedes Masters bestätigt hat; der Inhalt bleibt</td>
+</tr>
+<tr>
+<td><code>reactivation</code></td>
+<td>keine Entsprechung</td>
+<td>der Client liefert ein zurückgegebenes Objekt wieder; dasselbe Objekt gilt wieder</td>
+</tr>
 </tbody>
 </table>
 <p>Ereignisse, die vor dem 29.11.2026 geschrieben wurden, haben kein <code>type_uri</code>; OCFL schreibt sie nicht um.</p>
@@ -2618,7 +2639,7 @@
 <li><strong>Abschliessen oder verwerfen.</strong> Mit <code>commit</code> schreibt Lotte je übernommene Datei ein OCFL-Objekt mit den Ereignissen der Prüfungen und einem Übernahme-Ereignis und stellt Ableitungen und Text in die Warteschlange. Mit <code>discard</code> verwirft der Client das Paket; nichts bleibt. Ein Paket, das weder abgeschlossen noch verworfen wird, verwirft <a href="commands/#lotte-prune-packages"><code>lotte:prune-packages</code></a> nach der Aufbewahrungsfrist (Vorgabe 7 Tage).</li>
 </ol>
 <p>Jeder Schritt lässt sich wiederholen, ohne dass etwas doppelt entsteht: Ein Paket mit demselben <code>Idempotency-Key</code> wird nicht zweimal angelegt, ein abgeschlossenes Paket antwortet beim zweiten <code>commit</code> wie beim ersten. Die Prüfungen sind dieselben wie in Antons eigener Übernahme (<a href="../admin/preservation/#prufungen-bei-jeder-ubernahme">Prüfungen bei jeder Übernahme</a>); Lotte hat sie übernommen. Operatoren übernehmen einen Ordner mit <a href="commands/#lotte-ingest"><code>lotte:ingest</code></a>.</p>
-<p>Der Client nennt mit jedem Paket den <strong>Weg</strong>, auf dem die Dateien kamen (<code>route</code>, Vorgabe <code>upload</code>); die Format Policy richtet sich danach. Zwei Wege weisen eine Datei nie wegen eines ungültigen Formats ab: <code>native_import</code> und <code>move</code>. Auf <code>move</code> bringt Anton Master, die es schon hält, nach Lotte (<a href="../admin/lotte-anbindung/#bestehende-master-umziehen">Bestehende Master umziehen</a>); dort wendet Lotte zudem keine Format-Regel an. Die Datei bleibt bitgenau, wie Anton sie hatte, damit ihre Prüfsumme dieselbe bleibt; Formaterkennung und Formatprüfung laufen trotzdem und stehen als Ereignisse am Objekt.</p>
+<p>Der Client nennt mit jedem Paket den <strong>Weg</strong>, auf dem die Dateien kamen (<code>route</code>, Vorgabe <code>upload</code>); die Format Policy richtet sich danach. Zwei Wege weisen eine Datei nie wegen eines ungültigen Formats ab: <code>native_import</code> und <code>move</code>. Auf <code>move</code> bringt Anton Master, die es schon hält, nach Lotte (<a href="../admin/lotte-anbindung/#bestehende-master-umziehen">Bestehende Master umziehen</a>); dort wendet Lotte zudem keine Format-Regel an. Die Datei bleibt bitgenau, wie Anton sie hatte, damit ihre Prüfsumme dieselbe bleibt; Formaterkennung und Formatprüfung laufen trotzdem und stehen als Ereignisse am Objekt. Auf diesem Weg darf ein Client auch frühere Fassungen einer Datei mitgeben (<code>version_of</code>); sie werden die früheren Versionen desselben Objekts, die älteste zuerst.</p>
 <h2 id="ableitungen">Ableitungen und Text<a class="headerlink" href="#ableitungen" title="Permanent link">&para;</a></h2>
 <p>Ableitungen (Nutzungskopie <code>web</code>, Vorschaubild <code>thumb</code>, Posterbild <code>poster</code> bei Video) und Text kommen nie ins OCFL-Objekt. Lotte erzeugt sie aus dem Master der neuesten Version und legt sie in <code>derivatives/</code> und <code>text/</code> ab, zum Wegwerfen: Was dort liegt, lässt sich jederzeit neu erzeugen. Welche Ableitungen ein Objekt hat, hängt von seinem MIME-Typ ab; Werkzeuge und Einstellungen sind dieselben wie in Anton. Text kommt aus der Textebene eines PDF, aus Office-Dokumenten und Textdateien, und wo der Mandant OCR eingeschaltet hat, auch aus Bildern und PDF ohne Textebene (ocrmypdf); er bleibt, wie er geschrieben steht, ohne die Aufbereitung für Antons Suche.</p>
 <p>Je Objekt und Ableitung führt Lotte einen Stand: fehlt, in der Warteschlange, bereit, fehlgeschlagen, mit Zahl der Versuche. Nach drei Fehlschlägen versucht Lotte es nicht mehr; <a href="commands/#lotte-health"><code>lotte:health</code></a> meldet solche Ableitungen als Warnung. Die API liefert eine fertige Ableitung aus; eine, die noch nicht da ist, stellt sie in die Warteschlange und antwortet mit 202. Für einen Browser ohne Schlüssel gibt es kurzlebige signierte Adressen (Vorgabe 15 Minuten).</p>
@@ -2650,7 +2671,7 @@
 </tr>
 </tbody>
 </table>
-<p>Ein Auftrag mit demselben <code>Idempotency-Key</code> entsteht nicht zweimal, und ein abgeschlossener Auftrag läuft nie noch einmal. Zurückgezogene Objekte überspringt jeder Auftrag mit dem Grund als Ergebnis. Operatoren legen dieselben Aufträge mit <a href="commands/#lotte-ocr"><code>lotte:ocr</code></a>, <a href="commands/#lotte-verify"><code>lotte:verify</code></a> und <a href="commands/#lotte-migrate-format"><code>lotte:migrate-format</code></a> an; <a href="commands/#lotte-derive"><code>lotte:derive</code></a> erzeugt Ableitungen direkt.</p>
+<p>Ein Auftrag mit demselben <code>Idempotency-Key</code> entsteht nicht zweimal, und ein abgeschlossener Auftrag läuft nie noch einmal. Zurückgezogene und zurückgegebene Objekte überspringt jeder Auftrag mit dem Grund als Ergebnis. Operatoren legen dieselben Aufträge mit <a href="commands/#lotte-ocr"><code>lotte:ocr</code></a>, <a href="commands/#lotte-verify"><code>lotte:verify</code></a> und <a href="commands/#lotte-migrate-format"><code>lotte:migrate-format</code></a> an; <a href="commands/#lotte-derive"><code>lotte:derive</code></a> erzeugt Ableitungen direkt.</p>
 <h2 id="aenderungsfeed">Änderungsfeed<a class="headerlink" href="#aenderungsfeed" title="Permanent link">&para;</a></h2>
 <p>Was mit Objekten, Paketen und Aufträgen geschieht, schreibt Lotte in ein Änderungsfeed je Mandant, in eine fortlaufende Folge. Ein Client holt mit <code>GET /t/&lt;slug&gt;/changes?since=&lt;folge&gt;</code> die Einträge nach seinem Stand und merkt sich den letzten selbst; Lotte schickt nichts von sich aus. Einträge gibt es für:</p>
 <table>
@@ -2678,6 +2699,14 @@
 <td>das Objekt ist zurückgezogen</td>
 </tr>
 <tr>
+<td><code>object.returned</code></td>
+<td>der Client hat das Objekt zurückgenommen</td>
+</tr>
+<tr>
+<td><code>object.reactivated</code></td>
+<td>ein zurückgegebenes Objekt ist wieder aktiv</td>
+</tr>
+<tr>
 <td><code>object.purged</code></td>
 <td>ein Operator hat den Inhalt gelöscht</td>
 </tr>
@@ -2700,13 +2729,17 @@
 </tbody>
 </table>
 <p>Ein Eintrag entsteht in derselben Datenbank-Transaktion wie die Änderung im Index, die er meldet: Beides ist da oder keines. Die OCFL-Version wird vorher geschrieben; scheitert die Transaktion, ist das Objekt seinem Index voraus, bis <code>lotte:rebuild-index</code> ihn nachführt. Einträge werden in der Reihenfolge ihrer Folgenummer sichtbar, ein Client überspringt also keinen, und kein Eintrag wird je geändert oder gelöscht. <code>lotte:rebuild-index</code> schreibt keine Einträge; wo der Befehl den Index geändert hat, sagt er es, und die Clients gleichen diese Objekte neu ab.</p>
+<h2 id="zurueckgeben">Zurückgeben<a class="headerlink" href="#zurueckgeben" title="Permanent link">&para;</a></h2>
+<p>Ein Client kann seine Dateien zurücknehmen, Anton mit <a href="../admin/lotte-anbindung/#zurueckholen"><code>archive:move-from-lotte</code></a>. Er holt sie und nennt Lotte danach die SHA-512 jedes Masters, den das Objekt je hatte. Fehlt eine, wird nichts zurückgegeben. Das Objekt ist dann <strong>zurückgegeben</strong>: Eine neue Version hält Zustand, Zeitpunkt und Client fest, Ableitungen und Text werden entfernt. Der Inhalt bleibt im Archiv und lässt sich weiterhin lesen.</p>
+<p>Liefert der Client die Datei mit derselben Referenz erneut, wird dasselbe Objekt wieder aktiv und behält seine Geschichte. Ein zurückgezogenes Objekt lässt sich so nicht wiederbeleben.</p>
 <h2 id="zurueckziehen-und-loeschen">Zurückziehen und Löschen<a class="headerlink" href="#zurueckziehen-und-loeschen" title="Permanent link">&para;</a></h2>
 <p>Ein Client löscht in Lotte nichts, er zieht zurück. Ein <strong>zurückgezogenes</strong> Objekt bekommt eine neue Version, in der <code>metadata/object.json</code> den Zustand mit Grund, Zeitpunkt und Client festhält und ein Ereignis das Zurückziehen; seine Ableitungen und sein Text werden entfernt. Danach antworten das Objekt, seine Dateien, Ableitungen, Text und signierten Adressen mit 410 und dem Grund, Aufträge überspringen es. Der Inhalt bleibt im Archiv, und <code>lotte:rebuild-index</code> stellt den Zustand aus dem Ordner wieder her.</p>
-<p><strong>Löschen</strong> des Inhalts (Datenschutz, ein Gerichtsentscheid) darf nur ein Operator, auf der Kommandozeile mit <a href="commands/#lotte-purge"><code>lotte:purge</code></a>: nur ein zurückgezogenes Objekt, mit Grund und einer Person (<code>--operator</code> oder ein Aufruf über <code>sudo</code>), ohne <code>--confirm</code> als Probelauf, der sagt, was ginge. Der Befehl entfernt das Verzeichnis des Objekts und seine Zeilen im Index und hält fest, wer es wann und warum gelöscht hat, in der Datenbank und als <code>object.purged</code> im Änderungsfeed; ein gelöschtes Objekt hinterlässt so eine Spur, auch wenn sein Inhalt weg ist. Bevor das Verzeichnis geht, legt der Befehl in der Ablage einen <strong>Grabstein</strong> ab, <code>extensions/lotte-purges/&lt;uuid&gt;.json</code>: Referenz, Zeitpunkt, Grund, Operator und Stand, Dateiname, Grösse und Prüfsumme des letzten Masters, aber weder Inhalt noch Metadaten-Kopie. Lässt er sich nicht schreiben, wird nichts gelöscht. So sagt auch der Ordner allein, eine Sicherung oder eine Kopie, was gelöscht wurde, und <code>lotte:rebuild-index</code> nimmt ein Objekt mit Grabstein nie zurück: Bringt eine ältere Kopie sein Verzeichnis zurück, nennt der Befehl es, statt es aufzunehmen; eine Zeile im Index aus einer Datenbank von vor dem Löschen entfernt er, auch ohne <code>--prune</code>; fehlt das Löschen in der Datenbank, trägt er es aus dem Grabstein nach. Dass ein Löschen auch die Kopien 2 bis 4 erreicht, ist Sache des Betriebs.</p>
-<div class="admonition warning">
-<p class="admonition-title">Die Regel für das Löschen ist noch nicht entschieden</p>
-<p>Wann das Löschen eines zurückgezogenen Objekts erlaubt ist (Fristen, Freigaben, wer entscheidet), ist offen. <code>lotte:purge</code> prüft heute nur, dass das Objekt zurückgezogen ist.</p>
-</div>
+<p><strong>Löschen</strong> des Inhalts (Datenschutz, ein Gerichtsentscheid) darf nur ein Operator, auf der Kommandozeile mit <a href="commands/#lotte-purge"><code>lotte:purge</code></a>: nur ein zurückgezogenes oder zurückgegebenes Objekt, mit Grund und einer Person (<code>--operator</code> oder ein Aufruf über <code>sudo</code>), ohne <code>--confirm</code> als Probelauf, der sagt, was ginge. Der Befehl entfernt das Verzeichnis des Objekts und seine Zeilen im Index und hält fest, wer es wann und warum gelöscht hat, in der Datenbank und als <code>object.purged</code> im Änderungsfeed; ein gelöschtes Objekt hinterlässt so eine Spur, auch wenn sein Inhalt weg ist. Bevor das Verzeichnis geht, legt der Befehl in der Ablage einen <strong>Grabstein</strong> ab, <code>extensions/lotte-purges/&lt;uuid&gt;.json</code>: Referenz, Zeitpunkt, Grund, Operator und Stand, Dateiname, Grösse und Prüfsumme des letzten Masters, aber weder Inhalt noch Metadaten-Kopie. Lässt er sich nicht schreiben, wird nichts gelöscht. So sagt auch der Ordner allein, eine Sicherung oder eine Kopie, was gelöscht wurde, und <code>lotte:rebuild-index</code> nimmt ein Objekt mit Grabstein nie zurück: Bringt eine ältere Kopie sein Verzeichnis zurück, nennt der Befehl es, statt es aufzunehmen; eine Zeile im Index aus einer Datenbank von vor dem Löschen entfernt er, auch ohne <code>--prune</code>; fehlt das Löschen in der Datenbank, trägt er es aus dem Grabstein nach. Dass ein Löschen auch die Kopien 2 bis 4 erreicht, ist Sache des Betriebs.</p>
+<p>Wann das erlaubt ist, prüft der Befehl:</p>
+<ul>
+<li><strong>Zurückgezogen:</strong> frühestens 30 Tage nach dem Zurückziehen, aus einem der Gründe Datenschutz (<code>data-protection</code>), Gerichtsentscheid (<code>court-order</code>), Fehllieferung (<code>misdelivery</code>) oder abgelaufene Aufbewahrungsfrist (<code>retention-expired</code>), und mit einem schriftlichen Beleg (<code>--evidence</code>). Nur bei Datenschutz und Gerichtsentscheid entfällt die Wartezeit mit <code>--now</code>. Den Entscheid trifft das Archiv.</li>
+<li><strong>Zurückgegeben:</strong> mit dem Grund <code>returned</code>, frühestens 30 Tage nach der Rückgabe und nur, wenn der Client seine Dateien in den letzten sieben Tagen bestätigt hat. <code>--now</code> gibt es hier nicht.</li>
+</ul>
 
 
 

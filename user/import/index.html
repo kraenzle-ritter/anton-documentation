@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-26</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -5847,10 +5847,10 @@
 <p>Ereignistypen: <code>creation</code>, <code>acquisition</code>, <code>reproduction</code>, <code>digitisation</code>, <code>ingest</code>, <code>reception</code>, <code>performance</code>, <code>provenance</code>, <code>loaned</code>, <code>preservation</code>, <code>engravation</code>, <code>writing</code>, <code>coloring</code>, <code>edition</code>, <code>production</code>, <code>other</code>, <code>text_author</code>. Die Hilfe in Anton zeigt die aktuelle Liste.</p>
 <p>Die Datumsspalten nehmen ein Jahr, einen Monat oder einen Tag an: <code>1900</code>, <code>1900-03</code>, <code>1900-03-12</code>, auch <code>12.03.1900</code> oder <code>3. März 1900</code>. «ca.» vor dem Datum (<code>ca. 1900</code>) setzt das ca.-Kennzeichen wie eine 1 in der Spalte <code>…_ca</code>. Die Prüfung meldet ein Datum, das sie nicht lesen kann, und ein Bis-Datum vor dem Von-Datum; ein Jahr gilt dabei als ganzes Jahr, <code>1923</code> endet also nicht vor <code>1923-05-15</code>. Ein leeres Feld bedeutet: kein Datum.</p>
 <h4 id="akteurinnen-zb-creation_actors">Akteur:innen (z.B. creation_actors)<a class="headerlink" href="#akteurinnen-zb-creation_actors" title="Permanent link">&para;</a></h4>
-<p>Eine Akteur:in wird über ihren Namen, ihre ID oder eine Normdaten-Kennung mit Präfix gefunden, kleingeschrieben und mit Doppelpunkt ohne Leerzeichen: <code>gnd:118519522</code>. Die Lebensdaten in Klammern sind möglich, aber nicht nötig; runde Klammern dürfen nicht für anderes stehen. Mehrere Akteur:innen werden mit dem Trennzeichen des Archivs getrennt (Vorgabe <code>::</code> oder <code>;</code>):</p>
+<p>Eine Akteur:in wird über ihren Namen, ihre ID oder eine Normdaten-Kennung mit Präfix gefunden, kleingeschrieben und mit Doppelpunkt ohne Leerzeichen: <code>gnd:118519522</code>. Ein Doppelpunkt im Namen selbst ist erlaubt. Die Lebensdaten in Klammern sind möglich, aber nicht nötig; runde Klammern dürfen nicht für anderes stehen. Mehrere Akteur:innen werden mit dem Trennzeichen des Archivs getrennt (Vorgabe <code>::</code> oder <code>;</code>):</p>
 <div class="highlight"><pre><span></span><code>Müller, Martina (1934-1977) :: Rechtsabteilung
 </code></pre></div>
-<p>Ob eine unbekannte Akteur:in neu angelegt wird, entscheidet die Import-Einstellung <code>create-actors</code>: an (Vorgabe im Browser), wird sie angelegt, bei einer GND-Kennung mit den Angaben der GND; aus, meldet die Prüfung sie als Fehler. Über die Kommandozeile wird nur mit <code>--create-actors</code> angelegt.</p>
+<p>Ob eine unbekannte Akteur:in neu angelegt wird, entscheidet die Import-Einstellung <code>create-actors</code>: an (Vorgabe im Browser), wird sie angelegt, bei einer GND-Kennung mit den Angaben der GND; aus, meldet die Prüfung sie als Fehler. Unbekannte IDs und andere Kennungen meldet die Prüfung in jedem Fall, denn daraus lässt sich nichts anlegen; das gilt auch für Orte. Über die Kommandozeile wird nur mit <code>--create-actors</code> angelegt.</p>
 <h4 id="orte-zb-creation_place">Orte (z.B. creation_place)<a class="headerlink" href="#orte-zb-creation_place" title="Permanent link">&para;</a></h4>
 <p>Ein Ort wird über seinen Namen, seine ID oder eine Kennung wie <code>geonames:2954172</code> gefunden. Ob ein unbekannter Ort angelegt wird, entscheidet die Import-Einstellung <code>create-places</code>.</p>
 <p>Orte können folgende Elemente enthalten:<br />

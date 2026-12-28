@@ -2478,7 +2478,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Langue:</span><a class="page-meta__lang" href="/lotte/api/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/lotte/api/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-08</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -2679,7 +2679,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tbody>
 </table>
 <h4 id="op-objects-withdraw"><code>DELETE /t/{tenant}/objects/{object}</code><a class="headerlink" href="#op-objects-withdraw" title="Permanent link">&para;</a></h4>
-<p><strong>Withdraw an object.</strong> Writes a new version whose <code>metadata/object.json</code> says <code>withdrawn</code> (reason, time, client) and adds a <code>withdrawal</code> event; removes the derivative and text files and their rows; adds <code>object.withdrawn</code> to the feed. The content stays in OCFL until an operator purges it (<code>lotte:purge</code>; the rule when that is allowed is not decided yet). Afterwards the object, its files, derivatives, text and signed URLs answer 410; jobs skip it. Withdrawing it again answers 200 with <code>withdrawn: false</code> and adds no version.</p>
+<p><strong>Withdraw an object.</strong> Writes a new version whose <code>metadata/object.json</code> says <code>withdrawn</code> (reason, time, client) and adds a <code>withdrawal</code> event; removes the derivative and text files and their rows; adds <code>object.withdrawn</code> to the feed. The content stays in OCFL until an operator purges it (<code>lotte:purge</code>, 30 days later at the earliest). Afterwards the object, its files, derivatives, text and signed URLs answer 410; jobs skip it. Withdrawing it again answers 200 with <code>withdrawn: false</code> and adds no version.</p>
 <p>Zugang: Schlüssel mit Befugnis <code>withdraw</code></p>
 <p><strong>Parameter</strong></p>
 <table>
@@ -2757,6 +2757,103 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>404</td>
 <td>No such customer, or no such object, package or job of this customer (or client).</td>
 <td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The request is invalid.</td>
+<td><code>application/json</code> <a href="#schema-validationerror">ValidationError</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="op-objects-return"><code>POST /t/{tenant}/objects/{object}/return</code><a class="headerlink" href="#op-objects-return" title="Permanent link">&para;</a></h4>
+<p><strong>Give an object back to its client.</strong> The client has taken the object's files back and names the SHA-512 of every master it holds. Only when none the object ever held is missing, a new version says <code>returned</code> in <code>metadata/object.json</code>, with a <code>return</code> event; derivatives and text are removed; <code>object.returned</code> in the feed. The object and its files can still be read; derivatives, text and a new metadata copy answer 409. The content stays until an operator purges it (<code>lotte:purge --ground=returned</code>): 30 days after the return at the earliest, and with a confirmation at most seven days old. Sending the same request again renews that confirmation, adds no version and answers with <code>returned: false</code>. A package with the same reference makes the object active again.</p>
+<p>Zugang: Schlüssel mit Befugnis <code>withdraw</code></p>
+<p><strong>Parameter</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Ort</th>
+<th>Pflicht</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tenant</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string</td>
+<td>The customer's slug, as listed in the server's tenants file. An unknown slug answers 404.</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Pfad</td>
+<td>ja</td>
+<td>string (uuid)</td>
+<td>The object's UUID (the OCFL ID without <code>urn:uuid:</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anfrage</strong> (<code>application/json</code>): object</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>digests</code></td>
+<td>Liste von string</td>
+<td>ja</td>
+<td>The SHA-512 of every master the client holds, earlier versions included.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antworten</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beschreibung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>The object is returned (by this request or before), its copies confirmed.</td>
+<td><code>application/json</code> <a href="#schema-returnresult">ReturnResult</a></td>
+</tr>
+<tr>
+<td>401</td>
+<td>No key, a revoked key, or a key of another customer.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>403</td>
+<td>The key lacks the ability the route needs.</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>404</td>
+<td>No such customer, or no such object, package or job of this customer (or client).</td>
+<td><code>application/json</code> <a href="#schema-error">Error</a></td>
+</tr>
+<tr>
+<td>409</td>
+<td>Not every master is confirmed; nothing changed.</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>410</td>
+<td>The object is withdrawn; the answer names the reason.</td>
+<td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
 </tr>
 <tr>
 <td>422</td>
@@ -2911,6 +3008,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>application/json</code> <a href="#schema-error">Error</a></td>
 </tr>
 <tr>
+<td>409</td>
+<td>The object was returned to its client and is not active.</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
 <td>410</td>
 <td>The object is withdrawn; the answer names the reason.</td>
 <td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
@@ -2998,6 +3100,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>application/json</code> object</td>
 </tr>
 <tr>
+<td>409</td>
+<td>The object was returned to its client and is not active.</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
 <td>410</td>
 <td>The object is withdrawn; the answer names the reason.</td>
 <td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
@@ -3078,6 +3185,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>application/json</code> object</td>
 </tr>
 <tr>
+<td>409</td>
+<td>The object was returned to its client and is not active.</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
 <td>410</td>
 <td>The object is withdrawn; the answer names the reason.</td>
 <td><code>application/json</code> <a href="#schema-withdrawnerror">WithdrawnError</a></td>
@@ -3148,6 +3260,11 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <tr>
 <td>404</td>
 <td>No such object, a conversion the object does not have, or a derivative given up after three failed attempts (then with <code>status: failed</code>).</td>
+<td><code>application/json</code> object</td>
+</tr>
+<tr>
+<td>409</td>
+<td>The object was returned to its client and is not active.</td>
 <td><code>application/json</code> object</td>
 </tr>
 <tr>
@@ -4378,12 +4495,17 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <tr>
 <td><code>state</code></td>
 <td>string</td>
-<td>Werte: <code>active</code>, <code>withdrawn</code></td>
+<td>Werte: <code>active</code>, <code>withdrawn</code>, <code>returned</code></td>
 </tr>
 <tr>
 <td><code>withdrawal</code></td>
 <td>object | null</td>
 <td></td>
+</tr>
+<tr>
+<td><code>returned_at</code></td>
+<td>string | null (date-time)</td>
+<td>When the object was given back to its client.</td>
 </tr>
 <tr>
 <td><code>head</code></td>
@@ -4419,6 +4541,31 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>versions[].files</code></td>
 <td>Liste von object</td>
 <td></td>
+</tr>
+<tr>
+<td><code>earlier_versions</code></td>
+<td>Liste von object</td>
+<td>The masters before the current one, oldest first; with these and the head a client has everything the object holds.</td>
+</tr>
+<tr>
+<td><code>earlier_versions[].version</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>earlier_versions[].path</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>earlier_versions[].digest</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>earlier_versions[].role</code></td>
+<td>string | null</td>
+<td>What the client called it when it delivered it as an earlier version; null for a file replaced in Lotte.</td>
 </tr>
 <tr>
 <td><code>events</code></td>
@@ -4496,6 +4643,48 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tr>
 </tbody>
 </table>
+<h4 id="schema-returnresult">ReturnResult<a class="headerlink" href="#schema-returnresult" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><a href="#schema-objectid">ObjectId</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>returned</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>returned_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>returned</code></td>
+<td>boolean</td>
+<td>true when this request returned the object, false when it was returned before and only confirmed again.</td>
+</tr>
+</tbody>
+</table>
 <h4 id="schema-derivativestatus">DerivativeStatus<a class="headerlink" href="#schema-derivativestatus" title="Permanent link">&para;</a></h4>
 <p>string · Werte: <code>missing</code>, <code>queued</code>, <code>ready</code>, <code>failed</code></p>
 <h4 id="schema-signedurl">SignedUrl<a class="headerlink" href="#schema-signedurl" title="Permanent link">&para;</a></h4>
@@ -4553,7 +4742,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td><code>files[].reference</code></td>
 <td>string | null</td>
 <td>nein</td>
-<td>The client's reference for the object to be; unique per customer.</td>
+<td>The client's reference for the object to be; unique per customer. The reference of a returned object makes that object active again.</td>
 </tr>
 <tr>
 <td><code>files[].checksum</code></td>
@@ -4572,6 +4761,18 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <td>integer | null</td>
 <td>nein</td>
 <td></td>
+</tr>
+<tr>
+<td><code>files[].version_of</code></td>
+<td>integer | null</td>
+<td>nein</td>
+<td>The position of another file of the package of which this one is an earlier version; several in the order of the files, oldest first. Only on a route kept as delivered (<code>move</code>); without a reference of its own. The file and its earlier versions become one object, or are refused together.</td>
+</tr>
+<tr>
+<td><code>files[].role</code></td>
+<td>string | null</td>
+<td>nein</td>
+<td>With <code>version_of</code>: what the client calls the earlier version; given back in <code>earlier_versions</code>. · <code>^[a-z0-9_-]+$</code></td>
 </tr>
 </tbody>
 </table>
@@ -4615,6 +4816,16 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 <tr>
 <td><code>files[].name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files[].version_of</code></td>
+<td>integer | null</td>
+<td>The position of the file it is an earlier version of.</td>
+</tr>
+<tr>
+<td><code>files[].role</code></td>
+<td>string | null</td>
 <td></td>
 </tr>
 <tr>
@@ -4858,7 +5069,7 @@ curl<span class="w"> </span>-I<span class="w"> </span>-H<span class="w"> </span>
 </tbody>
 </table>
 <h4 id="schema-changekind">ChangeKind<a class="headerlink" href="#schema-changekind" title="Permanent link">&para;</a></h4>
-<p>string · <code>object.created</code> (committed from a package); <code>object.version_added</code> (migration, normalisation, a fixity finding); <code>object.metadata_updated</code>; <code>object.withdrawn</code>; <code>object.purged</code> (by an operator); <code>derivative.ready</code>; <code>derivative.failed</code> (every failure, with <code>attempts</code> and <code>given_up</code>; the text's with conversion <code>text</code>); <code>text.ready</code>; <code>package.discarded</code> (<code>by</code>: <code>client</code>, <code>operator</code> or <code>retention</code>); <code>job.finished</code>. · Werte: <code>object.created</code>, <code>object.version_added</code>, <code>object.metadata_updated</code>, <code>object.withdrawn</code>, <code>object.purged</code>, <code>derivative.ready</code>, <code>derivative.failed</code>, <code>text.ready</code>, <code>package.discarded</code>, <code>job.finished</code></p>
+<p>string · <code>object.created</code> (committed from a package); <code>object.version_added</code> (migration, normalisation, a fixity finding); <code>object.metadata_updated</code>; <code>object.withdrawn</code>; <code>object.returned</code> (its client took it back); <code>object.reactivated</code> (delivered again after a return); <code>object.purged</code> (by an operator); <code>derivative.ready</code>; <code>derivative.failed</code> (every failure, with <code>attempts</code> and <code>given_up</code>; the text's with conversion <code>text</code>); <code>text.ready</code>; <code>package.discarded</code> (<code>by</code>: <code>client</code>, <code>operator</code> or <code>retention</code>); <code>job.finished</code>. · Werte: <code>object.created</code>, <code>object.version_added</code>, <code>object.metadata_updated</code>, <code>object.withdrawn</code>, <code>object.returned</code>, <code>object.reactivated</code>, <code>object.purged</code>, <code>derivative.ready</code>, <code>derivative.failed</code>, <code>text.ready</code>, <code>package.discarded</code>, <code>job.finished</code></p>
 <h4 id="schema-change">Change<a class="headerlink" href="#schema-change" title="Permanent link">&para;</a></h4>
 <table>
 <thead>

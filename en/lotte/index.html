@@ -4247,6 +4247,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zurueckgeben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#zurueckziehen-und-loeschen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4961,6 +4972,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zurueckgeben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#zurueckziehen-und-loeschen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4988,7 +5010,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/lotte/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-11-30</span>
+        <span class="page-meta__date">Last updated: 2026-12-28</span>
     </div>
   
   
@@ -5102,7 +5124,7 @@
 </tr>
 <tr>
 <td><code>metadata/object.json</code></td>
-<td>the client's reference and the state (active or withdrawn)</td>
+<td>the client's reference and the state (active, withdrawn or returned)</td>
 </tr>
 <tr>
 <td><code>metadata/characteristics.json</code></td>
@@ -5172,6 +5194,16 @@
 <td>none</td>
 <td>withdrawal; the content stays, it is not yet a deaccession</td>
 </tr>
+<tr>
+<td><code>return</code></td>
+<td>none</td>
+<td>return to the client, which has confirmed the SHA-512 of every master; the content stays</td>
+</tr>
+<tr>
+<td><code>reactivation</code></td>
+<td>none</td>
+<td>the client delivers a returned object again; the same object is in use again</td>
+</tr>
 </tbody>
 </table>
 <p>Events written before 29.11.2026 have no <code>type_uri</code>; OCFL does not rewrite them.</p>
@@ -5183,7 +5215,7 @@
 <li><strong>Commit or discard.</strong> With <code>commit</code>, Lotte writes one OCFL object per accepted file, with the events of the checks and an ingestion event, and queues derivatives and text. With <code>discard</code>, the client drops the package; nothing remains. A package neither committed nor discarded is discarded by <a href="commands/#lotte-prune-packages"><code>lotte:prune-packages</code></a> after the retention time (default 7 days).</li>
 </ol>
 <p>Each step can be repeated without creating anything twice: a package with the same <code>Idempotency-Key</code> is not created twice, and a committed package answers a second <code>commit</code> as it did the first. The checks are the same as in Anton's own ingest (<a href="../admin/preservation/#prufungen-bei-jeder-ubernahme">Checks at every ingest</a>); Lotte has taken them over. Operators ingest a folder with <a href="commands/#lotte-ingest"><code>lotte:ingest</code></a>.</p>
-<p>With each package the client names the <strong>route</strong> the files came by (<code>route</code>, default <code>upload</code>); the format policy goes by it. Two routes never refuse a file for an invalid format: <code>native_import</code> and <code>move</code>. On <code>move</code> Anton brings masters it already holds to Lotte (<a href="../admin/lotte-anbindung/#bestehende-master-umziehen">Moving existing masters</a>); there Lotte applies no format rule either. The file stays bit for bit as Anton had it, so that its checksum stays the same; identification and format validation still run and are recorded as events on the object.</p>
+<p>With each package the client names the <strong>route</strong> the files came by (<code>route</code>, default <code>upload</code>); the format policy goes by it. Two routes never refuse a file for an invalid format: <code>native_import</code> and <code>move</code>. On <code>move</code> Anton brings masters it already holds to Lotte (<a href="../admin/lotte-anbindung/#bestehende-master-umziehen">Moving existing masters</a>); there Lotte applies no format rule either. The file stays bit for bit as Anton had it, so that its checksum stays the same; identification and format validation still run and are recorded as events on the object. On this route a client may also bring earlier versions of a file (<code>version_of</code>); they become the earlier versions of the same object, the oldest first.</p>
 <h2 id="ableitungen">Derivatives and text<a class="headerlink" href="#ableitungen" title="Permanent link">&para;</a></h2>
 <p>Derivatives (access copy <code>web</code>, thumbnail <code>thumb</code>, poster <code>poster</code> for video) and text never go into the OCFL object. Lotte makes them from the master of the newest version and puts them into <code>derivatives/</code> and <code>text/</code>, to be thrown away at will: whatever is there can be made again at any time. Which derivatives an object has depends on its MIME type; tools and settings are the same as in Anton. Text comes from the text layer of a PDF, from office documents and text files, and where the tenant has OCR on, also from images and PDFs without a text layer (ocrmypdf); it stays as written, without the preparation for Anton's search.</p>
 <p>Per object and derivative, Lotte keeps a state: missing, queued, ready, failed, with the number of attempts. After three failures Lotte gives up; <a href="commands/#lotte-health"><code>lotte:health</code></a> reports such derivatives as a warning. The API serves a finished derivative; one that is not there yet is queued and answered with 202. For a browser without a key there are short-lived signed URLs (default 15 minutes).</p>
@@ -5215,7 +5247,7 @@
 </tr>
 </tbody>
 </table>
-<p>A job with the same <code>Idempotency-Key</code> is not created twice, and a job that is over never runs again. Every job skips withdrawn objects, with the reason as their result. Operators create the same jobs with <a href="commands/#lotte-ocr"><code>lotte:ocr</code></a>, <a href="commands/#lotte-verify"><code>lotte:verify</code></a> and <a href="commands/#lotte-migrate-format"><code>lotte:migrate-format</code></a>; <a href="commands/#lotte-derive"><code>lotte:derive</code></a> makes derivatives directly.</p>
+<p>A job with the same <code>Idempotency-Key</code> is not created twice, and a job that is over never runs again. Every job skips withdrawn and returned objects, with the reason as their result. Operators create the same jobs with <a href="commands/#lotte-ocr"><code>lotte:ocr</code></a>, <a href="commands/#lotte-verify"><code>lotte:verify</code></a> and <a href="commands/#lotte-migrate-format"><code>lotte:migrate-format</code></a>; <a href="commands/#lotte-derive"><code>lotte:derive</code></a> makes derivatives directly.</p>
 <h2 id="aenderungsfeed">Change feed<a class="headerlink" href="#aenderungsfeed" title="Permanent link">&para;</a></h2>
 <p>What happens to objects, packages and jobs, Lotte writes into a change feed per tenant, in a running sequence. A client fetches the entries after its position with <code>GET /t/&lt;slug&gt;/changes?since=&lt;sequence&gt;</code> and keeps the last one itself; Lotte sends nothing of its own accord. There are entries for:</p>
 <table>
@@ -5243,6 +5275,14 @@
 <td>the object was withdrawn</td>
 </tr>
 <tr>
+<td><code>object.returned</code></td>
+<td>the client took the object back</td>
+</tr>
+<tr>
+<td><code>object.reactivated</code></td>
+<td>a returned object is active again</td>
+</tr>
+<tr>
 <td><code>object.purged</code></td>
 <td>an operator purged the content</td>
 </tr>
@@ -5265,13 +5305,17 @@
 </tbody>
 </table>
 <p>An entry is written in the same database transaction as the index change it reports: both are there or neither. The OCFL version is written before; if the transaction fails, the object is ahead of its index until <code>lotte:rebuild-index</code> brings the index up to date. Entries become visible in the order of their sequence number, so a client never skips one, and no entry is ever changed or deleted. <code>lotte:rebuild-index</code> writes no entries; where it changed the index it says so, and the clients resync those objects.</p>
+<h2 id="zurueckgeben">Return<a class="headerlink" href="#zurueckgeben" title="Permanent link">&para;</a></h2>
+<p>A client can take its files back, Anton with <a href="../admin/lotte-anbindung/#zurueckholen"><code>archive:move-from-lotte</code></a>. It fetches them and then names to Lotte the SHA-512 of every master the object ever held. If one is missing, nothing is returned. The object is then <strong>returned</strong>: a new version records state, time and client, and derivatives and text are removed. The content stays in the archive and can still be read.</p>
+<p>If the client delivers the file again with the same reference, the same object becomes active again and keeps its history. A withdrawn object cannot be revived this way.</p>
 <h2 id="zurueckziehen-und-loeschen">Withdrawal and purge<a class="headerlink" href="#zurueckziehen-und-loeschen" title="Permanent link">&para;</a></h2>
 <p>A client deletes nothing in Lotte; it withdraws. A <strong>withdrawn</strong> object gets a new version in which <code>metadata/object.json</code> records the state with reason, time and client, and an event records the withdrawal; its derivatives and text are removed. Afterwards the object, its files, derivatives, text and signed URLs answer 410 with the reason, and jobs skip it. The content stays in the archive, and <code>lotte:rebuild-index</code> restores the state from the folder.</p>
-<p>Only an operator may <strong>purge</strong> the content (data protection, a court order), on the command line with <a href="commands/#lotte-purge"><code>lotte:purge</code></a>: only a withdrawn object, with a reason and a person (<code>--operator</code> or a call through <code>sudo</code>), and without <code>--confirm</code> as a dry run that says what would go. The command removes the object's directory and its rows in the index, and records who purged it, when and why, in the database and as <code>object.purged</code> in the change feed; a purged object thus leaves a trace although its content is gone. Before the directory goes, the command leaves a <strong>tombstone</strong> in the storage root, <code>extensions/lotte-purges/&lt;uuid&gt;.json</code>: reference, time, reason, operator and the head, file name, size and digest of the last master, but neither content nor metadata copy. If it cannot be written, nothing is purged. So the folder alone, a backup or a copy, says what was purged, and <code>lotte:rebuild-index</code> never takes back an object with a tombstone: where an older copy brings its directory back, the command names it instead of indexing it; an index row from a database older than the purge is removed, also without <code>--prune</code>; a purge missing from the database is recorded again from the tombstone. That a purge also reaches copies 2 to 4 is the operation's business.</p>
-<div class="admonition warning">
-<p class="admonition-title">The rule for purging is not decided yet</p>
-<p>When purging a withdrawn object is allowed (time limits, approvals, who decides) is still open. <code>lotte:purge</code> currently checks only that the object is withdrawn.</p>
-</div>
+<p>Only an operator may <strong>purge</strong> the content (data protection, a court order), on the command line with <a href="commands/#lotte-purge"><code>lotte:purge</code></a>: only a withdrawn or returned object, with a reason and a person (<code>--operator</code> or a call through <code>sudo</code>), and without <code>--confirm</code> as a dry run that says what would go. The command removes the object's directory and its rows in the index, and records who purged it, when and why, in the database and as <code>object.purged</code> in the change feed; a purged object thus leaves a trace although its content is gone. Before the directory goes, the command leaves a <strong>tombstone</strong> in the storage root, <code>extensions/lotte-purges/&lt;uuid&gt;.json</code>: reference, time, reason, operator and the head, file name, size and digest of the last master, but neither content nor metadata copy. If it cannot be written, nothing is purged. So the folder alone, a backup or a copy, says what was purged, and <code>lotte:rebuild-index</code> never takes back an object with a tombstone: where an older copy brings its directory back, the command names it instead of indexing it; an index row from a database older than the purge is removed, also without <code>--prune</code>; a purge missing from the database is recorded again from the tombstone. That a purge also reaches copies 2 to 4 is the operation's business.</p>
+<p>The command checks when that is allowed:</p>
+<ul>
+<li><strong>Withdrawn:</strong> 30 days after the withdrawal at the earliest, on one of the grounds data protection (<code>data-protection</code>), court order (<code>court-order</code>), misdelivery (<code>misdelivery</code>) or expired retention period (<code>retention-expired</code>), and with written evidence (<code>--evidence</code>). Only for data protection and a court order does <code>--now</code> skip the wait. The archive decides.</li>
+<li><strong>Returned:</strong> on the ground <code>returned</code>, 30 days after the return at the earliest, and only if the client has confirmed its files within the last seven days. There is no <code>--now</code> here.</li>
+</ul>
 
 
 
