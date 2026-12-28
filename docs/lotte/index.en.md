@@ -52,7 +52,7 @@ Each media file becomes one OCFL object, with SHA-512 as its digest. Lotte assig
 | `data/<file>` | the master, as delivered or migrated |
 | `metadata/description.json` | the copy of the metadata the client sends along (for Anton: reference code, title, path in the archival arrangement, delivery, rights) |
 | `metadata/events.json` | the preservation events (PREMIS): checks at ingest, fixity, migration, withdrawal |
-| `metadata/object.json` | the client's reference and the state (active or withdrawn) |
+| `metadata/object.json` | the client's reference and the state (active, withdrawn or returned) |
 | `metadata/characteristics.json` | technical characteristics of PDF, text, audio and video |
 
 Each change is a new version: a migration, a new metadata copy, a fixity finding, the withdrawal. What was there before stays in the earlier version, bit for bit; a delivered file kept by a format rule is the first version, the result the second. Writes to one object happen one after another, into a new version directory that is moved into place only when complete. Because everything is in the object, it can be read, checked and restored without Lotte's database. Besides the OCFL library that writes, a second implementation (`ocfl-py`) checks every object: in the tests and, on request, across the holdings ([`lotte:verify --ocfl`](commands.md#lotte-verify)).
@@ -73,6 +73,8 @@ Every event names its type and, where there is one, the term in the [PREMIS voca
 | `metadata modification` | [metadata modification](http://id.loc.gov/vocabulary/preservation/eventType/mem) | new metadata copy |
 | `format consistency` | none | whether format, file name and declared MIME type agree |
 | `withdrawal` | none | withdrawal; the content stays, it is not yet a deaccession |
+| `return` | none | return to the client, which has confirmed the SHA-512 of every master; the content stays |
+| `reactivation` | none | the client delivers a returned object again; the same object is in use again |
 
 Events written before 29.11.2026 have no `type_uri`; OCFL does not rewrite them.
 
@@ -86,7 +88,7 @@ An ingest happens in two steps: Lotte accepts the files checked but provisionall
 
 Each step can be repeated without creating anything twice: a package with the same `Idempotency-Key` is not created twice, and a committed package answers a second `commit` as it did the first. The checks are the same as in Anton's own ingest ([Checks at every ingest](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); Lotte has taken them over. Operators ingest a folder with [`lotte:ingest`](commands.md#lotte-ingest).
 
-With each package the client names the **route** the files came by (`route`, default `upload`); the format policy goes by it. Two routes never refuse a file for an invalid format: `native_import` and `move`. On `move` Anton brings masters it already holds to Lotte ([Moving existing masters](../admin/lotte-anbindung.md#bestehende-master-umziehen)); there Lotte applies no format rule either. The file stays bit for bit as Anton had it, so that its checksum stays the same; identification and format validation still run and are recorded as events on the object.
+With each package the client names the **route** the files came by (`route`, default `upload`); the format policy goes by it. Two routes never refuse a file for an invalid format: `native_import` and `move`. On `move` Anton brings masters it already holds to Lotte ([Moving existing masters](../admin/lotte-anbindung.md#bestehende-master-umziehen)); there Lotte applies no format rule either. The file stays bit for bit as Anton had it, so that its checksum stays the same; identification and format validation still run and are recorded as events on the object. On this route a client may also bring earlier versions of a file (`version_of`); they become the earlier versions of the same object, the oldest first.
 
 ## Derivatives and text {#ableitungen}
 
@@ -105,7 +107,7 @@ Four kinds of jobs run over objects or over the objects of a committed package, 
 | `verify` | checks each file against the inventory (fixity), on request also the whole object with `ocfl-py`. A check adds no version; when and with what outcome an object was checked is kept in the index and in the job's result. Only a finding goes into the object, as a failed fixity event in a new version. |
 | `migrate` | applies one format policy rule to a working copy of the master and writes a new version only if the result passes the rule's verification, format validation and format identification; the earlier file stays in the version before. As a probe, the job only reports. |
 
-A job with the same `Idempotency-Key` is not created twice, and a job that is over never runs again. Every job skips withdrawn objects, with the reason as their result. Operators create the same jobs with [`lotte:ocr`](commands.md#lotte-ocr), [`lotte:verify`](commands.md#lotte-verify) and [`lotte:migrate-format`](commands.md#lotte-migrate-format); [`lotte:derive`](commands.md#lotte-derive) makes derivatives directly.
+A job with the same `Idempotency-Key` is not created twice, and a job that is over never runs again. Every job skips withdrawn and returned objects, with the reason as their result. Operators create the same jobs with [`lotte:ocr`](commands.md#lotte-ocr), [`lotte:verify`](commands.md#lotte-verify) and [`lotte:migrate-format`](commands.md#lotte-migrate-format); [`lotte:derive`](commands.md#lotte-derive) makes derivatives directly.
 
 ## Change feed {#aenderungsfeed}
 
@@ -117,6 +119,8 @@ What happens to objects, packages and jobs, Lotte writes into a change feed per 
 | `object.version_added` | a new version by migration, normalisation or a fixity finding |
 | `object.metadata_updated` | a new metadata copy |
 | `object.withdrawn` | the object was withdrawn |
+| `object.returned` | the client took the object back |
+| `object.reactivated` | a returned object is active again |
 | `object.purged` | an operator purged the content |
 | `derivative.ready` / `text.ready` | a derivative or the text is ready |
 | `derivative.failed` | every failure, with the number of attempts and whether Lotte gives up |
@@ -125,11 +129,19 @@ What happens to objects, packages and jobs, Lotte writes into a change feed per 
 
 An entry is written in the same database transaction as the index change it reports: both are there or neither. The OCFL version is written before; if the transaction fails, the object is ahead of its index until `lotte:rebuild-index` brings the index up to date. Entries become visible in the order of their sequence number, so a client never skips one, and no entry is ever changed or deleted. `lotte:rebuild-index` writes no entries; where it changed the index it says so, and the clients resync those objects.
 
+## Return {#zurueckgeben}
+
+A client can take its files back, Anton with [`archive:move-from-lotte`](../admin/lotte-anbindung.md#zurueckholen). It fetches them and then names to Lotte the SHA-512 of every master the object ever held. If one is missing, nothing is returned. The object is then **returned**: a new version records state, time and client, and derivatives and text are removed. The content stays in the archive and can still be read.
+
+If the client delivers the file again with the same reference, the same object becomes active again and keeps its history. A withdrawn object cannot be revived this way.
+
 ## Withdrawal and purge {#zurueckziehen-und-loeschen}
 
 A client deletes nothing in Lotte; it withdraws. A **withdrawn** object gets a new version in which `metadata/object.json` records the state with reason, time and client, and an event records the withdrawal; its derivatives and text are removed. Afterwards the object, its files, derivatives, text and signed URLs answer 410 with the reason, and jobs skip it. The content stays in the archive, and `lotte:rebuild-index` restores the state from the folder.
 
-Only an operator may **purge** the content (data protection, a court order), on the command line with [`lotte:purge`](commands.md#lotte-purge): only a withdrawn object, with a reason and a person (`--operator` or a call through `sudo`), and without `--confirm` as a dry run that says what would go. The command removes the object's directory and its rows in the index, and records who purged it, when and why, in the database and as `object.purged` in the change feed; a purged object thus leaves a trace although its content is gone. Before the directory goes, the command leaves a **tombstone** in the storage root, `extensions/lotte-purges/<uuid>.json`: reference, time, reason, operator and the head, file name, size and digest of the last master, but neither content nor metadata copy. If it cannot be written, nothing is purged. So the folder alone, a backup or a copy, says what was purged, and `lotte:rebuild-index` never takes back an object with a tombstone: where an older copy brings its directory back, the command names it instead of indexing it; an index row from a database older than the purge is removed, also without `--prune`; a purge missing from the database is recorded again from the tombstone. That a purge also reaches copies 2 to 4 is the operation's business.
+Only an operator may **purge** the content (data protection, a court order), on the command line with [`lotte:purge`](commands.md#lotte-purge): only a withdrawn or returned object, with a reason and a person (`--operator` or a call through `sudo`), and without `--confirm` as a dry run that says what would go. The command removes the object's directory and its rows in the index, and records who purged it, when and why, in the database and as `object.purged` in the change feed; a purged object thus leaves a trace although its content is gone. Before the directory goes, the command leaves a **tombstone** in the storage root, `extensions/lotte-purges/<uuid>.json`: reference, time, reason, operator and the head, file name, size and digest of the last master, but neither content nor metadata copy. If it cannot be written, nothing is purged. So the folder alone, a backup or a copy, says what was purged, and `lotte:rebuild-index` never takes back an object with a tombstone: where an older copy brings its directory back, the command names it instead of indexing it; an index row from a database older than the purge is removed, also without `--prune`; a purge missing from the database is recorded again from the tombstone. That a purge also reaches copies 2 to 4 is the operation's business.
 
-!!! warning "The rule for purging is not decided yet"
-    When purging a withdrawn object is allowed (time limits, approvals, who decides) is still open. `lotte:purge` currently checks only that the object is withdrawn.
+The command checks when that is allowed:
+
+- **Withdrawn:** 30 days after the withdrawal at the earliest, on one of the grounds data protection (`data-protection`), court order (`court-order`), misdelivery (`misdelivery`) or expired retention period (`retention-expired`), and with written evidence (`--evidence`). Only for data protection and a court order does `--now` skip the wait. The archive decides.
+- **Returned:** on the ground `returned`, 30 days after the return at the earliest, and only if the client has confirmed its files within the last seven days. There is no `--now` here.

@@ -85,7 +85,7 @@ Ein Client ist ein System, das Lotte über die API nutzt, für Anton ein Client 
 | `ingest` | Pakete beschreiben, hochladen, prüfen, abschliessen und verwerfen |
 | `jobs` | Aufträge anlegen und ansehen |
 | `metadata` | einem Objekt eine neue Metadaten-Kopie geben |
-| `withdraw` | ein Objekt zurückziehen |
+| `withdraw` | ein Objekt zurückziehen oder zurücknehmen |
 
 [`lotte:client:create`](commands.md#lotte-client-create) legt den Client an und zeigt den Schlüssel einmal; Lotte speichert ihn nur als Hash. [`lotte:client:revoke`](commands.md#lotte-client-revoke) widerruft alle Schlüssel eines Clients. Ob ein Schlüssel funktioniert, zeigt `GET /t/<slug>/whoami`.
 
