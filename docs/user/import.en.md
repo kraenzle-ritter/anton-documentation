@@ -205,13 +205,13 @@ The date columns take a year, a month or a day: `1900`, `1900-03`, `1900-03-12`,
 
 #### Actors (e.g. creation_actors)
 
-An actor is found by name, id or an authority identifier with a prefix, in lower case with a colon and no space: `gnd:118519522`. Life dates in brackets are possible but not needed; round brackets must not be used for anything else. Several actors are separated by the archive's separator (default `::` or `;`):
+An actor is found by name, id or an authority identifier with a prefix, in lower case with a colon and no space: `gnd:118519522`. A colon in the name itself is allowed. Life dates in brackets are possible but not needed; round brackets must not be used for anything else. Several actors are separated by the archive's separator (default `::` or `;`):
 
 ```
 Müller, Martina (1934-1977) :: Legal department
 ```
 
-Whether an unknown actor is created depends on the import setting `create-actors`: on (the default in the browser), it is created, with a GND identifier from the GND's data; off, the check reports it as an error. From the command line it is created only with `--create-actors`.
+Whether an unknown actor is created depends on the import setting `create-actors`: on (the default in the browser), it is created, with a GND identifier from the GND's data; off, the check reports it as an error. The check always reports unknown ids and other identifiers, since nothing can be created from them; the same goes for places. From the command line it is created only with `--create-actors`.
 
 #### Places (e.g. creation_place)
 

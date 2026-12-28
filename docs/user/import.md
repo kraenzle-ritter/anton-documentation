@@ -205,13 +205,13 @@ Die Datumsspalten nehmen ein Jahr, einen Monat oder einen Tag an: `1900`, `1900-
 
 #### Akteur:innen (z.B. creation_actors)
 
-Eine Akteur:in wird über ihren Namen, ihre ID oder eine Normdaten-Kennung mit Präfix gefunden, kleingeschrieben und mit Doppelpunkt ohne Leerzeichen: `gnd:118519522`. Die Lebensdaten in Klammern sind möglich, aber nicht nötig; runde Klammern dürfen nicht für anderes stehen. Mehrere Akteur:innen werden mit dem Trennzeichen des Archivs getrennt (Vorgabe `::` oder `;`):
+Eine Akteur:in wird über ihren Namen, ihre ID oder eine Normdaten-Kennung mit Präfix gefunden, kleingeschrieben und mit Doppelpunkt ohne Leerzeichen: `gnd:118519522`. Ein Doppelpunkt im Namen selbst ist erlaubt. Die Lebensdaten in Klammern sind möglich, aber nicht nötig; runde Klammern dürfen nicht für anderes stehen. Mehrere Akteur:innen werden mit dem Trennzeichen des Archivs getrennt (Vorgabe `::` oder `;`):
 
 ```
 Müller, Martina (1934-1977) :: Rechtsabteilung
 ```
 
-Ob eine unbekannte Akteur:in neu angelegt wird, entscheidet die Import-Einstellung `create-actors`: an (Vorgabe im Browser), wird sie angelegt, bei einer GND-Kennung mit den Angaben der GND; aus, meldet die Prüfung sie als Fehler. Über die Kommandozeile wird nur mit `--create-actors` angelegt.
+Ob eine unbekannte Akteur:in neu angelegt wird, entscheidet die Import-Einstellung `create-actors`: an (Vorgabe im Browser), wird sie angelegt, bei einer GND-Kennung mit den Angaben der GND; aus, meldet die Prüfung sie als Fehler. Unbekannte IDs und andere Kennungen meldet die Prüfung in jedem Fall, denn daraus lässt sich nichts anlegen; das gilt auch für Orte. Über die Kommandozeile wird nur mit `--create-actors` angelegt.
 
 #### Orte (z.B. creation_place)
 

@@ -86,22 +86,69 @@ For each medium:
 3. After the commit Anton compares the checksum Lotte reports with its own. If they differ, Anton withdraws the object in Lotte, the medium stays local and counts as a deviation.
 4. Only then is the medium «in the digital archive», and the holdings log records the move. With `--delete-local` Anton then deletes the local master; without the option it stays, but is no longer read.
 
-Every run writes a protocol, one JSON line per medium, preceded by tenant, Lotte URL, person and selection, followed by the counts: moved, already in Lotte, skipped, failed and the deviations. It goes to the tenant's log folder (`lotte-move-<slug>-<time>.jsonl`), or elsewhere with `--report=<file>`. If a medium fails, the command ends with exit code 1; a second run leaves out the media already moved.
+[Kept versions](preservation.md#behaltene-originale) (`original/`) go along with their master and become earlier versions of the same object. Anton checks each against its own checksum; if one does not match or is missing, the whole medium stays on the Anton server.
+
+Every run writes a protocol, one JSON line per medium, preceded by tenant, Lotte URL, person and selection, followed by the counts: moved, already in Lotte, skipped, failed and the deviations. It goes to the tenant's log folder (`lotte-move-<slug>-<time>.jsonl`), or elsewhere with `--report=<file>`. If a medium fails, the command ends with exit code 1; a second run leaves out the media already moved. It also completes what an interrupted run left open on a medium.
 
 | Option | Meaning |
 |---|---|
 | `--dry-run` | only count, send nothing |
 | `--ids=` | only these media |
 | `--limit=` | at most this many media in this run |
-| `--delete-local` | delete the local master once Lotte holds it with an equal checksum |
+| `--delete-local` | delete the local master and its kept versions once Lotte holds them with equal checksums |
 | `--wait=` | seconds Anton waits per medium for Lotte's check (default 3600) |
 | `--report=` | path of the protocol |
 
 !!! warning "Not yet for every tenant"
-    The command skips media with kept versions (`original/`) and names them in the protocol: how those versions are kept in Lotte is not decided yet. A tenant connected to DIMAG or S3 cannot move yet; the command refuses.
+    A tenant connected to DIMAG or S3 cannot move yet; the command refuses.
 
 !!! tip "First without `--delete-local`"
-    A first move runs without `--delete-local`. The local masters can be deleted later, once Lotte has run for a while without findings.
+    A first move runs without `--delete-local`. Once Lotte has run for a while without findings, [`archive:delete-local-masters`](#lokale-master-loeschen) deletes the local masters.
+
+## Deleting local masters after the move {#lokale-master-loeschen}
+
+After a move without `--delete-local` the masters lie in both places. `archive:delete-local-masters` deletes the files on the Anton server:
+
+```bash
+php artisan archive:delete-local-masters --env=<slug> --limit=100
+php artisan archive:delete-local-masters --env=<slug> --write
+```
+
+For each medium in Lotte that still has files on the Anton server:
+
+1. Anton fetches the master and every kept version from Lotte and compares the SHA-512 with the local file. If Lotte has changed the master to another format since, the local file is an earlier version there and is compared with that one.
+2. If all of them match, Anton deletes the local files and records an event for each. If one differs, all files of the medium stay, and it counts as a **deviation**.
+
+Without `--write` the command makes the same checks and deletes nothing. Access copies stay in any case. Since every file is transferred from Lotte once, large holdings take their time; `--limit` does it in parts. The protocol lies beside the one of the move (`lotte-local-masters-<slug>-<time>.jsonl`), and `--ids` and `--report` work as they do there.
+
+!!! warning "Afterwards there is no master on the Anton server"
+    Before the run with `--write`, the [backup of Lotte](../lotte/operation.md#sicherung) must be in place. A deleted master comes back only from Lotte.
+
+## Back to the Anton server {#zurueckholen}
+
+`archive:move-from-lotte` takes masters back from Lotte to the Anton server, single ones or all:
+
+```bash
+php artisan archive:move-from-lotte --env=<slug> --dry-run
+php artisan archive:move-from-lotte --env=<slug> --ids=12,13
+php artisan archive:move-from-lotte --env=<slug>
+```
+
+If the whole tenant is to come back, set `digital_archive` to `local` first, so that no new files go to Lotte. For each medium:
+
+1. Anton fetches the earlier versions and the master and compares each file with the SHA-512 in Lotte, the master also with its own. Earlier versions become kept versions, including those Lotte made in a migration.
+2. Only when all files lie on the Anton server is the medium local again, and the holdings log records the return. Until then it stays in Lotte.
+3. Last, Anton names to Lotte the SHA-512 of every file taken over. The object is **returned** there. If Lotte cannot be reached at that moment, the next run catches up on this step.
+
+An interrupted run can be repeated; it goes on where the last one stopped. `--limit` and `--report` work as for the move, and the protocol is called `lotte-return-<slug>-<time>.jsonl`.
+
+Lotte keeps a returned object. If the medium moves again later, the same object becomes active again, with its whole history. If its content is to be purged in Lotte, that is possible 30 days after the return at the earliest, and only if Anton has confirmed its files within the last seven days:
+
+```bash
+php artisan archive:move-from-lotte --env=<slug> --confirm
+```
+
+The command reads the returned files once more and names their SHA-512 to Lotte. An operator can then purge the object with [`lotte:purge --ground=returned`](../lotte/index.md#zurueckziehen-und-loeschen).
 
 ## Setup {#einrichtung}
 
@@ -131,7 +178,7 @@ Operations set up the connection, per tenant:
 5. Send the format list to Lotte: `php artisan archive:push-format-scope --env=<slug>`.
 6. Check with `anton:doctor --archive`.
 
-Lotte and a cloud connection (`cloud` = `inge` or `s3`) exclude each other: with both set, Anton refuses every new file rather than putting it in the wrong place. When `digital_archive` goes back to `local`, new files go to the Anton server again; the media in Lotte stay there, and `archive:pull-changes` keeps following them.
+Lotte and a cloud connection (`cloud` = `inge` or `s3`) exclude each other: with both set, Anton refuses every new file rather than putting it in the wrong place. When `digital_archive` goes back to `local`, new files go to the Anton server again; the media in Lotte stay there until they are [taken back](#zurueckholen), and `archive:pull-changes` keeps following them.
 
 ## Checking {#pruefen}
 

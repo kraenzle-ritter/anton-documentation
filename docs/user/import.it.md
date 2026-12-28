@@ -208,13 +208,13 @@ Le colonne di data accettano un anno, un mese o un giorno: `1900`, `1900-03`, `1
 
 #### Attori e attrici (ad es. creation_actors)
 
-Un attore o un'attrice viene trovato tramite nome, ID o un identificatore d'autorità con prefisso, in minuscolo con due punti senza spazio: `gnd:118519522`. Le date di esistenza tra parentesi sono possibili ma non necessarie; le parentesi tonde non vanno usate per altro. Più attori e attrici si separano con il separatore dell'archivio (predefinito `::` o `;`):
+Un attore o un'attrice viene trovato tramite nome, ID o un identificatore d'autorità con prefisso, in minuscolo con due punti senza spazio: `gnd:118519522`. I due punti nel nome stesso sono ammessi. Le date di esistenza tra parentesi sono possibili ma non necessarie; le parentesi tonde non vanno usate per altro. Più attori e attrici si separano con il separatore dell'archivio (predefinito `::` o `;`):
 
 ```
 Müller, Martina (1934-1977) :: Servizio giuridico
 ```
 
-Se uno sconosciuto viene creato dipende dall'impostazione d'importazione `create-actors`: attiva (predefinita nel browser), viene creato, con un identificatore GND a partire dai dati della GND; disattiva, il controllo lo segnala come errore. Dalla riga di comando viene creato solo con `--create-actors`.
+Se uno sconosciuto viene creato dipende dall'impostazione d'importazione `create-actors`: attiva (predefinita nel browser), viene creato, con un identificatore GND a partire dai dati della GND; disattiva, il controllo lo segnala come errore. Il controllo segnala sempre gli ID e gli altri identificatori sconosciuti, perché da essi non si può creare nulla; lo stesso vale per i luoghi. Dalla riga di comando viene creato solo con `--create-actors`.
 
 #### Luoghi (ad es. creation_place)
 

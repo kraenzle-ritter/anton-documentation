@@ -88,22 +88,69 @@ Für jedes Medium:
 3. Nach dem Abschluss vergleicht Anton die Prüfsumme, die Lotte nennt, mit seiner eigenen. Weichen sie ab, zieht Anton das Objekt in Lotte zurück, das Medium bleibt lokal und zählt als Abweichung.
 4. Erst dann gilt das Medium als «Im Digitalen Archiv», und das Bestandsprotokoll hält den Umzug fest. Mit `--delete-local` löscht Anton danach den lokalen Master; ohne die Option bleibt er liegen, wird aber nicht mehr gelesen.
 
-Jeder Lauf schreibt ein Protokoll, eine JSON-Zeile je Medium, davor Mandant, Lotte-Adresse, Person und Auswahl, am Ende die Zahlen: umgezogen, schon in Lotte, ausgelassen, fehlgeschlagen und die Abweichungen. Es liegt im Protokollordner des Mandanten (`lotte-move-<slug>-<zeit>.jsonl`), mit `--report=<datei>` anderswo. Schlägt ein Medium fehl, endet der Befehl mit Rückgabewert 1; ein zweiter Lauf lässt die schon umgezogenen Medien aus.
+[Behaltene Fassungen](preservation.md#behaltene-originale) (`original/`) gehen mit ihrem Master mit und werden frühere Versionen desselben Objekts. Anton prüft jede gegen ihre eigene Prüfsumme; stimmt eine nicht oder fehlt sie, bleibt das ganze Medium auf dem Anton-Server.
+
+Jeder Lauf schreibt ein Protokoll, eine JSON-Zeile je Medium, davor Mandant, Lotte-Adresse, Person und Auswahl, am Ende die Zahlen: umgezogen, schon in Lotte, ausgelassen, fehlgeschlagen und die Abweichungen. Es liegt im Protokollordner des Mandanten (`lotte-move-<slug>-<zeit>.jsonl`), mit `--report=<datei>` anderswo. Schlägt ein Medium fehl, endet der Befehl mit Rückgabewert 1; ein zweiter Lauf lässt die schon umgezogenen Medien aus. Er schliesst auch ab, was ein abgebrochener Lauf bei einem Medium offen liess.
 
 | Option | Bedeutung |
 |---|---|
 | `--dry-run` | nur zählen, nichts senden |
 | `--ids=` | nur diese Medien |
 | `--limit=` | höchstens so viele Medien in diesem Lauf |
-| `--delete-local` | den lokalen Master löschen, sobald Lotte ihn mit gleicher Prüfsumme hält |
+| `--delete-local` | den lokalen Master und seine behaltenen Fassungen löschen, sobald Lotte sie mit gleicher Prüfsumme hält |
 | `--wait=` | Sekunden, die Anton je Medium auf die Prüfung in Lotte wartet (Vorgabe 3600) |
 | `--report=` | Pfad des Protokolls |
 
 !!! warning "Noch nicht für alle Mandanten"
-    Medien mit behaltenen Fassungen (`original/`) lässt der Befehl aus und nennt sie im Protokoll: Wie diese Fassungen in Lotte abgelegt werden, ist noch nicht entschieden. Ein Mandant mit DIMAG- oder S3-Anbindung kann noch nicht umziehen; der Befehl lehnt ab.
+    Ein Mandant mit DIMAG- oder S3-Anbindung kann noch nicht umziehen; der Befehl lehnt ab.
 
 !!! tip "Erst ohne `--delete-local`"
-    Ein erster Umzug läuft ohne `--delete-local`. Die lokalen Master lassen sich später löschen, wenn Lotte eine Weile ohne Befund gelaufen ist.
+    Ein erster Umzug läuft ohne `--delete-local`. Ist Lotte eine Weile ohne Befund gelaufen, löscht [`archive:delete-local-masters`](#lokale-master-loeschen) die lokalen Master.
+
+## Lokale Master nach dem Umzug löschen {#lokale-master-loeschen}
+
+Nach einem Umzug ohne `--delete-local` liegen die Master an beiden Orten. `archive:delete-local-masters` löscht die Dateien auf dem Anton-Server:
+
+```bash
+php artisan archive:delete-local-masters --env=<slug> --limit=100
+php artisan archive:delete-local-masters --env=<slug> --write
+```
+
+Für jedes Medium in Lotte, von dem auf dem Anton-Server noch Dateien liegen:
+
+1. Anton holt den Master und jede behaltene Fassung aus Lotte und vergleicht die SHA-512 mit der lokalen Datei. Hat Lotte den Master inzwischen in ein anderes Format gebracht, ist die lokale Datei dort eine frühere Version und wird mit dieser verglichen.
+2. Stimmen alle überein, löscht Anton die lokalen Dateien und hält das bei jeder als Ereignis fest. Weicht eine ab, bleiben alle Dateien des Mediums liegen, und es zählt als **Abweichung**.
+
+Ohne `--write` prüft der Befehl genau gleich und löscht nichts. Nutzungskopien bleiben in jedem Fall. Weil jede Datei einmal aus Lotte übertragen wird, dauert ein grosser Bestand entsprechend lange; mit `--limit` geht es in Teilen. Das Protokoll liegt neben dem des Umzugs (`lotte-local-masters-<slug>-<zeit>.jsonl`), `--ids` und `--report` gelten wie dort.
+
+!!! warning "Danach gibt es auf dem Anton-Server keinen Master mehr"
+    Vor dem Lauf mit `--write` muss die [Sicherung von Lotte](../lotte/operation.md#sicherung) eingerichtet sein. Zurück kommt ein gelöschter Master nur noch aus Lotte.
+
+## Zurück auf den Anton-Server {#zurueckholen}
+
+`archive:move-from-lotte` holt Master aus Lotte auf den Anton-Server zurück, einzelne oder alle:
+
+```bash
+php artisan archive:move-from-lotte --env=<slug> --dry-run
+php artisan archive:move-from-lotte --env=<slug> --ids=12,13
+php artisan archive:move-from-lotte --env=<slug>
+```
+
+Soll der ganze Mandant zurück, kommt zuerst `digital_archive` auf `local`, damit keine neuen Dateien mehr nach Lotte gehen. Für jedes Medium:
+
+1. Anton holt die früheren Versionen und den Master und vergleicht jede Datei mit der SHA-512 in Lotte, den Master auch mit der eigenen. Frühere Versionen werden behaltene Fassungen, auch solche, die Lotte bei einer Migration angelegt hat.
+2. Erst wenn alle Dateien auf dem Anton-Server liegen, gilt das Medium wieder als lokal, und das Bestandsprotokoll hält die Rückkehr fest. Vorher bleibt es in Lotte.
+3. Zuletzt nennt Anton Lotte die SHA-512 jeder übernommenen Datei. Das Objekt gilt dort als **zurückgegeben**. Ist Lotte in diesem Moment nicht erreichbar, holt der nächste Lauf diesen Schritt nach.
+
+Ein abgebrochener Lauf lässt sich wiederholen; er macht dort weiter, wo der letzte aufhörte. `--limit` und `--report` gelten wie beim Umzug, das Protokoll heisst `lotte-return-<slug>-<zeit>.jsonl`.
+
+Lotte behält ein zurückgegebenes Objekt. Zieht das Medium später wieder um, wird dasselbe Objekt wieder aktiv, mit seiner ganzen Geschichte. Soll der Inhalt in Lotte gelöscht werden, geht das frühestens 30 Tage nach der Rückgabe und nur, wenn Anton seine Dateien in den letzten sieben Tagen bestätigt hat:
+
+```bash
+php artisan archive:move-from-lotte --env=<slug> --confirm
+```
+
+Der Befehl liest die zurückgeholten Dateien noch einmal und nennt Lotte ihre SHA-512. Danach kann ein Operator das Objekt mit [`lotte:purge --ground=returned`](../lotte/index.md#zurueckziehen-und-loeschen) löschen.
 
 ## Einrichtung {#einrichtung}
 
@@ -133,7 +180,7 @@ Die Anbindung richtet der Betrieb ein, je Mandant:
 5. Die Formatliste an Lotte schicken: `php artisan archive:push-format-scope --env=<slug>`.
 6. Mit `anton:doctor --archive` prüfen.
 
-Lotte und eine Cloud-Anbindung (`cloud` = `inge` oder `s3`) schliessen sich aus: Ist beides gesetzt, lehnt Anton jede neue Datei ab, statt sie an den falschen Ort zu legen. Wird `digital_archive` auf `local` zurückgestellt, gehen neue Dateien wieder auf den Anton-Server; die Medien in Lotte bleiben dort, und `archive:pull-changes` folgt ihnen weiter.
+Lotte und eine Cloud-Anbindung (`cloud` = `inge` oder `s3`) schliessen sich aus: Ist beides gesetzt, lehnt Anton jede neue Datei ab, statt sie an den falschen Ort zu legen. Wird `digital_archive` auf `local` zurückgestellt, gehen neue Dateien wieder auf den Anton-Server; die Medien in Lotte bleiben dort, bis sie [zurückgeholt](#zurueckholen) werden, und `archive:pull-changes` folgt ihnen weiter.
 
 ## Prüfen {#pruefen}
 
