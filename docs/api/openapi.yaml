@@ -46,7 +46,9 @@ tags:
   - name: ai-cataloging
     description: AI-cataloging control plane (consumed by external producers, e.g. agate)
   - name: format-policy
-    description: Format rules applied before ingest (consumed by agate)
+    description: Format list and format rules of the archive (consumed by agate and other tools)
+  - name: preservation
+    description: Preservation mandate and strategy
   - name: contract
     description: Contract data the archive keeps itself (consumed by anton-ansible and kr-facturas)
   - name: system
@@ -1129,6 +1131,159 @@ paths:
                 policy_version: v0.4.0
         401:
           description: invalid token
+
+  /format-list:
+    get:
+      tags:
+        - format-policy
+      summary: The archive's format list
+      description: >
+        Which formats the archive prefers, accepts and does not accept
+        (anton#957). `list` is the file the page «Formatliste» exports,
+        valid against `/schemata/format-list-1.0.schema.json`. `source` is
+        `own` for a list the archive saved itself, `default` for Anton's.
+        A PRONOM id may stand in several entries; `levels` holds the one level
+        that counts for each. `outside_list` says what becomes of a file
+        outside the list: `mode` `refuse` or `warn`, and whether a file that
+        could not be identified is refused too. Tenant resolution is implicit
+        from the hit domain + token. Guests read it where the archive's API is
+        public.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              example:
+                api_version: '1.0'
+                source: own
+                outside_list:
+                  mode: refuse
+                  refuse_unidentified: false
+                levels:
+                  fmt/136: accepted
+                list:
+                  version: '1.0'
+                  entries:
+                    - key: odt
+                      name: ODT
+                      category: text
+                      level: accepted
+                      puids: [fmt/136]
+        401:
+          description: invalid token
+
+  /format-policy:
+    get:
+      tags:
+        - format-policy
+      summary: What the format rules do and which hold for this archive
+      description: >
+        Every rule of `kraenzle-ritter/format-policy` (anton#957), retired ones
+        included, since events name them. A file matches when any one of
+        `pronom_ids`, `mime_types` or `extensions` does; a rule leaves a file
+        alone when one entry of `unless` holds. `target_pronom_ids` is empty
+        when the file keeps its format. `original` says what becomes of the
+        delivered file. Go by `at_ingest.in_force`, not by `phase`: a rule may
+        apply to files already kept only (`on_holdings`), whatever its phase.
+        `routes` narrows it further: `except` lists ways in the rule leaves
+        alone, such as `sip_ech` and `sip_agate`; `only`, where set, lists the
+        only ones it holds for.
+        `invalid_files` is `warn` or `reject`. The answer describes the rules;
+        a tool that prepares deliveries runs the rules of its own package.
+        `/format-policy/switches` stays as it is. Guests read this where the
+        archive's API is public.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              example:
+                api_version: '1.0'
+                policy_version: v0.5.0
+                invalid_files: warn
+                rules:
+                  - key: pdfx_pdfa2b
+                    label: {en: 'PDF/X to PDF/A-2b, content unchanged'}
+                    description: {en: 'A PDF/X becomes PDF/A-2b.'}
+                    phase: preingest
+                    matches: {pronom_ids: [fmt/148, fmt/157, fmt/158], mime_types: [], extensions: []}
+                    unless: [{encrypted: true}]
+                    routes: {only: [migration], except: []}
+                    target_pronom_ids: [fmt/477]
+                    original: keep_original
+                    only_if_smaller: false
+                    at_ingest: {applies: false, in_force: false}
+                    on_holdings: {applies: true}
+                    enabled_by_default: false
+                    override: null
+                    retired: false
+                    replaced_by: null
+        401:
+          description: invalid token
+
+  /preservation-strategy:
+    get:
+      tags:
+        - preservation
+      summary: The preservation mandate in force and its strategy
+      description: >
+        `mandate` is null while no mandate is in force; one that waits for its
+        confirmation does not count. `strategy` is null when the mandate has
+        no machine-readable strategy. The document may name closed holdings,
+        so this takes the token of an admin account or one made by
+        `preservation:read-token` (anton#957). Guests never read it.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              example:
+                api_version: '1.0'
+                mandate:
+                  status: active
+                  variant: kr
+                  active_from: '2026-11-03T14:00:00+01:00'
+                  strategy:
+                    version: '3'
+                    issued: '2026-12-01'
+                    sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+                    url: https://archiv.example.org/api/preservation-strategy/document
+        401:
+          description: invalid token
+        403:
+          description: the token's account is no admin
+
+  /preservation-strategy/document:
+    get:
+      tags:
+        - preservation
+      summary: The strategy document as it was confirmed
+      description: >
+        The JSON document byte for byte, so that its SHA-256 can be checked;
+        the hash is also in the header `X-Content-SHA256`. Same rights as
+        `/preservation-strategy`.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: OK
+          headers:
+            X-Content-SHA256:
+              description: SHA-256 of the body
+              schema:
+                type: string
+        401:
+          description: invalid token
+        403:
+          description: the token's account is no admin
+        404:
+          description: no strategy is in force
 
   /billing-address:
     get:

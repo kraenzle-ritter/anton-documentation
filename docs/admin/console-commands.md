@@ -247,6 +247,8 @@ die Regeln auch in der Oberfläche, unter
 Umschalten, hier wie in der Oberfläche, eine neue Fassung des
 [Strategiedokuments](preservation-mandate.md#strategiedokument), ohne neue Bestätigung.
 
+**`format-policy:list --json`** gibt zu jeder Regel aus, worauf sie wirkt, was dabei entsteht und ob sie beim Einliefern gilt. **`format-list:show`**{#format-listshow} zeigt die [Formatliste](formatliste.md) des Archivs. **`preservation:strategy`**{#preservationstrategy} zeigt den geltenden [Erhaltungsauftrag](preservation-mandate.md) mit seiner Strategie; `--output=<datei>` schreibt das Dokument unverändert in eine Datei. Mit `--json` antworten alle drei wie die [API](../api/index.md).
+
 **`media:migrate`**{#mediamigrate} wendet eine dieser Regeln auf Medien an, die
 schon in Anton liegen — etwa TIFF-Master, die vor der Regel als LZW eingeliefert
 wurden. Die Regel gilt dabei unabhängig davon, ob sie für neue Dateien
@@ -745,6 +747,12 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `contract:read-token` | Create an API token that reads only the billing address and the usage statements. |
 | `contract:usage-statement` | Write the monthly usage statement for the invoice: storage, media, accounts, AI cost, booked i… |
 
+### format-list: (1)
+
+| Befehl | Beschreibung |
+|---|---|
+| `format-list:show` | Show the format list in force: which formats this archive prefers, accepts and does not accept |
+
 ### format-policy: (3)
 
 | Befehl | Beschreibung |
@@ -804,6 +812,13 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `notification:digest` | Summarise the quiet release reports into one announcement. |
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
+
+### preservation: (2)
+
+| Befehl | Beschreibung |
+|---|---|
+| `preservation:read-token` | Create an API token that reads only the preservation strategy. |
+| `preservation:strategy` | Show the preservation mandate in force and its strategy, or write the strategy to a file |
 
 ### record: (4)
 
