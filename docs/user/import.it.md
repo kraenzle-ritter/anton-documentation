@@ -28,7 +28,7 @@ Così, prima dell'importazione, si può vedere se il SIP è sensato, se il vocab
 
 ### Avanzamento in tempo reale
 
-Tutte le importazioni vengono eseguite **in modo asincrono in background**. Dopo il clic su «Importa» si arriva su una pagina di avanzamento che aggiorna lo stato corrente ogni pochi secondi: fase (backup della banca dati, lettura, controllo, creazione delle schede, ripresa dei file media, fine), righe elaborate e, alla fine, un link all'**esecuzione nel protocollo delle importazioni**.
+Tutte le importazioni vengono eseguite **in modo asincrono in background**. Dopo il clic su «Importa» si arriva su una pagina di avanzamento che aggiorna lo stato corrente ogni pochi secondi: fase (lettura, controllo, backup della banca dati, creazione delle schede, ripresa dei file media, fine), righe elaborate e, alla fine, un link all'**esecuzione nel protocollo delle importazioni**.
 
 Ciò vale per tutte le vie — Excel, SIP, directory e finalizzazione della casella d'entrata.
 
@@ -74,6 +74,10 @@ L'importazione di tabelle è un percorso in cinque passi; la barra dei passi in 
 5. **Importare.** Superata la verifica, «Importa» avvia l'esecuzione in background.
 
 **Scartare** elimina la tabella con la sua cartella dei media, come anche l'eliminazione nell'elenco. Dopo un'esecuzione riuscita i media sono in Anton; una cartella dei media vuota viene eliminata, i file non nominati da nessuna riga restano.
+
+**Se un'importazione fallisce.** Anton ritira le schede ed elimina i media già acquisiti durante questa esecuzione. I file si trovano ancora nella cartella dei media della tabella: Anton li rimuove da lì solo quando l'intera importazione è conclusa. Dopo la correzione la tabella può essere importata senza caricarli di nuovo.
+
+**Spazio su disco.** Durante l'importazione i media di una tabella si trovano in doppio sul server. Se lo spazio non basta, Anton si ferma prima del primo file e indica lo spazio necessario e quello libero. In tal caso importare la tabella in più parti o liberare spazio.
 
 Solo «Modificare schede esistenti» modifica unità esistenti, mai una nuova importazione: la verifica rifiuta una riga con un `id` esistente.
 
@@ -339,7 +343,7 @@ Lo stesso file può essere caricato più volte come aggiornamento; il blocco dei
 
 Dopo l'avvio la pagina di avanzamento mostra l'aggiornamento come **«aggiornamento dati»** (non come importazione) e riferisce alla fine quante schede sono state *aggiornate*.
 
-**Backup automatico.** Prima che un aggiornamento scriva anche una sola riga, Anton crea un dump della banca dati (lo stesso backup di `anton:backup`, depositato sotto `db_backup/`). Il passaggio compare nella visualizzazione dell'avanzamento come fase *backup*; il nome del file del dump è annotato sull'esecuzione. Se il backup non può essere creato, **l'aggiornamento si interrompe** e non viene modificato nulla. Il backup viene imposto anche quando per il mandante è altrimenti impostato `no-backup` — quell'opzione è pensata per *creazioni* di massa rapide, dove il ritorno è banale.
+**Backup automatico.** Prima che un aggiornamento scriva anche una sola riga, Anton crea un dump della banca dati (lo stesso backup di `anton:backup`, depositato sotto `db_backup/`). Il passaggio compare nella visualizzazione dell'avanzamento come fase *backup*; il nome del file del dump è annotato sull'esecuzione. Se il backup non può essere creato, **l'aggiornamento si interrompe** e non viene modificato nulla. Il backup avviene solo dopo la lettura e il controllo della tabella; una tabella con errori non ne avvia alcuno. Il backup viene imposto anche quando per il mandante è altrimenti impostato `no-backup` — quell'opzione è pensata per *creazioni* di massa rapide, dove il ritorno è banale.
 
 Ogni esecuzione di aggiornamento sta — come un'importazione — nel protocollo delle importazioni, ma con una **serie di segnature propria `UPDATE-{aaaa}-{NNN}`** invece di `IMPORT-{aaaa}-{NNN}`. Un aggiornamento non è un'accessione — nell'archivio non entra nulla di nuovo — e la serie separata rende visibile a colpo d'occhio quali voci siano aggiornamenti. Il contatore scorre indipendentemente dalla serie di importazione e viene azzerato per ogni anno civile.
 
