@@ -75,7 +75,9 @@ Der Tabellen-Import ist ein Weg in fünf Schritten; die Schrittleiste oben zeigt
 
 **Verwerfen** entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.
 
-**Wenn eine einzelne Datei scheitert.** Die Datei bleibt draussen, zum Beispiel weil sie beschädigt ist, einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.
+**Wenn eine einzelne Datei scheitert.** Die Datei bleibt draussen, zum Beispiel weil sie einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.
+
+**Beschädigte Dateien** übernimmt Anton in der Vorgabe und vermerkt sie am Medium als ungültig (siehe [Prüfungen bei jeder Übernahme](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); der Lauf endet dann als erfolgreich. Draussen bleiben sie in zwei Fällen: beschädigte PDF-Dateien, wenn die Einstellung `validate_pdf` eingeschaltet ist, und alle ungültigen Dateien, wenn das Archiv sie generell abweisen lässt.
 
 **Wenn ein Import scheitert.** Anton nimmt die Datensätze zurück und löscht die Medien, die es in diesem Lauf schon aufgenommen hat. Die Dateien liegen weiterhin im Medienordner der Tabelle: Von dort entfernt Anton sie erst, wenn der ganze Import durch ist. Nach der Korrektur lässt sich die Tabelle ohne erneutes Hochladen importieren.
 
