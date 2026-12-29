@@ -189,7 +189,7 @@ php artisan sip:import-file --env=<slug> /path/disk-7.zip --parent=123 --user=<a
 What happens when something fails:
 
 - **A file fails** on its checksum, format or virus check: it is not attached, the log names it, and the run goes on and ends as "Completed with errors" (exit code 2). Every import works this way.
-- **The run breaks off** because the database or the disk fails: unlike with the API, the database is not restored, so that nothing entered meanwhile is lost. `--resume=<run>` continues it, skipping existing records and attached files. Restoring is a deliberate decision: `anton:restore --file=<backup of the run>`.
+- **The run breaks off** because the database or the disk fails: the database is not restored by itself, nor is it for an import from agate, so that nothing entered meanwhile is lost. Here `--resume=<run>` continues the run, skipping existing records and attached files. Restoring is a deliberate decision: `anton:restore --file=<backup of the run>`.
 
 ## Configuration checklist
 

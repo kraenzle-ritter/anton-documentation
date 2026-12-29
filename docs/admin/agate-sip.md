@@ -192,7 +192,7 @@ php artisan sip:import-file --env=<slug> /pfad/platte-7.zip --parent=123 --user=
 Was geschieht, wenn etwas scheitert:
 
 - **Eine Datei scheitert** an Prüfsumme, Format oder Virenprüfung: Sie wird nicht angehängt, das Protokoll nennt sie, der Lauf geht weiter und endet als «Mit Fehlern abgeschlossen» (Exit-Code 2). So ist es bei jedem Import.
-- **Der Lauf bricht ab**, weil die Datenbank oder der Speicher versagt: Anders als bei der API wird die Datenbank nicht zurückgesetzt, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Mit `--resume=<lauf>` geht es weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: `anton:restore --file=<Sicherung des Laufs>`.
+- **Der Lauf bricht ab**, weil die Datenbank oder der Speicher versagt: Die Datenbank wird dabei nicht von selbst zurückgesetzt, auch bei einem Import aus agate nicht, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Hier geht es mit `--resume=<lauf>` weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: `anton:restore --file=<Sicherung des Laufs>`.
 
 ## Konfigurations-Checkliste
 
