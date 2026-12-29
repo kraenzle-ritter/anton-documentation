@@ -430,7 +430,7 @@ or after larger data changes, it is rebuilt:
 php artisan anton:import table.xlsx --env=besenval --import --wait --json
 ```
 
-The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of `--wait`.
+The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of `--wait`, 4 ended, but some files could not be taken in; the run names them.
 
 **`anton:export-rdf`** exports a fonds — or the whole tenant if `--root=` is
 missing — as RDF:

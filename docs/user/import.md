@@ -75,6 +75,8 @@ Der Tabellen-Import ist ein Weg in fünf Schritten; die Schrittleiste oben zeigt
 
 **Verwerfen** entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.
 
+**Wenn eine einzelne Datei scheitert.** Die Datei bleibt draussen, zum Beispiel weil sie beschädigt ist, einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.
+
 **Wenn ein Import scheitert.** Anton nimmt die Datensätze zurück und löscht die Medien, die es in diesem Lauf schon aufgenommen hat. Die Dateien liegen weiterhin im Medienordner der Tabelle: Von dort entfernt Anton sie erst, wenn der ganze Import durch ist. Nach der Korrektur lässt sich die Tabelle ohne erneutes Hochladen importieren.
 
 **Speicherplatz.** Während des Imports liegen die Medien einer Tabelle doppelt auf dem Server. Reicht der Platz dafür nicht, bricht Anton vor der ersten Datei ab und nennt den Bedarf und den freien Platz. Die Tabelle dann in Teilen importieren oder Platz schaffen.

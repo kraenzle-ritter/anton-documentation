@@ -164,7 +164,7 @@ An bestehenden Normdaten füllt der Import nur leere Textfelder; ein abweichende
 - **Normdaten suchen:** Eine Referenz kann unter `resources` Kennungen tragen, zum Beispiel GND oder Wikidata. Anton sucht zuerst über die Kennung, dann über den Namen. Trägt ein Eintrag gleichen Namens eine andere Kennung desselben Anbieters, entsteht ein eigener Eintrag, und das Protokoll nennt ihn. Beim Import gibt es keinen Netzzugriff.
 - **Unbekannte Normdaten:** Anton legt sie als vorläufig an (siehe [Normdaten](../user/authorities.md#vorlaufige-eintrage)). Steht `create-actors`, `create-places` oder `create-keywords` auf aus, wird nichts angelegt: Die Verknüpfung entfällt mit einer Warnung, der Import läuft weiter.
 - **Ziel über die API:** Der Dateiname `sip-agate-<id>.zip` startet den Import unter diesem Datensatz. Ohne ihn nimmt `POST /api/sips/import` das Ziel aus `parent` der obersten Einträge (`uuid`, `identifier` oder `id`). Nennen sie keinen Datensatz, wartet das Paket im Eingangskorb. Nennen sie verschiedene oder einen unbekannten Datensatz oder liegt das Ziel im Akzessionsarchiv, wartet es ebenfalls dort, und die Antwort nennt den Grund in `target_problem`.
-- **Protokoll über die API:** `GET /api/sips/{id}/status` liefert `warnings` und `notes`. `GET /api/import-format` meldet unter `delivery`, was die Instanz übernimmt.
+- **Protokoll über die API:** `GET /api/sips/{id}/status` liefert `warnings` und `notes`. Konnten einzelne Dateien nicht übernommen werden, steht `with_errors` auf `true`, und `warnings` nennt sie; `status` ist auch dann `success`, weil die Datensätze und die übrigen Dateien übernommen sind. `GET /api/import-format` meldet unter `delivery`, was die Instanz übernimmt.
 
 ## Vorschläge statt Tatsachen
 
@@ -189,10 +189,10 @@ php artisan sip:import-file --env=<slug> /pfad/platte-7.zip --parent=123 --user=
 
 `--dry-run` prüft nur und schreibt nichts: Format, Ziel, vorhandene UUIDs, Dubletten, Anzahl Einträge, Links und Platz, bei ZIP wie bei TAR. Ohne `--parent` gilt `parent` der obersten Einträge in `metadata.json`. Der Lauf steht im Importprotokoll wie jeder andere, das Paket bleibt liegen, wo es ist.
 
-Zwei Dinge sind anders als bei der API:
+Was geschieht, wenn etwas scheitert:
 
-- **Eine Datei scheitert** an Prüfsumme, Format oder Virenprüfung: Sie wird nicht angehängt, das Protokoll nennt sie, der Lauf geht weiter und endet als «Mit Fehlern abgeschlossen» (`with_errors`, Exit-Code 2).
-- **Der Lauf bricht ab**, weil die Datenbank oder der Speicher versagt: Die Datenbank wird nicht zurückgesetzt, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Mit `--resume=<lauf>` geht es weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: `anton:restore --file=<Sicherung des Laufs>`.
+- **Eine Datei scheitert** an Prüfsumme, Format oder Virenprüfung: Sie wird nicht angehängt, das Protokoll nennt sie, der Lauf geht weiter und endet als «Mit Fehlern abgeschlossen» (Exit-Code 2). So ist es bei jedem Import.
+- **Der Lauf bricht ab**, weil die Datenbank oder der Speicher versagt: Anders als bei der API wird die Datenbank nicht zurückgesetzt, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Mit `--resume=<lauf>` geht es weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: `anton:restore --file=<Sicherung des Laufs>`.
 
 ## Konfigurations-Checkliste
 
