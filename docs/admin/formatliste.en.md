@@ -52,6 +52,10 @@ Anton exports the default's entries with their English name. While identifier an
 
 The JSON schema (2020-12) can be downloaded on the page, for instance to check a file before importing it. That each identifier occurs only once is checked by Anton alone.
 
+## The list for other programs
+
+Programs that prepare deliveries read the list at `GET /api/format-list`. The answer holds the same list as the JSON file and adds whether it is the archive's own, which level counts per PUID, and whether Anton refuses files outside the list or only warns. The format rules are at `GET /api/format-policy`. An ordinary [API token](../api/authentication.md) is enough for both; where the archive's API is public, none is needed.
+
 ## The default
 
 The tables below are generated from Anton (`scripts/gen-format-list.py`), PUIDs after DROID signature file V125.

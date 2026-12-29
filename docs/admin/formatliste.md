@@ -54,6 +54,10 @@ Einträge der Vorgabe exportiert Anton mit englischem Namen. Bleiben Kennung und
 
 Das JSON-Schema (2020-12) lässt sich auf der Seite herunterladen, etwa um eine Datei vor dem Import zu prüfen. Dass jede Kennung nur einmal vorkommt, prüft erst Anton.
 
+## Liste für andere Programme
+
+Programme, die Lieferungen vorbereiten, lesen die Liste unter `GET /api/format-list`. Die Antwort enthält dieselbe Liste wie die JSON-Datei und sagt dazu, ob es die eigene Liste des Archivs ist, welche Stufe je PUID gilt und ob Anton Dateien ausserhalb der Liste abweist oder nur warnt. Die Format-Regeln stehen unter `GET /api/format-policy`. Für beides genügt ein gewöhnliches [API-Token](../api/authentication.md); ist die API des Archivs öffentlich, geht es ohne.
+
 ## Die Vorgabe
 
 Die Tabellen unten sind aus Anton erzeugt (`scripts/gen-format-list.py`), PUIDs nach der DROID-Signaturdatei V125.

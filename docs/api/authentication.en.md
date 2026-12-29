@@ -126,6 +126,10 @@ data = response.json()
 
 `php artisan contract:read-token --env=<slug> --days=365` creates a token that opens only `GET /api/billing-address` and `GET /api/usage-statements`. On every other route behind the token it answers **403**, whatever its account may do. It hangs on the service account `svc-contract-read`, which cannot sign in. The plain text appears once in the output; only the hash is stored. Once expired the token answers **401**.
 
+## A token for the preservation strategy only
+
+`php artisan preservation:read-token --env=<slug> --days=365` creates, in the same way, a token that opens only `GET /api/preservation-strategy` and `GET /api/preservation-strategy/document`. It hangs on the service account `svc-preservation-read`. The strategy may name reference codes of closed holdings; apart from this token only admins read it, even where the archive's API is public.
+
 ## Security notes
 
 | Recommendation | Description |
