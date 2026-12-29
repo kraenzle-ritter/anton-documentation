@@ -28,7 +28,7 @@ On peut ainsi voir avant l'import si le SIP est pertinent, si le vocabulaire du 
 
 ### Progression en direct
 
-Tous les imports s'exécutent **de manière asynchrone en arrière-plan**. Après un clic sur «&nbsp;Importer&nbsp;», on arrive sur une page de progression qui actualise l'état courant toutes les quelques secondes : phase (sauvegarde de la base, lecture, contrôle, création des notices, reprise des fichiers médias, terminé), lignes traitées, et à la fin un lien vers l'**exécution dans le journal des imports**.
+Tous les imports s'exécutent **de manière asynchrone en arrière-plan**. Après un clic sur «&nbsp;Importer&nbsp;», on arrive sur une page de progression qui actualise l'état courant toutes les quelques secondes : phase (lecture, contrôle, sauvegarde de la base, création des notices, reprise des fichiers médias, terminé), lignes traitées, et à la fin un lien vers l'**exécution dans le journal des imports**.
 
 Cela vaut pour toutes les voies — Excel, SIP, répertoire et finalisation de la boîte d'entrée.
 
@@ -74,6 +74,10 @@ L'import de tableaux est un chemin en cinq étapes ; la barre d'étapes en haut 
 5. **Importer.** Une fois le contrôle réussi, « Importer » lance l'exécution en arrière-plan.
 
 **Rejeter** supprime le tableau avec son dossier de médias, de même que la suppression dans la liste. Après une exécution réussie, les médias sont dans Anton ; un dossier de médias vide est supprimé, les fichiers qu'aucune ligne ne citait restent.
+
+**Si un import échoue.** Anton retire les notices et supprime les médias déjà repris pendant cette exécution. Les fichiers se trouvent toujours dans le dossier de médias du tableau : Anton ne les en retire qu'une fois l'import entièrement terminé. Après la correction, le tableau peut être importé sans nouveau téléversement.
+
+**Espace disque.** Pendant l'import, les médias d'un tableau se trouvent en double sur le serveur. Si la place ne suffit pas, Anton s'arrête avant le premier fichier et indique l'espace nécessaire et l'espace libre. Importer alors le tableau en plusieurs parties ou libérer de l'espace.
 
 Seul « Modifier des notices existantes » modifie des unités existantes, jamais un nouvel import : le contrôle refuse une ligne dont l'`id` existe déjà.
 
@@ -342,7 +346,7 @@ Le même fichier peut être chargé plusieurs fois comme mise à jour ; le bloca
 
 Après le démarrage, la page de progression affiche la mise à jour comme **«&nbsp;mise à jour de données&nbsp;»** (et non comme import) et indique à la fin combien de notices ont été *mises à jour*.
 
-**Sauvegarde automatique.** Avant qu'une mise à jour n'écrive ne serait-ce qu'une ligne, Anton crée un dump de la base de données (la même sauvegarde que `anton:backup`, déposée sous `db_backup/`). L'étape apparaît dans l'affichage de progression comme phase *backup* ; le nom du fichier du dump est consigné sur l'exécution. Si la sauvegarde ne peut pas être créée, **la mise à jour est interrompue** et rien n'est modifié. La sauvegarde est également imposée lorsque `no-backup` est par ailleurs défini pour le mandant — cette option est prévue pour des *créations* de masse rapides, où le retour en arrière est trivial.
+**Sauvegarde automatique.** Avant qu'une mise à jour n'écrive ne serait-ce qu'une ligne, Anton crée un dump de la base de données (la même sauvegarde que `anton:backup`, déposée sous `db_backup/`). L'étape apparaît dans l'affichage de progression comme phase *backup* ; le nom du fichier du dump est consigné sur l'exécution. Si la sauvegarde ne peut pas être créée, **la mise à jour est interrompue** et rien n'est modifié. La sauvegarde n'a lieu qu'une fois le tableau lu et contrôlé ; un tableau avec des erreurs n'en déclenche aucune. La sauvegarde est également imposée lorsque `no-backup` est par ailleurs défini pour le mandant — cette option est prévue pour des *créations* de masse rapides, où le retour en arrière est trivial.
 
 Chaque exécution de mise à jour figure — comme un import — dans le journal des imports, mais avec une **série de cotes propre `UPDATE-{aaaa}-{NNN}`** au lieu de `IMPORT-{aaaa}-{NNN}`. Une mise à jour n'est pas un accroissement — rien de nouveau n'entre dans les archives — et la série distincte rend visible d'un coup d'œil quelles entrées sont des mises à jour. Le compteur est indépendant de la série d'import et est réinitialisé à chaque année civile.
 
