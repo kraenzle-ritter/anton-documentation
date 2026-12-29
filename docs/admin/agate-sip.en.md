@@ -161,7 +161,7 @@ On existing authority records the import only fills empty text fields; a differi
 - **Finding authority records:** a reference can carry identifiers under `resources`, for example GND or Wikidata. Anton searches by identifier first, then by name. If a record of the same name carries another identifier of the same provider, a record of its own is created and the log names it. The import does not access the network.
 - **Unknown authority records:** Anton creates them as provisional (see [Authority data](../user/authorities.md#vorlaufige-eintrage)). With `create-actors`, `create-places` or `create-keywords` off, nothing is created: the link is dropped with a warning and the import continues.
 - **Target through the API:** the file name `sip-agate-<id>.zip` starts the import under that record. Without it, `POST /api/sips/import` takes the target from `parent` of the top entries (`uuid`, `identifier` or `id`). If they name no record, the package waits in the inbox. If they name different records or an unknown one, or the target lies in the accession archive, it waits there too and the response gives the reason in `target_problem`.
-- **Log through the API:** `GET /api/sips/{id}/status` returns `warnings` and `notes`. `GET /api/import-format` reports under `delivery` what the instance takes.
+- **Log through the API:** `GET /api/sips/{id}/status` returns `warnings` and `notes`. If some files could not be taken in, `with_errors` is `true` and `warnings` names them; `status` is `success` then as well, because the records and the other files are in. `GET /api/import-format` reports under `delivery` what the instance takes.
 
 ## Proposals rather than facts {#vorschlage-statt-tatsachen}
 
@@ -186,10 +186,10 @@ php artisan sip:import-file --env=<slug> /path/disk-7.zip --parent=123 --user=<a
 
 `--dry-run` only checks and writes nothing: format, target, existing UUIDs, duplicates, number of entries, links and space, for a ZIP as for a TAR. Without `--parent`, `parent` of the top entries in `metadata.json` applies. The run appears in the import log like any other, and the package stays where it lies.
 
-Two things differ from the API:
+What happens when something fails:
 
-- **A file fails** on its checksum, format or virus check: it is not attached, the log names it, and the run goes on and ends as "Completed with errors" (`with_errors`, exit code 2).
-- **The run breaks off** because the database or the disk fails: the database is not restored, so that nothing entered meanwhile is lost. `--resume=<run>` continues it, skipping existing records and attached files. Restoring is a deliberate decision: `anton:restore --file=<backup of the run>`.
+- **A file fails** on its checksum, format or virus check: it is not attached, the log names it, and the run goes on and ends as "Completed with errors" (exit code 2). Every import works this way.
+- **The run breaks off** because the database or the disk fails: unlike with the API, the database is not restored, so that nothing entered meanwhile is lost. `--resume=<run>` continues it, skipping existing records and attached files. Restoring is a deliberate decision: `anton:restore --file=<backup of the run>`.
 
 ## Configuration checklist
 

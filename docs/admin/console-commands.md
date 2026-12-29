@@ -435,7 +435,7 @@ nach grösseren Datenänderungen wird er neu aufgebaut:
 php artisan anton:import tabelle.xlsx --env=besenval --import --wait --json
 ```
 
-Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit `--wait` nach vier Stunden noch nicht zu Ende.
+Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit `--wait` nach vier Stunden noch nicht zu Ende, 4 beendet, aber einzelne Dateien konnten nicht übernommen werden; der Lauf nennt sie.
 
 **`anton:export-rdf`** exportiert einen Bestand — oder den ganzen Mandanten,
 wenn `--root=` fehlt — als RDF:

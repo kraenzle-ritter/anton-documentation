@@ -75,6 +75,8 @@ The table import is one way in five steps; the step bar at the top shows where y
 
 **Discard** removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.
 
+**If a single file fails.** The file stays out, for example because it is damaged, contains a virus or its format is not accepted. Everything else is taken in. The run ends as «Completed with errors» and names the file and the reason. A file of a table is still in the table's media folder. With a SIP or a ZIP it is in the package that was filed. Correct it and upload it at the record; a second import is not needed. This holds for all imports.
+
 **If an import fails.** Anton takes the records back and deletes the media it had already taken in during this run. The files are still in the table's media folder: Anton removes them from there only once the whole import is through. After the correction the table can be imported without uploading them again.
 
 **Disk space.** During the import the media of a table lie on the server twice. If there is not enough room, Anton stops before the first file and names the space needed and the space free. Import the table in parts then, or make room.

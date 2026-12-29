@@ -75,6 +75,8 @@ L'importazione di tabelle è un percorso in cinque passi; la barra dei passi in 
 
 **Scartare** elimina la tabella con la sua cartella dei media, come anche l'eliminazione nell'elenco. Dopo un'esecuzione riuscita i media sono in Anton; una cartella dei media vuota viene eliminata, i file non nominati da nessuna riga restano.
 
+**Se fallisce un singolo file.** Il file resta fuori, per esempio perché è danneggiato, contiene un virus o il suo formato non è ammesso. Tutto il resto viene acquisito. L'esecuzione risulta «Concluso con errori» e indica il file e il motivo. Il file di una tabella si trova ancora nella cartella dei media di quest'ultima. Per un SIP o uno ZIP si trova nel pacchetto conservato. Lo si corregge e lo si carica sulla scheda; una seconda importazione non è necessaria. Questo vale per tutte le importazioni.
+
 **Se un'importazione fallisce.** Anton ritira le schede ed elimina i media già acquisiti durante questa esecuzione. I file si trovano ancora nella cartella dei media della tabella: Anton li rimuove da lì solo quando l'intera importazione è conclusa. Dopo la correzione la tabella può essere importata senza caricarli di nuovo.
 
 **Spazio su disco.** Durante l'importazione i media di una tabella si trovano in doppio sul server. Se lo spazio non basta, Anton si ferma prima del primo file e indica lo spazio necessario e quello libero. In tal caso importare la tabella in più parti o liberare spazio.

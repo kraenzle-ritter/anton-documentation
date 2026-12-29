@@ -75,6 +75,8 @@ L'import de tableaux est un chemin en cinq étapes ; la barre d'étapes en haut 
 
 **Rejeter** supprime le tableau avec son dossier de médias, de même que la suppression dans la liste. Après une exécution réussie, les médias sont dans Anton ; un dossier de médias vide est supprimé, les fichiers qu'aucune ligne ne citait restent.
 
+**Si un seul fichier échoue.** Le fichier reste dehors, par exemple parce qu'il est endommagé, contient un virus ou que son format n'est pas admis. Tout le reste est repris. L'exécution se termine par « Terminé avec des erreurs » et indique le fichier et la raison. Le fichier d'un tableau se trouve toujours dans le dossier de médias de celui-ci. Pour un SIP ou un ZIP, il se trouve dans le paquet conservé. On le corrige et on le téléverse sur la notice ; un second import n'est pas nécessaire. Cela vaut pour tous les imports.
+
 **Si un import échoue.** Anton retire les notices et supprime les médias déjà repris pendant cette exécution. Les fichiers se trouvent toujours dans le dossier de médias du tableau : Anton ne les en retire qu'une fois l'import entièrement terminé. Après la correction, le tableau peut être importé sans nouveau téléversement.
 
 **Espace disque.** Pendant l'import, les médias d'un tableau se trouvent en double sur le serveur. Si la place ne suffit pas, Anton s'arrête avant le premier fichier et indique l'espace nécessaire et l'espace libre. Importer alors le tableau en plusieurs parties ou libérer de l'espace.
