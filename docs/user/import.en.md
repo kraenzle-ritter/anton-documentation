@@ -28,7 +28,7 @@ This makes it possible to see before the import whether the SIP makes sense, whe
 
 ### Live progress
 
-All imports run **asynchronously in the background**. After clicking "import", you land on a progress page that updates the current status every few seconds: step (database backup, reading, checking, creating records, taking over media files, done), rows completed, and at the end a link to the **run in the import log**.
+All imports run **asynchronously in the background**. After clicking "import", you land on a progress page that updates the current status every few seconds: step (reading, checking, database backup, creating records, taking over media files, done), rows completed, and at the end a link to the **run in the import log**.
 
 This applies to all paths — Excel, SIP, directory and finalising the inbox.
 
@@ -74,6 +74,14 @@ The table import is one way in five steps; the step bar at the top shows where y
 5. **Import.** Once the check has passed, «Import» starts the run in the background.
 
 **Discard** removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.
+
+**If a single file fails.** The file stays out, for example because it contains a virus or its format is not accepted. Everything else is taken in. The run ends as «Completed with errors» and names the file and the reason. A file of a table is still in the table's media folder. With a SIP or a ZIP it is in the package that was filed. Correct it and upload it at the record; a second import is not needed. This holds for all imports.
+
+**Damaged files** are taken in by default and recorded on the medium as invalid (see [Checks at every ingest](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting `validate_pdf` is switched on, and all invalid files if the archive has them refused in general.
+
+**If an import fails.** Anton takes the records back and deletes the media it had already taken in during this run. The files are still in the table's media folder: Anton removes them from there only once the whole import is through. After the correction the table can be imported without uploading them again.
+
+**Disk space.** During the import the media of a table lie on the server twice. If there is not enough room, Anton stops before the first file and names the space needed and the space free. Import the table in parts then, or make room.
 
 Only «Change existing records» changes existing records, never a new import: the check refuses a row with an existing `id`.
 
@@ -335,7 +343,7 @@ The same file may be loaded as an update several times; the duplicate block that
 
 After the start, the progress page shows the update as a **«data update»** (not as an import) and reports at the end how many records were *updated*.
 
-**Automatic backup.** Before an update writes even a single row, Anton creates a dump of the database (the same backup as `anton:backup`, stored under `db_backup/`). The step appears in the progress display as the *backup* phase; the dump's file name is recorded on the run. If the backup cannot be created, **the update is aborted** and nothing is changed. The backup is also enforced when `no-backup` is otherwise set for the tenant — that option is intended for fast bulk *creation*, where a way back is trivial.
+**Automatic backup.** Before an update writes even a single row, Anton creates a dump of the database (the same backup as `anton:backup`, stored under `db_backup/`). The step appears in the progress display as the *backup* phase; the dump's file name is recorded on the run. If the backup cannot be created, **the update is aborted** and nothing is changed. The backup is taken once the table has been read and checked; a table with errors triggers none. The backup is also enforced when `no-backup` is otherwise set for the tenant — that option is intended for fast bulk *creation*, where a way back is trivial.
 
 Every update run is in the import log — like an import — but with its **own reference code series `UPDATE-{yyyy}-{NNN}`** instead of `IMPORT-{yyyy}-{NNN}`. An update is not an accession — nothing new comes into the archive — and the separate series makes it visible at a glance which entries are updates. The counter runs independently of the import series and is reset for each calendar year.
 

@@ -28,7 +28,7 @@ So lässt sich vor dem Import sehen, ob das SIP sinnvoll ist, ob das Tenant-Voka
 
 ### Live-Fortschritt
 
-Alle Imports laufen **asynchron im Hintergrund**. Nach dem Klick auf "Importieren" landet man auf einer Fortschritts-Seite, die alle paar Sekunden den aktuellen Stand aktualisiert: Schritt (Sicherung der Datenbank, Lesen, Prüfen, Datensätze anlegen, Mediendateien übernehmen, Fertig), erledigte Zeilen, am Ende ein Link zum **Lauf im Importprotokoll**.
+Alle Imports laufen **asynchron im Hintergrund**. Nach dem Klick auf "Importieren" landet man auf einer Fortschritts-Seite, die alle paar Sekunden den aktuellen Stand aktualisiert: Schritt (Lesen, Prüfen, Sicherung der Datenbank, Datensätze anlegen, Mediendateien übernehmen, Fertig), erledigte Zeilen, am Ende ein Link zum **Lauf im Importprotokoll**.
 
 Das gilt für alle Pfade — Excel, SIP, Verzeichnis und Eingangskorb-Finalisieren.
 
@@ -74,6 +74,14 @@ Der Tabellen-Import ist ein Weg in fünf Schritten; die Schrittleiste oben zeigt
 5. **Importieren.** Ist die Prüfung bestanden, startet «Importieren» den Lauf im Hintergrund.
 
 **Verwerfen** entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.
+
+**Wenn eine einzelne Datei scheitert.** Die Datei bleibt draussen, zum Beispiel weil sie einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.
+
+**Beschädigte Dateien** übernimmt Anton in der Vorgabe und vermerkt sie am Medium als ungültig (siehe [Prüfungen bei jeder Übernahme](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); der Lauf endet dann als erfolgreich. Draussen bleiben sie in zwei Fällen: beschädigte PDF-Dateien, wenn die Einstellung `validate_pdf` eingeschaltet ist, und alle ungültigen Dateien, wenn das Archiv sie generell abweisen lässt.
+
+**Wenn ein Import scheitert.** Anton nimmt die Datensätze zurück und löscht die Medien, die es in diesem Lauf schon aufgenommen hat. Die Dateien liegen weiterhin im Medienordner der Tabelle: Von dort entfernt Anton sie erst, wenn der ganze Import durch ist. Nach der Korrektur lässt sich die Tabelle ohne erneutes Hochladen importieren.
+
+**Speicherplatz.** Während des Imports liegen die Medien einer Tabelle doppelt auf dem Server. Reicht der Platz dafür nicht, bricht Anton vor der ersten Datei ab und nennt den Bedarf und den freien Platz. Die Tabelle dann in Teilen importieren oder Platz schaffen.
 
 Bestehende Datensätze ändert nur «Bestehende Datensätze ändern», nie ein Neu-Import: Eine Zeile mit einer bestehenden `id` lehnt die Prüfung ab.
 
@@ -335,7 +343,7 @@ Dieselbe Datei darf mehrfach als Update eingespielt werden; die sonst geltende D
 
 Nach dem Start zeigt die Fortschritts-Seite das Update als **«Datenupdate»** an (nicht als Import) und meldet am Schluss, wie viele Datensätze *aktualisiert* wurden.
 
-**Automatische Sicherung.** Bevor ein Update auch nur eine Zeile schreibt, legt Anton einen Dump der Datenbank an (dieselbe Sicherung wie `anton:backup`, abgelegt unter `db_backup/`). Der Schritt erscheint in der Fortschritts-Anzeige als Phase *backup*; der Dateiname des Dumps steht am Lauf. Lässt sich die Sicherung nicht anlegen, **bricht das Update ab** und es wird nichts geändert. Die Sicherung wird auch dann erzwungen, wenn für den Mandanten sonst `no-backup` gesetzt ist — diese Option ist für schnelle Massen-*Neuanlagen* gedacht, wo ein Rückweg trivial ist.
+**Automatische Sicherung.** Bevor ein Update auch nur eine Zeile schreibt, legt Anton einen Dump der Datenbank an (dieselbe Sicherung wie `anton:backup`, abgelegt unter `db_backup/`). Der Schritt erscheint in der Fortschritts-Anzeige als Phase *backup*; der Dateiname des Dumps steht am Lauf. Lässt sich die Sicherung nicht anlegen, **bricht das Update ab** und es wird nichts geändert. Gesichert wird erst, wenn die Tabelle gelesen und geprüft ist; eine Tabelle mit Fehlern löst keine Sicherung aus. Die Sicherung wird auch dann erzwungen, wenn für den Mandanten sonst `no-backup` gesetzt ist — diese Option ist für schnelle Massen-*Neuanlagen* gedacht, wo ein Rückweg trivial ist.
 
 Jeder Update-Lauf steht — wie ein Import — im Importprotokoll, aber mit einer **eigenen Signatur-Serie `UPDATE-{jjjj}-{NNN}`** statt `IMPORT-{jjjj}-{NNN}`. Ein Update ist keine Akzession — es kommt nichts Neues ins Archiv —, und die eigene Serie macht auf einen Blick sichtbar, welche Einträge Updates sind. Der Zähler läuft unabhängig von der Import-Serie und wird pro Kalenderjahr zurückgesetzt.
 

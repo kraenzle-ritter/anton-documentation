@@ -244,6 +244,8 @@ switch the rules in the interface, under
 or in the interface, writes a new version of the
 [strategy document](preservation-mandate.md#strategy-document), without a new confirmation.
 
+**`format-policy:list --json`** tells for each rule what it acts on, what comes out and whether it applies when a file comes in. **`format-list:show`**{#format-listshow} shows the archive's [format list](formatliste.md). **`preservation:strategy`**{#preservationstrategy} shows the [preservation mandate](preservation-mandate.md) in force with its strategy; `--output=<file>` writes the document unchanged to a file. With `--json` all three answer as the [API](../api/index.md) does.
+
 **`media:migrate`**{#mediamigrate} applies one of these rules to media already
 in Anton — TIFF masters ingested as LZW before the rule existed, say. The rule
 applies whether or not it is switched on for new files; repacking and
@@ -428,7 +430,7 @@ or after larger data changes, it is rebuilt:
 php artisan anton:import table.xlsx --env=besenval --import --wait --json
 ```
 
-The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of `--wait`.
+The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of `--wait`, 4 ended, but some files could not be taken in; the run names them.
 
 **`anton:export-rdf`** exports a fonds — or the whole tenant if `--root=` is
 missing — as RDF:
@@ -738,6 +740,12 @@ up to date with every change to the commands.
 | `contract:read-token` | Create an API token that reads only the billing address and the usage statements. |
 | `contract:usage-statement` | Write the monthly usage statement for the invoice: storage, media, accounts, AI cost, booked i… |
 
+### format-list: (1)
+
+| Command | Description |
+|---|---|
+| `format-list:show` | Show the format list in force: which formats this archive prefers, accepts and does not accept |
+
 ### format-policy: (3)
 
 | Command | Description |
@@ -797,6 +805,13 @@ up to date with every change to the commands.
 | `notification:digest` | Summarise the quiet release reports into one announcement. |
 | `notification:release` | Create the quiet release report for a version from its German news file. |
 | `notification:send` | Create a system notification in one or all tenant databases. |
+
+### preservation: (2)
+
+| Command | Description |
+|---|---|
+| `preservation:read-token` | Create an API token that reads only the preservation strategy. |
+| `preservation:strategy` | Show the preservation mandate in force and its strategy, or write the strategy to a file |
 
 ### record: (4)
 

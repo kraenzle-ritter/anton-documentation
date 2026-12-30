@@ -103,6 +103,7 @@ SOURCES = {
             "anton", "media", "sip", "typesense", "resources",
             "inge", "notification", "storage", "format-policy", "contract",
             "archive", "record",
+            "format-list", "preservation",
         }),
         # `matomo` registriert einen Mandanten bei Matomo (Website, Benutzer,
         # Token) und war deshalb in keiner Referenz zu finden, obwohl er zur
