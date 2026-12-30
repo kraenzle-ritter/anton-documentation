@@ -77,7 +77,7 @@ The table import is one way in five steps; the step bar at the top shows where y
 
 **If a single file fails.** The file stays out, for example because it contains a virus or its format is not accepted. Everything else is taken in. The run ends as «Completed with errors» and names the file and the reason. A file of a table is still in the table's media folder. With a SIP or a ZIP it is in the package that was filed. Correct it and upload it at the record; a second import is not needed. This holds for all imports.
 
-**Damaged files** are taken in by default and recorded on the medium as invalid (see [Checks at every ingest](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting `validate_pdf` is switched on, and all invalid files if the archive has them refused in general.
+**Damaged files** are taken in by default and recorded on the medium as invalid (see [Checks at every ingest](../admin/preservation.md#prufungen-bei-jeder-ubernahme)); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting `validate_pdf` is switched on, and all invalid files if the archive has them refused in general. Where `validate_pdf` is on, the check does not open the PDF files, and says so; the **dry run** in the check step shows before the import which files would be refused.
 
 **If an import fails.** Anton takes the records back and deletes the media it had already taken in during this run. The files are still in the table's media folder: Anton removes them from there only once the whole import is through. After the correction the table can be imported without uploading them again.
 
