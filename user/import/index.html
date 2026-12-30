@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -5398,7 +5398,7 @@
 </ul>
 <p>So lässt sich vor dem Import sehen, ob das SIP sinnvoll ist, ob das Tenant-Vokabular passt, und das SIP gegebenenfalls verwerfen, bevor etwas in der Datenbank landet.</p>
 <h3 id="live-fortschritt">Live-Fortschritt<a class="headerlink" href="#live-fortschritt" title="Permanent link">&para;</a></h3>
-<p>Alle Imports laufen <strong>asynchron im Hintergrund</strong>. Nach dem Klick auf "Importieren" landet man auf einer Fortschritts-Seite, die alle paar Sekunden den aktuellen Stand aktualisiert: Schritt (Sicherung der Datenbank, Lesen, Prüfen, Datensätze anlegen, Mediendateien übernehmen, Fertig), erledigte Zeilen, am Ende ein Link zum <strong>Lauf im Importprotokoll</strong>.</p>
+<p>Alle Imports laufen <strong>asynchron im Hintergrund</strong>. Nach dem Klick auf "Importieren" landet man auf einer Fortschritts-Seite, die alle paar Sekunden den aktuellen Stand aktualisiert: Schritt (Lesen, Prüfen, Sicherung der Datenbank, Datensätze anlegen, Mediendateien übernehmen, Fertig), erledigte Zeilen, am Ende ein Link zum <strong>Lauf im Importprotokoll</strong>.</p>
 <p>Das gilt für alle Pfade — Excel, SIP, Verzeichnis und Eingangskorb-Finalisieren.</p>
 <h3 id="signatur-fur-jeden-import">Signatur für jeden Import<a class="headerlink" href="#signatur-fur-jeden-import" title="Permanent link">&para;</a></h3>
 <p>Jeder Import (egal über welchen Pfad) bekommt eine Signatur <code>IMPORT-{jjjj}-{NNN}</code> und einen Eintrag im Importprotokoll. Der Eintrag hält fest:</p>
@@ -5433,6 +5433,10 @@
 <li><strong>Importieren.</strong> Ist die Prüfung bestanden, startet «Importieren» den Lauf im Hintergrund.</li>
 </ol>
 <p><strong>Verwerfen</strong> entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.</p>
+<p><strong>Wenn eine einzelne Datei scheitert.</strong> Die Datei bleibt draussen, zum Beispiel weil sie einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.</p>
+<p><strong>Beschädigte Dateien</strong> übernimmt Anton in der Vorgabe und vermerkt sie am Medium als ungültig (siehe <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Prüfungen bei jeder Übernahme</a>); der Lauf endet dann als erfolgreich. Draussen bleiben sie in zwei Fällen: beschädigte PDF-Dateien, wenn die Einstellung <code>validate_pdf</code> eingeschaltet ist, und alle ungültigen Dateien, wenn das Archiv sie generell abweisen lässt.</p>
+<p><strong>Wenn ein Import scheitert.</strong> Anton nimmt die Datensätze zurück und löscht die Medien, die es in diesem Lauf schon aufgenommen hat. Die Dateien liegen weiterhin im Medienordner der Tabelle: Von dort entfernt Anton sie erst, wenn der ganze Import durch ist. Nach der Korrektur lässt sich die Tabelle ohne erneutes Hochladen importieren.</p>
+<p><strong>Speicherplatz.</strong> Während des Imports liegen die Medien einer Tabelle doppelt auf dem Server. Reicht der Platz dafür nicht, bricht Anton vor der ersten Datei ab und nennt den Bedarf und den freien Platz. Die Tabelle dann in Teilen importieren oder Platz schaffen.</p>
 <p>Bestehende Datensätze ändert nur «Bestehende Datensätze ändern», nie ein Neu-Import: Eine Zeile mit einer bestehenden <code>id</code> lehnt die Prüfung ab.</p>
 <h2 id="inhaltssprache-des-imports">Inhaltssprache des Imports<a class="headerlink" href="#inhaltssprache-des-imports" title="Permanent link">&para;</a></h2>
 <p>Übersetzbare Felder — Titel, Textfelder, neu angelegte Schlagworte, Akteur:innen, Orte und Standorte — brauchen eine Sprache. Das ist eine bewusste Entscheidung, die vor dem Lauf sichtbar ist.</p>
@@ -5969,7 +5973,7 @@ Form und Inhalt (note.scopecontent)
 </ul>
 <p>Dieselbe Datei darf mehrfach als Update eingespielt werden; die sonst geltende Duplikat-Sperre (gleiche Datei = gleiche MD5-Prüfsumme) greift für Updates nicht, da ein Update wiederholbar ist.</p>
 <p>Nach dem Start zeigt die Fortschritts-Seite das Update als <strong>«Datenupdate»</strong> an (nicht als Import) und meldet am Schluss, wie viele Datensätze <em>aktualisiert</em> wurden.</p>
-<p><strong>Automatische Sicherung.</strong> Bevor ein Update auch nur eine Zeile schreibt, legt Anton einen Dump der Datenbank an (dieselbe Sicherung wie <code>anton:backup</code>, abgelegt unter <code>db_backup/</code>). Der Schritt erscheint in der Fortschritts-Anzeige als Phase <em>backup</em>; der Dateiname des Dumps steht am Lauf. Lässt sich die Sicherung nicht anlegen, <strong>bricht das Update ab</strong> und es wird nichts geändert. Die Sicherung wird auch dann erzwungen, wenn für den Mandanten sonst <code>no-backup</code> gesetzt ist — diese Option ist für schnelle Massen-<em>Neuanlagen</em> gedacht, wo ein Rückweg trivial ist.</p>
+<p><strong>Automatische Sicherung.</strong> Bevor ein Update auch nur eine Zeile schreibt, legt Anton einen Dump der Datenbank an (dieselbe Sicherung wie <code>anton:backup</code>, abgelegt unter <code>db_backup/</code>). Der Schritt erscheint in der Fortschritts-Anzeige als Phase <em>backup</em>; der Dateiname des Dumps steht am Lauf. Lässt sich die Sicherung nicht anlegen, <strong>bricht das Update ab</strong> und es wird nichts geändert. Gesichert wird erst, wenn die Tabelle gelesen und geprüft ist; eine Tabelle mit Fehlern löst keine Sicherung aus. Die Sicherung wird auch dann erzwungen, wenn für den Mandanten sonst <code>no-backup</code> gesetzt ist — diese Option ist für schnelle Massen-<em>Neuanlagen</em> gedacht, wo ein Rückweg trivial ist.</p>
 <p>Jeder Update-Lauf steht — wie ein Import — im Importprotokoll, aber mit einer <strong>eigenen Signatur-Serie <code>UPDATE-{jjjj}-{NNN}</code></strong> statt <code>IMPORT-{jjjj}-{NNN}</code>. Ein Update ist keine Akzession — es kommt nichts Neues ins Archiv —, und die eigene Serie macht auf einen Blick sichtbar, welche Einträge Updates sind. Der Zähler läuft unabhängig von der Import-Serie und wird pro Kalenderjahr zurückgesetzt.</p>
 <h3 id="passende-tabelle-herunterladen">Passende Tabelle herunterladen<a class="headerlink" href="#passende-tabelle-herunterladen" title="Permanent link">&para;</a></h3>
 <p>Damit ein Update nicht von Hand zusammengestellt werden muss, lässt sich die aktuelle <strong>Trefferliste direkt als Update-Tabelle herunterladen</strong>: in der Objektliste rechts oben das Excel-Symbol neben der Druckansicht. Der Download übernimmt genau die Filter, die gerade angezeigt werden.</p>

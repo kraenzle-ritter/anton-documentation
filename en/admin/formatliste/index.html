@@ -3702,6 +3702,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-list-for-other-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The list for other programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-default" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4869,6 +4880,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-list-for-other-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The list for other programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-default" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4990,7 +5012,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/formatliste/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-18</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -5080,6 +5102,8 @@
 </table>
 <p>Anton exports the default's entries with their English name. While identifier and name stay unchanged, the other archive still shows them in the language of the interface. A changed name appears everywhere as it stands in the file.</p>
 <p>The JSON schema (2020-12) can be downloaded on the page, for instance to check a file before importing it. That each identifier occurs only once is checked by Anton alone.</p>
+<h2 id="the-list-for-other-programs">The list for other programs<a class="headerlink" href="#the-list-for-other-programs" title="Permanent link">&para;</a></h2>
+<p>Programs that prepare deliveries read the list at <code>GET /api/format-list</code>. The answer holds the same list as the JSON file and adds whether it is the archive's own, which level counts per PUID, and whether Anton refuses files outside the list or only warns. The format rules are at <code>GET /api/format-policy</code>. An ordinary <a href="../../api/authentication/">API token</a> is enough for both; where the archive's API is public, none is needed.</p>
 <h2 id="the-default">The default<a class="headerlink" href="#the-default" title="Permanent link">&para;</a></h2>
 <p>The tables below are generated from Anton (<code>scripts/gen-format-list.py</code>), PUIDs after DROID signature file V125.</p>
 <!-- BEGIN generated format list -->

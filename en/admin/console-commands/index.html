@@ -4103,6 +4103,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#format-list-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format-list: (1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#format-policy-3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4151,6 +4162,17 @@
     <span class="md-ellipsis">
       
         notification: (3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preservation-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preservation: (2)
       
     </span>
   </a>
@@ -5179,6 +5201,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#format-list-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format-list: (1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#format-policy-3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5227,6 +5260,17 @@
     <span class="md-ellipsis">
       
         notification: (3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preservation-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preservation: (2)
       
     </span>
   </a>
@@ -5310,7 +5354,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -5536,6 +5580,7 @@ switch the rules in the interface, under
 <a href="../preservation/#regeln-fuer-dateien">Format Policy</a>. Under the preservation mandate «Technical care» every switch, here
 or in the interface, writes a new version of the
 <a href="../preservation-mandate/#strategy-document">strategy document</a>, without a new confirmation.</p>
+<p><strong><code>format-policy:list --json</code></strong> tells for each rule what it acts on, what comes out and whether it applies when a file comes in. <strong id="format-listshow"><code>format-list:show</code></strong> shows the archive's <a href="../formatliste/">format list</a>. <strong id="preservationstrategy"><code>preservation:strategy</code></strong> shows the <a href="../preservation-mandate/">preservation mandate</a> in force with its strategy; <code>--output=&lt;file&gt;</code> writes the document unchanged to a file. With <code>--json</code> all three answer as the <a href="../../api/">API</a> does.</p>
 <p><strong id="mediamigrate"><code>media:migrate</code></strong> applies one of these rules to media already
 in Anton — TIFF masters ingested as LZW before the rule existed, say. The rule
 applies whether or not it is switched on for new files; repacking and
@@ -5718,7 +5763,7 @@ or after larger data changes, it is rebuilt:</p>
 <p><strong><code>anton:import</code></strong> checks a table; with <code>--import</code> it starts the import. That runs in the queue, so the command ends before it does and names the page of the run. With <code>--wait</code> it stays until the import has ended, with <code>--json</code> it prints the run (number, identifier, status, error, address) for a script:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:import<span class="w"> </span>table.xlsx<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--import<span class="w"> </span>--wait<span class="w"> </span>--json
 </code></pre></div>
-<p>The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of <code>--wait</code>.</p>
+<p>The exit code says how it went: 0 started or ended well, 1 refused or failed, 2 the same file is imported already or right now, 3 the run had not ended after four hours of <code>--wait</code>, 4 ended, but some files could not be taken in; the run names them.</p>
 <p><strong><code>anton:export-rdf</code></strong> exports a fonds — or the whole tenant if <code>--root=</code> is
 missing — as RDF:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-rdf<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--root<span class="o">=</span><span class="m">42</span><span class="w"> </span>--profile<span class="o">=</span>a-plus<span class="w"> </span>--format<span class="o">=</span>turtle<span class="w"> </span>&gt;<span class="w"> </span>fonds.ttl
@@ -6308,6 +6353,21 @@ up to date with every change to the commands.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="format-list-1">format-list: (1)<a class="headerlink" href="#format-list-1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format-list:show</code></td>
+<td>Show the format list in force: which formats this archive prefers, accepts and does not accept</td>
+</tr>
+</tbody>
+</table>
 <h3 id="format-policy-3">format-policy: (3)<a class="headerlink" href="#format-policy-3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6500,6 +6560,25 @@ up to date with every change to the commands.</p>
 <tr>
 <td><code>notification:send</code></td>
 <td>Create a system notification in one or all tenant databases.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="preservation-2">preservation: (2)<a class="headerlink" href="#preservation-2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preservation:read-token</code></td>
+<td>Create an API token that reads only the preservation strategy.</td>
+</tr>
+<tr>
+<td><code>preservation:strategy</code></td>
+<td>Show the preservation mandate in force and its strategy, or write the strategy to a file</td>
 </tr>
 </tbody>
 </table>

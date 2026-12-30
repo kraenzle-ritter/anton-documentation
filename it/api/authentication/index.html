@@ -2418,6 +2418,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#token-nur-fur-die-erhaltungsstrategie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Token nur für die Erhaltungsstrategie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sicherheitshinweise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2456,7 +2467,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/api/authentication/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/api/authentication/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-02</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -2559,6 +2570,8 @@ abgelaufener Token ist als «abgelaufen» markiert und wird abgewiesen.</p>
 </code></pre></div>
 <h2 id="token-nur-fur-rechnungsdaten">Token nur für Rechnungsdaten<a class="headerlink" href="#token-nur-fur-rechnungsdaten" title="Permanent link">&para;</a></h2>
 <p><code>php artisan contract:read-token --env=&lt;slug&gt; --days=365</code> erzeugt ein Token, das nur <code>GET /api/billing-address</code> und <code>GET /api/usage-statements</code> öffnet. Auf jeder anderen Route hinter dem Token antwortet es mit <strong>403</strong>, gleich was sein Konto darf. Es hängt am Dienstkonto <code>svc-contract-read</code>, das sich nicht anmelden kann. Der Klartext erscheint einmal in der Ausgabe; gespeichert wird nur der Hash. Abgelaufen antwortet das Token mit <strong>401</strong>.</p>
+<h2 id="token-nur-fur-die-erhaltungsstrategie">Token nur für die Erhaltungsstrategie<a class="headerlink" href="#token-nur-fur-die-erhaltungsstrategie" title="Permanent link">&para;</a></h2>
+<p><code>php artisan preservation:read-token --env=&lt;slug&gt; --days=365</code> erzeugt auf dieselbe Art ein Token, das nur <code>GET /api/preservation-strategy</code> und <code>GET /api/preservation-strategy/document</code> öffnet. Es hängt am Dienstkonto <code>svc-preservation-read</code>. Die Strategie kann Signaturen gesperrter Bestände nennen; ausser diesem Token liest sie nur die Administration, auch wenn die API des Archivs öffentlich ist.</p>
 <h2 id="sicherheitshinweise">Sicherheitshinweise<a class="headerlink" href="#sicherheitshinweise" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

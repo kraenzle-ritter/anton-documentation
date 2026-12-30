@@ -2452,6 +2452,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#format-list-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format-list: (1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#format-policy-3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2500,6 +2511,17 @@
     <span class="md-ellipsis">
       
         notification: (3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preservation-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preservation: (2)
       
     </span>
   </a>
@@ -2583,7 +2605,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -2812,6 +2834,7 @@ die Regeln auch in der Oberfläche, unter
 <a href="../preservation/#regeln-fuer-dateien">Format Policy</a>. Unter dem Erhaltungsauftrag «Technische Betreuung» schreibt jedes
 Umschalten, hier wie in der Oberfläche, eine neue Fassung des
 <a href="../preservation-mandate/#strategiedokument">Strategiedokuments</a>, ohne neue Bestätigung.</p>
+<p><strong><code>format-policy:list --json</code></strong> gibt zu jeder Regel aus, worauf sie wirkt, was dabei entsteht und ob sie beim Einliefern gilt. <strong id="format-listshow"><code>format-list:show</code></strong> zeigt die <a href="../formatliste/">Formatliste</a> des Archivs. <strong id="preservationstrategy"><code>preservation:strategy</code></strong> zeigt den geltenden <a href="../preservation-mandate/">Erhaltungsauftrag</a> mit seiner Strategie; <code>--output=&lt;datei&gt;</code> schreibt das Dokument unverändert in eine Datei. Mit <code>--json</code> antworten alle drei wie die <a href="../../api/">API</a>.</p>
 <p><strong id="mediamigrate"><code>media:migrate</code></strong> wendet eine dieser Regeln auf Medien an, die
 schon in Anton liegen — etwa TIFF-Master, die vor der Regel als LZW eingeliefert
 wurden. Die Regel gilt dabei unabhängig davon, ob sie für neue Dateien
@@ -2996,7 +3019,7 @@ nach grösseren Datenänderungen wird er neu aufgebaut:</p>
 <p><strong><code>anton:import</code></strong> prüft eine Tabelle; mit <code>--import</code> startet er den Import. Dieser läuft in der Warteschlange, der Befehl endet also vorher und nennt die Seite des Laufs. Mit <code>--wait</code> bleibt er, bis der Import zu Ende ist, mit <code>--json</code> gibt er die Angaben zum Lauf (Nummer, Kennung, Stand, Fehler, Adresse) für ein Skript aus:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:import<span class="w"> </span>tabelle.xlsx<span class="w"> </span>--env<span class="o">=</span>besenval<span class="w"> </span>--import<span class="w"> </span>--wait<span class="w"> </span>--json
 </code></pre></div>
-<p>Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit <code>--wait</code> nach vier Stunden noch nicht zu Ende.</p>
+<p>Der Rückgabewert sagt, wie es ausging: 0 gestartet oder gut beendet, 1 abgelehnt oder gescheitert, 2 dieselbe Datei ist schon importiert oder wird gerade importiert, 3 der Lauf war mit <code>--wait</code> nach vier Stunden noch nicht zu Ende, 4 beendet, aber einzelne Dateien konnten nicht übernommen werden; der Lauf nennt sie.</p>
 <p><strong><code>anton:export-rdf</code></strong> exportiert einen Bestand — oder den ganzen Mandanten,
 wenn <code>--root=</code> fehlt — als RDF:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>anton:export-rdf<span class="w"> </span>--env<span class="o">=</span>kr<span class="w"> </span>--root<span class="o">=</span><span class="m">42</span><span class="w"> </span>--profile<span class="o">=</span>a-plus<span class="w"> </span>--format<span class="o">=</span>turtle<span class="w"> </span>&gt;<span class="w"> </span>fonds.ttl
@@ -3589,6 +3612,21 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
+<h3 id="format-list-1">format-list: (1)<a class="headerlink" href="#format-list-1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format-list:show</code></td>
+<td>Show the format list in force: which formats this archive prefers, accepts and does not accept</td>
+</tr>
+</tbody>
+</table>
 <h3 id="format-policy-3">format-policy: (3)<a class="headerlink" href="#format-policy-3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3781,6 +3819,25 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>notification:send</code></td>
 <td>Create a system notification in one or all tenant databases.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="preservation-2">preservation: (2)<a class="headerlink" href="#preservation-2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preservation:read-token</code></td>
+<td>Create an API token that reads only the preservation strategy.</td>
+</tr>
+<tr>
+<td><code>preservation:strategy</code></td>
+<td>Show the preservation mandate in force and its strategy, or write the strategy to a file</td>
 </tr>
 </tbody>
 </table>

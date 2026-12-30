@@ -2302,6 +2302,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#liste-fur-andere-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liste für andere Programme
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#die-vorgabe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2423,7 +2434,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/formatliste/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/formatliste/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-18</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -2514,6 +2525,8 @@
 </table>
 <p>Einträge der Vorgabe exportiert Anton mit englischem Namen. Bleiben Kennung und Name unverändert, zeigt das andere Archiv sie trotzdem in der Sprache der Oberfläche. Ein geänderter Name erscheint überall so, wie er in der Datei steht.</p>
 <p>Das JSON-Schema (2020-12) lässt sich auf der Seite herunterladen, etwa um eine Datei vor dem Import zu prüfen. Dass jede Kennung nur einmal vorkommt, prüft erst Anton.</p>
+<h2 id="liste-fur-andere-programme">Liste für andere Programme<a class="headerlink" href="#liste-fur-andere-programme" title="Permanent link">&para;</a></h2>
+<p>Programme, die Lieferungen vorbereiten, lesen die Liste unter <code>GET /api/format-list</code>. Die Antwort enthält dieselbe Liste wie die JSON-Datei und sagt dazu, ob es die eigene Liste des Archivs ist, welche Stufe je PUID gilt und ob Anton Dateien ausserhalb der Liste abweist oder nur warnt. Die Format-Regeln stehen unter <code>GET /api/format-policy</code>. Für beides genügt ein gewöhnliches <a href="../../api/authentication/">API-Token</a>; ist die API des Archivs öffentlich, geht es ohne.</p>
 <h2 id="die-vorgabe">Die Vorgabe<a class="headerlink" href="#die-vorgabe" title="Permanent link">&para;</a></h2>
 <p>Die Tabellen unten sind aus Anton erzeugt (<code>scripts/gen-format-list.py</code>), PUIDs nach der DROID-Signaturdatei V125.</p>
 <!-- BEGIN generated format list -->

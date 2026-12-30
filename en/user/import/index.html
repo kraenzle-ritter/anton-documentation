@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-28</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -5398,7 +5398,7 @@
 </ul>
 <p>This makes it possible to see before the import whether the SIP makes sense, whether the tenant vocabulary fits, and to discard the SIP if necessary before anything ends up in the database.</p>
 <h3 id="live-progress">Live progress<a class="headerlink" href="#live-progress" title="Permanent link">&para;</a></h3>
-<p>All imports run <strong>asynchronously in the background</strong>. After clicking "import", you land on a progress page that updates the current status every few seconds: step (database backup, reading, checking, creating records, taking over media files, done), rows completed, and at the end a link to the <strong>run in the import log</strong>.</p>
+<p>All imports run <strong>asynchronously in the background</strong>. After clicking "import", you land on a progress page that updates the current status every few seconds: step (reading, checking, database backup, creating records, taking over media files, done), rows completed, and at the end a link to the <strong>run in the import log</strong>.</p>
 <p>This applies to all paths — Excel, SIP, directory and finalising the inbox.</p>
 <h3 id="a-reference-code-for-every-import">A reference code for every import<a class="headerlink" href="#a-reference-code-for-every-import" title="Permanent link">&para;</a></h3>
 <p>Every import (regardless of the path) gets a reference code <code>IMPORT-{yyyy}-{NNN}</code> and an entry in the import log. The entry records:</p>
@@ -5433,6 +5433,10 @@
 <li><strong>Import.</strong> Once the check has passed, «Import» starts the run in the background.</li>
 </ol>
 <p><strong>Discard</strong> removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.</p>
+<p><strong>If a single file fails.</strong> The file stays out, for example because it contains a virus or its format is not accepted. Everything else is taken in. The run ends as «Completed with errors» and names the file and the reason. A file of a table is still in the table's media folder. With a SIP or a ZIP it is in the package that was filed. Correct it and upload it at the record; a second import is not needed. This holds for all imports.</p>
+<p><strong>Damaged files</strong> are taken in by default and recorded on the medium as invalid (see <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Checks at every ingest</a>); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting <code>validate_pdf</code> is switched on, and all invalid files if the archive has them refused in general.</p>
+<p><strong>If an import fails.</strong> Anton takes the records back and deletes the media it had already taken in during this run. The files are still in the table's media folder: Anton removes them from there only once the whole import is through. After the correction the table can be imported without uploading them again.</p>
+<p><strong>Disk space.</strong> During the import the media of a table lie on the server twice. If there is not enough room, Anton stops before the first file and names the space needed and the space free. Import the table in parts then, or make room.</p>
 <p>Only «Change existing records» changes existing records, never a new import: the check refuses a row with an existing <code>id</code>.</p>
 <h2 id="content-language-of-the-import">Content language of the import<a class="headerlink" href="#content-language-of-the-import" title="Permanent link">&para;</a></h2>
 <p>Translatable fields — titles, text fields, newly created keywords, actors, places and locations — need a language. This is a deliberate decision that is visible before the run.</p>
@@ -5969,7 +5973,7 @@ Form und Inhalt (note.scopecontent)
 </ul>
 <p>The same file may be loaded as an update several times; the duplicate block that otherwise applies (same file = same MD5 checksum) does not take effect for updates, since an update is repeatable.</p>
 <p>After the start, the progress page shows the update as a <strong>«data update»</strong> (not as an import) and reports at the end how many records were <em>updated</em>.</p>
-<p><strong>Automatic backup.</strong> Before an update writes even a single row, Anton creates a dump of the database (the same backup as <code>anton:backup</code>, stored under <code>db_backup/</code>). The step appears in the progress display as the <em>backup</em> phase; the dump's file name is recorded on the run. If the backup cannot be created, <strong>the update is aborted</strong> and nothing is changed. The backup is also enforced when <code>no-backup</code> is otherwise set for the tenant — that option is intended for fast bulk <em>creation</em>, where a way back is trivial.</p>
+<p><strong>Automatic backup.</strong> Before an update writes even a single row, Anton creates a dump of the database (the same backup as <code>anton:backup</code>, stored under <code>db_backup/</code>). The step appears in the progress display as the <em>backup</em> phase; the dump's file name is recorded on the run. If the backup cannot be created, <strong>the update is aborted</strong> and nothing is changed. The backup is taken once the table has been read and checked; a table with errors triggers none. The backup is also enforced when <code>no-backup</code> is otherwise set for the tenant — that option is intended for fast bulk <em>creation</em>, where a way back is trivial.</p>
 <p>Every update run is in the import log — like an import — but with its <strong>own reference code series <code>UPDATE-{yyyy}-{NNN}</code></strong> instead of <code>IMPORT-{yyyy}-{NNN}</code>. An update is not an accession — nothing new comes into the archive — and the separate series makes it visible at a glance which entries are updates. The counter runs independently of the import series and is reset for each calendar year.</p>
 <h3 id="downloading-a-suitable-table">Downloading a suitable table<a class="headerlink" href="#downloading-a-suitable-table" title="Permanent link">&para;</a></h3>
 <p>So that an update does not have to be compiled by hand, the current <strong>result list can be downloaded directly as an update table</strong>: in the object list, top right, the Excel symbol next to the print view. The download adopts exactly the filters currently displayed.</p>

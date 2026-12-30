@@ -5122,7 +5122,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/admin/agate-sip/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-11-20</span>
+        <span class="page-meta__date">Last updated: 2026-12-29</span>
     </div>
   
   
@@ -5290,7 +5290,7 @@ erhalten.</p>
 <li><strong>Normdaten suchen:</strong> Eine Referenz kann unter <code>resources</code> Kennungen tragen, zum Beispiel GND oder Wikidata. Anton sucht zuerst über die Kennung, dann über den Namen. Trägt ein Eintrag gleichen Namens eine andere Kennung desselben Anbieters, entsteht ein eigener Eintrag, und das Protokoll nennt ihn. Beim Import gibt es keinen Netzzugriff.</li>
 <li><strong>Unbekannte Normdaten:</strong> Anton legt sie als vorläufig an (siehe <a href="../../user/authorities/#vorlaufige-eintrage">Normdaten</a>). Steht <code>create-actors</code>, <code>create-places</code> oder <code>create-keywords</code> auf aus, wird nichts angelegt: Die Verknüpfung entfällt mit einer Warnung, der Import läuft weiter.</li>
 <li><strong>Ziel über die API:</strong> Der Dateiname <code>sip-agate-&lt;id&gt;.zip</code> startet den Import unter diesem Datensatz. Ohne ihn nimmt <code>POST /api/sips/import</code> das Ziel aus <code>parent</code> der obersten Einträge (<code>uuid</code>, <code>identifier</code> oder <code>id</code>). Nennen sie keinen Datensatz, wartet das Paket im Eingangskorb. Nennen sie verschiedene oder einen unbekannten Datensatz oder liegt das Ziel im Akzessionsarchiv, wartet es ebenfalls dort, und die Antwort nennt den Grund in <code>target_problem</code>.</li>
-<li><strong>Protokoll über die API:</strong> <code>GET /api/sips/{id}/status</code> liefert <code>warnings</code> und <code>notes</code>. <code>GET /api/import-format</code> meldet unter <code>delivery</code>, was die Instanz übernimmt.</li>
+<li><strong>Protokoll über die API:</strong> <code>GET /api/sips/{id}/status</code> liefert <code>warnings</code> und <code>notes</code>. Konnten einzelne Dateien nicht übernommen werden, steht <code>with_errors</code> auf <code>true</code>, und <code>warnings</code> nennt sie; <code>status</code> ist auch dann <code>success</code>, weil die Datensätze und die übrigen Dateien übernommen sind. <code>GET /api/import-format</code> meldet unter <code>delivery</code>, was die Instanz übernimmt.</li>
 </ul>
 <h2 id="vorschlage-statt-tatsachen">Vorschläge statt Tatsachen<a class="headerlink" href="#vorschlage-statt-tatsachen" title="Permanent link">&para;</a></h2>
 <p>Ein Paket kann Verknüpfungen als Vorschlag liefern (<code>suggestions</code> an einem Eintrag, ab <code>anton-import-format</code> 0.9). Sie werden nur abgelegt: Nichts kommt an den Datensatz und kein Normdatensatz entsteht, bevor jemand entschieden hat. Einen Modus, der Vorschläge ab einer bestimmten Sicherheit selbst übernimmt, gibt es nicht.</p>
@@ -5307,10 +5307,10 @@ erhalten.</p>
 php<span class="w"> </span>artisan<span class="w"> </span>sip:import-file<span class="w"> </span>--env<span class="o">=</span>&lt;slug&gt;<span class="w"> </span>/pfad/platte-7.zip<span class="w"> </span>--parent<span class="o">=</span><span class="m">123</span><span class="w"> </span>--user<span class="o">=</span>&lt;konto&gt;
 </code></pre></div>
 <p><code>--dry-run</code> prüft nur und schreibt nichts: Format, Ziel, vorhandene UUIDs, Dubletten, Anzahl Einträge, Links und Platz, bei ZIP wie bei TAR. Ohne <code>--parent</code> gilt <code>parent</code> der obersten Einträge in <code>metadata.json</code>. Der Lauf steht im Importprotokoll wie jeder andere, das Paket bleibt liegen, wo es ist.</p>
-<p>Zwei Dinge sind anders als bei der API:</p>
+<p>Was geschieht, wenn etwas scheitert:</p>
 <ul>
-<li><strong>Eine Datei scheitert</strong> an Prüfsumme, Format oder Virenprüfung: Sie wird nicht angehängt, das Protokoll nennt sie, der Lauf geht weiter und endet als «Mit Fehlern abgeschlossen» (<code>with_errors</code>, Exit-Code 2).</li>
-<li><strong>Der Lauf bricht ab</strong>, weil die Datenbank oder der Speicher versagt: Die Datenbank wird nicht zurückgesetzt, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Mit <code>--resume=&lt;lauf&gt;</code> geht es weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: <code>anton:restore --file=&lt;Sicherung des Laufs&gt;</code>.</li>
+<li><strong>Eine Datei scheitert</strong> an Prüfsumme, Format oder Virenprüfung: Sie wird nicht angehängt, das Protokoll nennt sie, der Lauf geht weiter und endet als «Mit Fehlern abgeschlossen» (Exit-Code 2). So ist es bei jedem Import.</li>
+<li><strong>Der Lauf bricht ab</strong>, weil die Datenbank oder der Speicher versagt: Die Datenbank wird dabei nicht von selbst zurückgesetzt, auch bei einem Import aus agate nicht, damit nichts verloren geht, was in der Zwischenzeit erfasst wurde. Hier geht es mit <code>--resume=&lt;lauf&gt;</code> weiter; vorhandene Datensätze und angehängte Dateien werden übersprungen. Zurücksetzen ist eine bewusste Entscheidung: <code>anton:restore --file=&lt;Sicherung des Laufs&gt;</code>.</li>
 </ul>
 <h2 id="konfigurations-checkliste">Konfigurations-Checkliste<a class="headerlink" href="#konfigurations-checkliste" title="Permanent link">&para;</a></h2>
 <p>Damit agate-Imports funktionieren:</p>
