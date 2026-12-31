@@ -2551,10 +2551,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sip-5" class="md-nav__link">
+  <a href="#sip-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sip: (5)
+        sip: (6)
       
     </span>
   </a>
@@ -2605,7 +2605,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Lingua:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><a class="page-meta__lang" href="/en/admin/console-commands/" hreflang="en" lang="en">English</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-29</span>
+        <span class="page-meta__date">Last updated: 2026-12-31</span>
     </div>
   
   
@@ -3242,6 +3242,7 @@ Kontingents), <strong><code>anton:db-info</code></strong> (aktiver Treiber und V
 <strong><code>inge:check-infrastructure</code></strong> (Verbindung zu Inge/DIMAG). Die
 <code>anton:audit-*</code>-Befehle melden Dubletten bei Signaturen und Positionen, ohne zu
 ändern.</p>
+<p><strong><code>sip:restore-titles &lt;run&gt;</code></strong> gibt Dokumenten aus einem eCH-0160-Import die gelieferten Titel zurück, wo Anton sie gekürzt hat. Betroffen sein können Importe mit v0.50.0 bis v0.142.6, bei denen <code>import-dossier-from-directory</code> eingeschaltet war. Der Befehl braucht die ursprüngliche Lieferung und zeigt nur an, was er ändern würde. Erst mit <code>--write</code> legt er eine Sicherung an und schreibt. Titel, die seither jemand geändert hat, bleiben. <code>--tidied</code> nimmt auch Titel dazu, bei denen nur die Schreibweise geändert wurde («Muster Gmb H» statt «Muster GmbH»).</p>
 <h2 id="nachrichten">Nachrichten<a class="headerlink" href="#nachrichten" title="Permanent link">&para;</a></h2>
 <p><strong><code>notification:send</code></strong> legt eine <a href="../notifications/">System-Nachricht</a> in einer
 oder allen Installationen an:</p>
@@ -3887,7 +3888,7 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 </tr>
 </tbody>
 </table>
-<h3 id="sip-5">sip: (5)<a class="headerlink" href="#sip-5" title="Permanent link">&para;</a></h3>
+<h3 id="sip-6">sip: (6)<a class="headerlink" href="#sip-6" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3915,6 +3916,10 @@ des Codes (Englisch). Nicht enthalten sind interne Entwickler-Befehle
 <tr>
 <td><code>sip:reconcile</code></td>
 <td>Reconcile SIP state across Anton DB, Inge and Dimag. Shows per-run media counts and flags disc…</td>
+</tr>
+<tr>
+<td><code>sip:restore-titles</code></td>
+<td>Give documents of an eCH-0160 import the titles of their delivery back where the import cut th…</td>
 </tr>
 </tbody>
 </table>

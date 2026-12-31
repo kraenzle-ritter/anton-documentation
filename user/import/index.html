@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Sprache:</span><span class="page-meta__lang page-meta__lang--current" lang="de">Deutsch</span><a class="page-meta__lang" href="/en/user/import/" hreflang="en" lang="en">English</a><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-29</span>
+        <span class="page-meta__date">Last updated: 2026-12-30</span>
     </div>
   
   
@@ -5434,7 +5434,7 @@
 </ol>
 <p><strong>Verwerfen</strong> entfernt die Tabelle samt ihrem Medienordner, ebenso das Löschen in der Liste. Nach einem erfolgreichen Lauf liegen die Medien in Anton; ein leerer Medienordner wird entfernt, Dateien, die keine Zeile nannte, bleiben liegen.</p>
 <p><strong>Wenn eine einzelne Datei scheitert.</strong> Die Datei bleibt draussen, zum Beispiel weil sie einen Virus enthält oder ihr Format nicht zugelassen ist. Alles andere wird übernommen. Der Lauf endet als «Mit Fehlern abgeschlossen» und nennt die Datei und den Grund. Eine Datei zu einer Tabelle liegt weiterhin in deren Medienordner. Bei einem SIP oder ZIP liegt sie im abgelegten Paket. Man korrigiert sie und lädt sie am Datensatz hoch; ein zweiter Import ist nicht nötig. Das gilt für alle Importe.</p>
-<p><strong>Beschädigte Dateien</strong> übernimmt Anton in der Vorgabe und vermerkt sie am Medium als ungültig (siehe <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Prüfungen bei jeder Übernahme</a>); der Lauf endet dann als erfolgreich. Draussen bleiben sie in zwei Fällen: beschädigte PDF-Dateien, wenn die Einstellung <code>validate_pdf</code> eingeschaltet ist, und alle ungültigen Dateien, wenn das Archiv sie generell abweisen lässt.</p>
+<p><strong>Beschädigte Dateien</strong> übernimmt Anton in der Vorgabe und vermerkt sie am Medium als ungültig (siehe <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Prüfungen bei jeder Übernahme</a>); der Lauf endet dann als erfolgreich. Draussen bleiben sie in zwei Fällen: beschädigte PDF-Dateien, wenn die Einstellung <code>validate_pdf</code> eingeschaltet ist, und alle ungültigen Dateien, wenn das Archiv sie generell abweisen lässt. Ist <code>validate_pdf</code> eingeschaltet, öffnet die Prüfung die PDF-Dateien nicht, sagt das aber; der <strong>Probelauf</strong> im Schritt «Prüfen» zeigt vor dem Import, welche Dateien abgewiesen würden.</p>
 <p><strong>Wenn ein Import scheitert.</strong> Anton nimmt die Datensätze zurück und löscht die Medien, die es in diesem Lauf schon aufgenommen hat. Die Dateien liegen weiterhin im Medienordner der Tabelle: Von dort entfernt Anton sie erst, wenn der ganze Import durch ist. Nach der Korrektur lässt sich die Tabelle ohne erneutes Hochladen importieren.</p>
 <p><strong>Speicherplatz.</strong> Während des Imports liegen die Medien einer Tabelle doppelt auf dem Server. Reicht der Platz dafür nicht, bricht Anton vor der ersten Datei ab und nennt den Bedarf und den freien Platz. Die Tabelle dann in Teilen importieren oder Platz schaffen.</p>
 <p>Bestehende Datensätze ändert nur «Bestehende Datensätze ändern», nie ein Neu-Import: Eine Zeile mit einer bestehenden <code>id</code> lehnt die Prüfung ab.</p>

@@ -4202,10 +4202,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sip-5" class="md-nav__link">
+  <a href="#sip-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sip: (5)
+        sip: (6)
       
     </span>
   </a>
@@ -5300,10 +5300,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sip-5" class="md-nav__link">
+  <a href="#sip-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sip: (5)
+        sip: (6)
       
     </span>
   </a>
@@ -5354,7 +5354,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/admin/console-commands/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span></span>
-        <span class="page-meta__date">Last updated: 2026-12-29</span>
+        <span class="page-meta__date">Last updated: 2026-12-31</span>
     </div>
   
   
@@ -5983,6 +5983,7 @@ same checks as the interface under <a href="../doctor/">Anton Doctor</a>, only s
 <strong><code>inge:check-infrastructure</code></strong> (connection to Inge/DIMAG). The <code>anton:audit-*</code>
 commands report duplicates in reference codes and positions without changing
 anything.</p>
+<p><strong><code>sip:restore-titles &lt;run&gt;</code></strong> gives documents from an eCH-0160 import their delivered titles back where Anton cut them. Imports made with v0.50.0 to v0.142.6 while <code>import-dossier-from-directory</code> was on can be affected. The command needs the original delivery and only shows what it would change. With <code>--write</code> it takes a backup and writes. Titles somebody has changed since stay as they are. <code>--tidied</code> also includes titles whose spelling alone was changed («Muster Gmb H» instead of «Muster GmbH»).</p>
 <h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>
 <p><strong><code>notification:send</code></strong> creates a <a href="../notifications/">system notification</a> in one
 or all installations:</p>
@@ -6628,7 +6629,7 @@ up to date with every change to the commands.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="sip-5">sip: (5)<a class="headerlink" href="#sip-5" title="Permanent link">&para;</a></h3>
+<h3 id="sip-6">sip: (6)<a class="headerlink" href="#sip-6" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6656,6 +6657,10 @@ up to date with every change to the commands.</p>
 <tr>
 <td><code>sip:reconcile</code></td>
 <td>Reconcile SIP state across Anton DB, Inge and Dimag. Shows per-run media counts and flags disc…</td>
+</tr>
+<tr>
+<td><code>sip:restore-titles</code></td>
+<td>Give documents of an eCH-0160 import the titles of their delivery back where the import cut th…</td>
 </tr>
 </tbody>
 </table>

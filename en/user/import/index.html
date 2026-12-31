@@ -5340,7 +5340,7 @@
     <div class="page-meta">
         <span class="page-meta__langs">
           <span class="page-meta__label">Language:</span><a class="page-meta__lang" href="/user/import/" hreflang="de" lang="de">Deutsch</a><span class="page-meta__lang page-meta__lang--current" lang="en">English</span><a class="page-meta__lang" href="/fr/user/import/" hreflang="fr" lang="fr">Français</a><a class="page-meta__lang" href="/it/user/import/" hreflang="it" lang="it">Italiano</a></span>
-        <span class="page-meta__date">Last updated: 2026-12-29</span>
+        <span class="page-meta__date">Last updated: 2026-12-30</span>
     </div>
   
   
@@ -5434,7 +5434,7 @@
 </ol>
 <p><strong>Discard</strong> removes the table together with its media folder, as does deleting it in the list. After a successful run the media are in Anton; an empty media folder is removed, files no row named stay.</p>
 <p><strong>If a single file fails.</strong> The file stays out, for example because it contains a virus or its format is not accepted. Everything else is taken in. The run ends as «Completed with errors» and names the file and the reason. A file of a table is still in the table's media folder. With a SIP or a ZIP it is in the package that was filed. Correct it and upload it at the record; a second import is not needed. This holds for all imports.</p>
-<p><strong>Damaged files</strong> are taken in by default and recorded on the medium as invalid (see <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Checks at every ingest</a>); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting <code>validate_pdf</code> is switched on, and all invalid files if the archive has them refused in general.</p>
+<p><strong>Damaged files</strong> are taken in by default and recorded on the medium as invalid (see <a href="../../admin/preservation/#prufungen-bei-jeder-ubernahme">Checks at every ingest</a>); the run then ends as successful. They stay out in two cases: damaged PDF files if the setting <code>validate_pdf</code> is switched on, and all invalid files if the archive has them refused in general. Where <code>validate_pdf</code> is on, the check does not open the PDF files, and says so; the <strong>dry run</strong> in the check step shows before the import which files would be refused.</p>
 <p><strong>If an import fails.</strong> Anton takes the records back and deletes the media it had already taken in during this run. The files are still in the table's media folder: Anton removes them from there only once the whole import is through. After the correction the table can be imported without uploading them again.</p>
 <p><strong>Disk space.</strong> During the import the media of a table lie on the server twice. If there is not enough room, Anton stops before the first file and names the space needed and the space free. Import the table in parts then, or make room.</p>
 <p>Only «Change existing records» changes existing records, never a new import: the check refuses a row with an existing <code>id</code>.</p>
