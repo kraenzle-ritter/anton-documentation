@@ -618,6 +618,8 @@ Further diagnostic commands: **`anton:check-disk-space`** (identical to
 commands report duplicates in reference codes and positions without changing
 anything.
 
+**`sip:restore-titles <run>`** gives documents from an eCH-0160 import their delivered titles back where Anton cut them. Imports made with v0.50.0 to v0.142.6 while `import-dossier-from-directory` was on can be affected. The command needs the original delivery and only shows what it would change. With `--write` it takes a backup and writes. Titles somebody has changed since stay as they are. `--tidied` also includes titles whose spelling alone was changed («Muster Gmb H» instead of «Muster GmbH»).
+
 ## Notifications
 
 **`notification:send`** creates a [system notification](notifications.md) in one
@@ -829,7 +831,7 @@ up to date with every change to the commands.
 | `resources:sync` | Anton-specific resources (external links) management |
 | `resources:test-resources` | Check that every configured resource provider still answers |
 
-### sip: (5)
+### sip: (6)
 
 | Command | Description |
 |---|---|
@@ -838,6 +840,7 @@ up to date with every change to the commands.
 | `sip:import-agate` | Run an agate-driven SIP import for an existing Importevent (issue #190). |
 | `sip:import-file` | Import a large package in anton-import-format that lies on the server (#818). |
 | `sip:reconcile` | Reconcile SIP state across Anton DB, Inge and Dimag. Shows per-run media counts and flags disc… |
+| `sip:restore-titles` | Give documents of an eCH-0160 import the titles of their delivery back where the import cut th… |
 
 ### storage: (3)
 

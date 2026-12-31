@@ -626,6 +626,8 @@ Kontingents), **`anton:db-info`** (aktiver Treiber und Version),
 `anton:audit-*`-Befehle melden Dubletten bei Signaturen und Positionen, ohne zu
 ändern.
 
+**`sip:restore-titles <run>`** gibt Dokumenten aus einem eCH-0160-Import die gelieferten Titel zurück, wo Anton sie gekürzt hat. Betroffen sein können Importe mit v0.50.0 bis v0.142.6, bei denen `import-dossier-from-directory` eingeschaltet war. Der Befehl braucht die ursprüngliche Lieferung und zeigt nur an, was er ändern würde. Erst mit `--write` legt er eine Sicherung an und schreibt. Titel, die seither jemand geändert hat, bleiben. `--tidied` nimmt auch Titel dazu, bei denen nur die Schreibweise geändert wurde («Muster Gmb H» statt «Muster GmbH»).
+
 ## Nachrichten
 
 **`notification:send`** legt eine [System-Nachricht](notifications.md) in einer
@@ -836,7 +838,7 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `resources:sync` | Anton-specific resources (external links) management |
 | `resources:test-resources` | Check that every configured resource provider still answers |
 
-### sip: (5)
+### sip: (6)
 
 | Befehl | Beschreibung |
 |---|---|
@@ -845,6 +847,7 @@ erzeugt und mit jeder Änderung an den Befehlen nachgeführt.
 | `sip:import-agate` | Run an agate-driven SIP import for an existing Importevent (issue #190). |
 | `sip:import-file` | Import a large package in anton-import-format that lies on the server (#818). |
 | `sip:reconcile` | Reconcile SIP state across Anton DB, Inge and Dimag. Shows per-run media counts and flags disc… |
+| `sip:restore-titles` | Give documents of an eCH-0160 import the titles of their delivery back where the import cut th… |
 
 ### storage: (3)
 
